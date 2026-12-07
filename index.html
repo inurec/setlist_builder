@@ -1420,6 +1420,36 @@
     transform: translateY(0);
   }
 
+  /* 曲候補カラムの折り畳みボタン（スマホ幅のみ表示） */
+  .pool-collapse-btn {
+    display: none;
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid #4a5160;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+    z-index: 900;
+  }
+
+  .pool-collapse-icon {
+    width: 18px;
+    height: 18px;
+    display: block;
+    transition: transform 0.18s;
+  }
+
+  /* 折り畳み中は矢印を反転（左下向き → 右上向き） */
+  body.pool-collapsed .pool-collapse-icon {
+    transform: rotate(180deg);
+  }
+
   /* Tablet / Small Screen Breakpoint: Highlight splitter in white */
   @media (max-width: 1024px) {
     .column-splitter {
@@ -1508,6 +1538,20 @@
 
     .form-grid {
       grid-template-columns: 1fr;
+    }
+
+    .pool-collapse-btn {
+      display: inline-flex;
+    }
+
+    /* 折り畳みボタンに最下部の曲が隠れないように */
+    .pool-body {
+      padding-bottom: 60px;
+    }
+
+    body.pool-collapsed .pool-pane,
+    body.pool-collapsed .column-splitter {
+      display: none;
     }
   }
 </style>
@@ -1598,6 +1642,12 @@
     <div class="board-scroll" id="board-scroll"></div>
   </main>
 </div>
+
+<button type="button" class="pool-collapse-btn" id="btn-toggle-pool-collapse" title="曲候補を折り畳む" aria-label="曲候補を折り畳む" aria-expanded="true">
+  <svg class="pool-collapse-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M12 4L4 12M4 6.5V12H9.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
 
 <div class="touch-drag-ghost" id="touch-drag-ghost" aria-hidden="true"></div>
 
@@ -1865,6 +1915,7 @@
       currentProjectId: p1,
       colorMode: 'group',
       compactPool: false,
+      poolCollapsed: false,
       bpmRange: { min: 50, max: 200 },
       layout: {
         poolWidth: DEFAULT_POOL_WIDTH
@@ -2035,6 +2086,17 @@
     toggleBtn.classList.toggle('is-closed', isClosed);
     toggleBtn.setAttribute('aria-pressed', String(isClosed));
     toggleBtn.innerHTML = createEyeIconSvg(isClosed);
+  }
+
+  // スマホ幅で曲候補カラムを折り畳む（PC幅では常に表示。CSS側でスマホ幅のときだけ効かせる）
+  function syncPoolCollapseUI() {
+    const btn = document.getElementById('btn-toggle-pool-collapse');
+    const collapsed = !!state.poolCollapsed;
+    document.body.classList.toggle('pool-collapsed', collapsed);
+    const label = collapsed ? '曲候補を表示' : '曲候補を折り畳む';
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('aria-expanded', String(!collapsed));
   }
 
   function closeAllDropdowns(exceptEl = null) {
@@ -2717,6 +2779,7 @@
       if (!parsed.projects || !parsed.projects.length) return defaultState();
       if (!parsed.colorMode) parsed.colorMode = 'group';
       if (typeof parsed.compactPool !== 'boolean') parsed.compactPool = false;
+      if (typeof parsed.poolCollapsed !== 'boolean') parsed.poolCollapsed = false;
       if (!parsed.bpmRange) parsed.bpmRange = { min: 50, max: 200 };
       if (!parsed.layout || typeof parsed.layout.poolWidth !== 'number') {
         parsed.layout = { poolWidth: DEFAULT_POOL_WIDTH };
@@ -2806,6 +2869,7 @@
   function render() {
     applyPoolWidth();
     syncCompactPoolUI();
+    syncPoolCollapseUI();
     syncMenuStates();
     renderProjectSelect();
     renderPool();
@@ -4002,6 +4066,12 @@
     state.currentProjectId = e.target.value;
     saveState();
     render();
+  });
+
+  document.getElementById('btn-toggle-pool-collapse').addEventListener('click', () => {
+    state.poolCollapsed = !state.poolCollapsed;
+    saveState();
+    syncPoolCollapseUI();
   });
 
   document.getElementById('btn-toggle-compact-pool').addEventListener('click', () => {
