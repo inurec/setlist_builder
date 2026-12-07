@@ -199,6 +199,67 @@
     opacity: 0.9;
   }
 
+  .hamburger-trigger {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    line-height: 1;
+  }
+
+  .hamburger-trigger:hover,
+  .dropdown.open .hamburger-trigger {
+    background: var(--bg-card-hover);
+    border-color: #4a5160;
+  }
+
+  .hamburger-icon {
+    width: 15px;
+    height: 15px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .hamburger-caret-icon {
+    width: 9px;
+    height: 9px;
+    display: block;
+    flex-shrink: 0;
+    opacity: 0.65;
+  }
+
+  .eye-toggle-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .eye-toggle-btn:hover {
+    background: var(--bg-card-hover);
+    border-color: #4a5160;
+  }
+
+  .eye-toggle-btn.is-closed {
+    background: rgba(76, 142, 218, 0.16);
+    border-color: var(--accent);
+  }
+
+  .eye-icon {
+    width: 15px;
+    height: 15px;
+    display: block;
+    flex-shrink: 0;
+  }
+
   .app-title {
     font-weight: 700;
     font-size: 14px;
@@ -214,38 +275,28 @@
   }
 
   /* Tap Tempo Widget */
-  .tap-box {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #14171c;
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 3px 8px;
-  }
-
   .tap-bpm-readout {
     font-variant-numeric: tabular-nums;
     font-weight: 700;
-    min-width: 74px;
-    font-size: 12px;
+    min-width: 78px;
+    font-size: 14px;
     color: var(--text-main);
   }
 
   .tap-bpm-readout .unit {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: normal;
     color: var(--text-sub);
-    margin-left: 2px;
+    margin-left: 3px;
   }
 
   .tap-status-wrap {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    font-size: 11px;
+    gap: 5px;
+    font-size: 12px;
     color: var(--text-sub);
-    min-width: 52px;
+    min-width: 56px;
   }
 
   .status-dot {
@@ -270,8 +321,8 @@
     border-color: #46638a;
     color: #e9f2ff;
     font-weight: 600;
-    padding: 3px 9px;
-    font-size: 12px;
+    padding: 4px 12px;
+    font-size: 13px;
   }
 
   .tap-btn:hover {
@@ -284,39 +335,15 @@
     color: #fff;
   }
 
-  /* Color Mode Bar in Header */
-  .color-mode-box {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: #14171c;
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 3px 8px;
-    font-size: 12px;
+  .tap-modal-pad {
+    width: 100%;
+    padding: 20px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
   }
 
-  .color-mode-box select {
-    padding: 2px 6px;
-    font-size: 12px;
-  }
-
-  .bpm-range-inline {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    color: var(--text-sub);
-  }
-
-  .bpm-range-inline input[type="number"] {
-    width: 52px;
-    padding: 2px 5px;
-    font-size: 12px;
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Left Brand Dropdown Menu */
+  /* Dropdown Menus */
   .dropdown {
     position: relative;
     display: inline-flex;
@@ -327,7 +354,7 @@
     position: absolute;
     left: 0;
     top: calc(100% + 5px);
-    min-width: 272px;
+    min-width: 280px;
     background: var(--bg-panel);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -337,6 +364,12 @@
     flex-direction: column;
     gap: 2px;
     z-index: 1500;
+  }
+
+  .dropdown.align-right .dropdown-menu {
+    left: auto;
+    right: 0;
+    min-width: 184px;
   }
 
   .dropdown.open .dropdown-menu {
@@ -370,6 +403,58 @@
     height: 1px;
     background: var(--border);
     margin: 3px 4px;
+  }
+
+  .color-mode-choice-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .color-mode-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg-card);
+    cursor: pointer;
+  }
+
+  .color-mode-choice input[type="radio"] {
+    margin-top: 2px;
+    accent-color: var(--accent);
+  }
+
+  .color-mode-choice-title {
+    font-weight: 600;
+    font-size: 13px;
+    display: block;
+  }
+
+  .color-mode-choice-desc {
+    font-size: 12px;
+    color: var(--text-sub);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .bpm-range-modal-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    background: #15181e;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .bpm-range-modal-row input[type="number"] {
+    width: 78px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
   }
 
   /* Reorder Setlists Modal List */
@@ -459,7 +544,13 @@
     background: #15181e;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 8px 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-tap-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -470,8 +561,56 @@
   .modal-tap-controls {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     flex-wrap: wrap;
+  }
+
+  .dup-list-box {
+    background: #15181e;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 10px;
+    max-height: 150px;
+    overflow-y: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .dup-chip {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 12px;
+    color: var(--text-main);
+  }
+
+  .dup-option-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .dup-option-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dup-option-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-main);
+  }
+
+  .dup-option-desc {
+    font-size: 12px;
+    color: var(--text-sub);
   }
 
   /* Workspace */
@@ -580,6 +719,21 @@
     flex-shrink: 0;
   }
 
+  .pool-pane.compact-pool .group-edit-del-btns,
+  .pool-pane.compact-pool .pool-song .song-meta-grid,
+  .pool-pane.compact-pool .pool-song .song-note1,
+  .pool-pane.compact-pool .pool-song .pool-song-footer {
+    display: none;
+  }
+
+  .pool-pane.compact-pool .pool-song-top {
+    margin-bottom: 0;
+  }
+
+  .pool-pane.compact-pool .pool-song {
+    padding: 6px 10px;
+  }
+
   /* Column Splitter (White indicator on PC & all screens) */
   .column-splitter {
     width: 10px;
@@ -624,7 +778,6 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
     gap: 6px;
     flex-shrink: 0;
   }
@@ -632,6 +785,13 @@
   .pane-title {
     font-weight: 700;
     font-size: 14px;
+  }
+
+  .pane-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
   }
 
   .pool-tools {
@@ -724,6 +884,12 @@
     flex-shrink: 0;
   }
 
+  .group-edit-del-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
   .group-list {
     padding: 6px;
     display: flex;
@@ -799,6 +965,20 @@
     flex-shrink: 0;
   }
 
+  /* 最初のセットリストへ追加（タイトル行の右端・簡略表示でも出す） */
+  .add-first-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .add-first-icon {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+
   .song-meta-grid {
     display: flex;
     flex-wrap: wrap;
@@ -857,18 +1037,26 @@
     border-radius: var(--radius);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow: visible;
     flex-shrink: 0;
+  }
+
+  .setlist-col.compact-setlist .set-specs,
+  .setlist-col.compact-setlist .set-note1 {
+    display: none;
   }
 
   .setlist-header {
     padding: 9px 12px;
     background: #20242b;
     border-bottom: 1px solid var(--border);
+    border-radius: var(--radius) var(--radius) 0 0;
     display: flex;
     flex-direction: column;
     gap: 6px;
     flex-shrink: 0;
+    position: relative;
+    z-index: 5;
   }
 
   .setlist-title-row {
@@ -876,7 +1064,6 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    flex-wrap: wrap;
   }
 
   .setlist-name-input {
@@ -886,7 +1073,7 @@
     border-color: transparent;
     padding: 2px 4px;
     flex: 1;
-    min-width: 110px;
+    min-width: 90px;
   }
 
   .setlist-name-input:hover, .setlist-name-input:focus {
@@ -904,8 +1091,9 @@
 
   .setlist-actions {
     display: flex;
+    align-items: center;
     gap: 4px;
-    flex-wrap: wrap;
+    flex-shrink: 0;
   }
 
   .setlist-items {
@@ -1116,6 +1304,11 @@
     display: flex;
   }
 
+  /* 重複タイトルの確認は入出力画面の上に重ねて開くので、前面に出す */
+  #duplicate-title-modal {
+    z-index: 1100;
+  }
+
   .modal {
     background: var(--bg-panel);
     border: 1px solid var(--border);
@@ -1191,6 +1384,13 @@
     flex-wrap: wrap;
   }
 
+  .io-btn-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
   .io-hint {
     font-size: 12px;
     color: var(--text-muted);
@@ -1256,22 +1456,6 @@
       min-width: 110px;
     }
 
-    .color-mode-box, .tap-box {
-      padding: 3px 6px;
-      gap: 4px;
-      font-size: 11px;
-    }
-
-    .tap-bpm-readout {
-      min-width: 62px;
-      font-size: 11px;
-    }
-
-    .tap-status-wrap {
-      min-width: 44px;
-      font-size: 10px;
-    }
-
     .workspace {
       flex-direction: row;
     }
@@ -1334,7 +1518,7 @@
   <div class="header-left">
     <div class="brand-wrap">
       <div class="dropdown" id="file-dropdown">
-        <button type="button" class="brand-menu-trigger" id="btn-file-menu" title="データ保存・復元・構成メニュー">
+        <button type="button" class="brand-menu-trigger" id="btn-file-menu" title="プロジェクト・カラー・データメニュー">
           <svg class="brand-list-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M4 8C5.10457 8 6 7.10457 6 6C6 4.89543 5.10457 4 4 4C2.89543 4 2 4.89543 2 6C2 7.10457 2.89543 8 4 8Z" fill="#ffffff"></path>
             <path d="M4 14C5.10457 14 6 13.1046 6 12C6 10.8954 5.10457 10 4 10C2.89543 10 2 10.8954 2 12C2 13.1046 2.89543 14 4 14Z" fill="#ffffff"></path>
@@ -1348,6 +1532,12 @@
           </svg>
         </button>
         <div class="dropdown-menu" role="menu">
+          <button type="button" class="dropdown-item" data-io-action="new-project">新規プロジェクト</button>
+          <button type="button" class="dropdown-item" data-io-action="rename-project">表示中のプロジェクトの名称変更</button>
+          <button type="button" class="dropdown-item" id="btn-menu-delete-project" data-io-action="delete-project">表示中のプロジェクトを削除</button>
+          <div class="dropdown-sep"></div>
+          <button type="button" class="dropdown-item" data-io-action="color-mode">カラー切替</button>
+          <div class="dropdown-sep"></div>
           <button type="button" class="dropdown-item" data-io-action="save-all">全データを保存</button>
           <button type="button" class="dropdown-item" data-io-action="load-all">全データを復元</button>
           <div class="dropdown-sep"></div>
@@ -1362,37 +1552,11 @@
       <span class="app-title">SETLIST BUILDER</span>
     </div>
     <select id="project-select" title="プロジェクト切替"></select>
-    <button id="btn-new-project" class="icon-btn">＋ 新規</button>
-    <button id="btn-rename-project" class="icon-btn">名称変更</button>
-    <button id="btn-delete-project" class="icon-btn danger">削除</button>
     <input type="file" id="hidden-file-input" accept=".json,.txt" style="display:none">
   </div>
 
   <div class="header-right">
-    <!-- Color Mode Controls -->
-    <div class="color-mode-box" title="表示カラーモード切替">
-      <span>カラー:</span>
-      <select id="color-mode-select">
-        <option value="group">グループ色</option>
-        <option value="bpm">BPMグラデーション</option>
-      </select>
-      <span class="bpm-range-inline" id="bpm-range-controls">
-        <input type="number" id="bpm-min-input" value="50" min="10" max="400" title="下限BPM">
-        <span>〜</span>
-        <input type="number" id="bpm-max-input" value="200" min="20" max="500" title="上限BPM">
-      </span>
-    </div>
-
-    <!-- Constant Header Tap Tempo (Right-aligned) -->
-    <div class="tap-box" id="header-tap-box">
-      <button type="button" class="tap-btn" id="header-tap-btn">TAP</button>
-      <button type="button" class="icon-btn" id="header-tap-reset">リセット</button>
-      <span class="tap-bpm-readout" id="header-tap-bpm">--.-<span class="unit">BPM</span></span>
-      <span class="tap-status-wrap">
-        <span class="status-dot" id="header-tap-dot"></span>
-        <span id="header-tap-status">待機中</span>
-      </span>
-    </div>
+    <button type="button" class="icon-btn" id="btn-open-tap-modal">テンポ検出</button>
   </div>
 </header>
 
@@ -1401,10 +1565,23 @@
   <aside class="pool-pane" id="pool-pane">
     <div class="pane-header">
       <span class="pane-title">曲候補</span>
-      <div style="display:flex; gap:5px; flex-wrap:wrap;">
-        <button id="btn-add-group" class="icon-btn">＋ グループ</button>
-        <button id="btn-import-songs" class="icon-btn">JSON入出力</button>
-        <button id="btn-add-song" class="primary icon-btn">＋ 曲を追加</button>
+      <div class="pane-header-actions">
+        <button type="button" class="eye-toggle-btn" id="btn-toggle-compact-pool" title="編集・削除ボタンと詳細情報の表示切替" aria-label="編集・削除ボタンと詳細情報の表示切替" aria-pressed="false"></button>
+        <div class="dropdown align-right" id="pool-menu-dropdown">
+          <button type="button" class="hamburger-trigger" id="btn-pool-menu" title="曲候補メニュー" aria-label="曲候補メニュー">
+            <svg class="hamburger-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2.5 4H13.5M2.5 8H13.5M2.5 12H13.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <svg class="hamburger-caret-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2 4L6 8L10 4" stroke="#ffffff" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter"/>
+            </svg>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <button type="button" class="dropdown-item" id="btn-add-group">＋グループ追加</button>
+            <button type="button" class="dropdown-item" id="btn-import-songs">曲情報JSON入出力</button>
+            <button type="button" class="dropdown-item" id="btn-add-song">＋ 曲を追加</button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="pool-tools">
@@ -1424,6 +1601,73 @@
 
 <div class="touch-drag-ghost" id="touch-drag-ghost" aria-hidden="true"></div>
 
+<!-- Tap Tempo Modal -->
+<div class="modal-backdrop" id="tap-tempo-modal">
+  <div class="modal" style="max-width: 420px;">
+    <div class="modal-header">
+      <span>テンポ検出</span>
+      <button class="icon-btn" onclick="closeModal('tap-tempo-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tap-panel" id="header-tap-box">
+        <div class="modal-tap-top">
+          <span class="tap-bpm-readout" id="header-tap-bpm">--.-<span class="unit">BPM</span></span>
+          <span class="tap-status-wrap">
+            <span class="status-dot" id="header-tap-dot"></span>
+            <span id="header-tap-status">待機中</span>
+          </span>
+          <button type="button" class="icon-btn" id="header-tap-reset">リセット</button>
+        </div>
+        <button type="button" class="tap-btn tap-modal-pad" id="header-tap-btn">TAP</button>
+      </div>
+      <div class="io-hint">3回以上のタップ間隔から直近8区間の移動平均でBPMを算出します。</div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeModal('tap-tempo-modal')">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- Color Mode & BPM Range Modal -->
+<div class="modal-backdrop" id="color-mode-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <span>カラー切替・BPM範囲設定</span>
+      <button class="icon-btn" onclick="closeModal('color-mode-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="color-mode-choice-group">
+        <label class="color-mode-choice">
+          <input type="radio" name="modal-color-mode" id="radio-color-group" value="group">
+          <span>
+            <span class="color-mode-choice-title">グループ色</span>
+            <span class="color-mode-choice-desc">各グループに設定されたカラーでカードと枠を色分けします。</span>
+          </span>
+        </label>
+        <label class="color-mode-choice">
+          <input type="radio" name="modal-color-mode" id="radio-color-bpm" value="bpm">
+          <span>
+            <span class="color-mode-choice-title">BPMグラデーション</span>
+            <span class="color-mode-choice-desc">開始BPMに応じてグラデーション着色します。下限・上限BPMを指定してください。</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="bpm-range-modal-row" id="modal-bpm-range-box">
+        <label for="bpm-min-input">下限BPM:</label>
+        <input type="number" id="bpm-min-input" value="50" min="10" max="400">
+        <span>〜</span>
+        <label for="bpm-max-input">上限BPM:</label>
+        <input type="number" id="bpm-max-input" value="200" min="20" max="500">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeModal('color-mode-modal')">キャンセル</button>
+      <button class="primary" id="btn-save-color-mode">適用する</button>
+    </div>
+  </div>
+</div>
+
 <!-- Reorder Setlists Modal -->
 <div class="modal-backdrop" id="reorder-setlists-modal">
   <div class="modal">
@@ -1442,6 +1686,40 @@
   </div>
 </div>
 
+<!-- Duplicate Title Resolution Modal -->
+<div class="modal-backdrop" id="duplicate-title-modal">
+  <div class="modal" style="max-width: 520px;">
+    <div class="modal-header">
+      <span>タイトル完全一致の曲があります</span>
+      <button class="icon-btn" id="btn-dup-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="io-hint" id="dup-summary-text">既存の曲候補とタイトルが完全一致する曲が見つかりました。処理方法を選択してください。</div>
+      <div class="dup-list-box" id="dup-title-list"></div>
+      <div class="dup-option-cards">
+        <div class="dup-option-item">
+          <span class="dup-option-title">差分のみ追加</span>
+          <span class="dup-option-desc">タイトルが一致する曲は追加せず、一致しない曲のみ追加します。</span>
+        </div>
+        <div class="dup-option-item">
+          <span class="dup-option-title">重複して追加</span>
+          <span class="dup-option-desc">タイトルが一致していてもそのまま新しい曲として追加します。</span>
+        </div>
+        <div class="dup-option-item">
+          <span class="dup-option-title">新しい内容ですべて上書き</span>
+          <span class="dup-option-desc">一致する既存曲の情報を新しい内容で更新し、一致しない曲は追加します。</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="btn-dup-cancel">キャンセル</button>
+      <button type="button" id="btn-dup-diff">差分のみ追加</button>
+      <button type="button" id="btn-dup-duplicate">重複して追加</button>
+      <button type="button" class="primary" id="btn-dup-overwrite">新しい内容ですべて上書き</button>
+    </div>
+  </div>
+</div>
+
 <!-- Song Add/Edit Modal -->
 <div class="modal-backdrop" id="song-modal">
   <div class="modal">
@@ -1454,16 +1732,18 @@
 
       <!-- Modal Tap Tempo -->
       <div class="modal-tap-panel" id="modal-tap-box">
-        <div class="modal-tap-controls">
-          <button type="button" class="tap-btn" id="modal-tap-btn">TAP</button>
-          <button type="button" class="icon-btn" id="modal-tap-reset">リセット</button>
-          <span class="tap-bpm-readout" id="modal-tap-bpm">--.-<span class="unit">BPM</span></span>
-          <span class="tap-status-wrap">
-            <span class="status-dot" id="modal-tap-dot"></span>
-            <span id="modal-tap-status">待機中</span>
-          </span>
+        <div class="modal-tap-top">
+          <div class="modal-tap-controls">
+            <button type="button" class="tap-btn" id="modal-tap-btn">TAP</button>
+            <button type="button" class="icon-btn" id="modal-tap-reset">リセット</button>
+            <span class="tap-bpm-readout" id="modal-tap-bpm">--.-<span class="unit">BPM</span></span>
+            <span class="tap-status-wrap">
+              <span class="status-dot" id="modal-tap-dot"></span>
+              <span id="modal-tap-status">待機中</span>
+            </span>
+          </div>
+          <button type="button" class="icon-btn" id="modal-tap-apply" title="算出したBPMを開始BPMに入力">開始BPMへ反映</button>
         </div>
-        <button type="button" class="icon-btn" id="modal-tap-apply" title="算出したBPMを開始BPMに入力">開始BPMへ反映</button>
       </div>
 
       <div class="form-grid">
@@ -1530,11 +1810,12 @@
       </div>
 
       <div class="io-toolbar">
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="icon-btn" id="btn-transfer-file-load">ファイルから読込</button>
+        <div class="io-btn-group">
+          <button type="button" class="icon-btn" id="btn-transfer-file-load-overwrite">ファイルから上書き読込</button>
+          <button type="button" class="icon-btn" id="btn-transfer-file-load-append">ファイルから追加読込</button>
           <button type="button" class="icon-btn" id="btn-transfer-file-save">ファイル保存</button>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <div class="io-btn-group">
           <button type="button" class="icon-btn" id="btn-transfer-copy-raw">生JSONコピー</button>
           <button type="button" class="icon-btn" id="btn-transfer-copy-comp">圧縮コードコピー</button>
         </div>
@@ -1548,7 +1829,8 @@
     </div>
     <div class="modal-footer">
       <button onclick="closeModal('transfer-modal')">閉じる</button>
-      <button class="primary" id="btn-transfer-apply">欄の内容から取り込む</button>
+      <button type="button" id="btn-transfer-apply-append">欄の内容から追加</button>
+      <button type="button" class="primary" id="btn-transfer-apply-overwrite">欄の内容から上書き</button>
     </div>
   </div>
 </div>
@@ -1582,6 +1864,7 @@
     return {
       currentProjectId: p1,
       colorMode: 'group',
+      compactPool: false,
       bpmRange: { min: 50, max: 200 },
       layout: {
         poolWidth: DEFAULT_POOL_WIDTH
@@ -1666,6 +1949,7 @@
             {
               id: uid(),
               name: '案A（基本構成）',
+              compact: false,
               items: [
                 { uid: uid(), songId: s1, note2: '暗転のままスタート' },
                 { uid: uid(), songId: s2, note2: 'ノンストップで突入' }
@@ -1677,14 +1961,124 @@
     };
   };
 
-  let state = loadState();
+  function consumeResetQueryFlag() {
+    try {
+      const url = new URL(window.location.href);
+      if (!url.searchParams.has('reset')) return false;
+      url.searchParams.delete('reset');
+      const nextUrl = url.pathname + (url.searchParams.toString() ? `?${url.searchParams.toString()}` : '') + url.hash;
+      window.history.replaceState(null, '', nextUrl);
+      return true;
+    } catch (_) {
+      return /(?:^\?|&)reset(?:=|&|$)/.test(window.location.search);
+    }
+  }
+
+  const wasResetRequested = consumeResetQueryFlag();
+  if (wasResetRequested) {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {
+      console.error('Failed to clear localStorage on ?reset:', e);
+    }
+  }
+
+  let state = wasResetRequested ? defaultState() : loadState();
+  if (wasResetRequested) {
+    saveState();
+  }
+
   let dragContext = null;
   let bpmSynced = true;
   let keySynced = true;
   let activeTransferScope = 'all';
-  let pendingFileTarget = null;
+  let pendingFileAction = null;
   let draftSetlistOrder = [];
   let reorderDragIndex = null;
+  let duplicateResolver = null;
+
+  function createHamburgerButtonHtml(title) {
+    return `
+      <button type="button" class="hamburger-trigger" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}">
+        <svg class="hamburger-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2.5 4H13.5M2.5 8H13.5M2.5 12H13.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <svg class="hamburger-caret-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 4L6 8L10 4" stroke="#ffffff" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+      </button>
+    `;
+  }
+
+  function createEyeIconSvg(isClosed) {
+    if (isClosed) {
+      return `
+        <svg class="eye-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 6.5C3.6 9.1 5.6 10.3 8 10.3C10.4 10.3 12.4 9.1 14 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M3.5 8.8L2.2 10.8M6.2 10L5.6 12.2M9.8 10L10.4 12.2M12.5 8.8L13.8 10.8" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+    return `
+      <svg class="eye-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M1.6 8C3.2 5.2 5.4 3.8 8 3.8C10.6 3.8 12.8 5.2 14.4 8C12.8 10.8 10.6 12.2 8 12.2C5.4 12.2 3.2 10.8 1.6 8Z" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="8" cy="8" r="2.1" stroke="#ffffff" stroke-width="1.5"/>
+      </svg>
+    `;
+  }
+
+  function syncCompactPoolUI() {
+    const poolPaneEl = document.getElementById('pool-pane');
+    const toggleBtn = document.getElementById('btn-toggle-compact-pool');
+    const isClosed = !!state.compactPool;
+    poolPaneEl.classList.toggle('compact-pool', isClosed);
+    toggleBtn.classList.toggle('is-closed', isClosed);
+    toggleBtn.setAttribute('aria-pressed', String(isClosed));
+    toggleBtn.innerHTML = createEyeIconSvg(isClosed);
+  }
+
+  function closeAllDropdowns(exceptEl = null) {
+    document.querySelectorAll('.dropdown.open').forEach(dd => {
+      if (dd !== exceptEl) dd.classList.remove('open');
+    });
+  }
+
+  function normalizeTitleForMatch(title) {
+    return String(title ?? '').trim();
+  }
+
+  function promptDuplicateResolution(matchingTitles, contextLabel = '') {
+    return new Promise(resolve => {
+      const uniqueTitles = Array.from(new Set(matchingTitles.map(t => normalizeTitleForMatch(t)).filter(Boolean)));
+      const summaryEl = document.getElementById('dup-summary-text');
+      const listEl = document.getElementById('dup-title-list');
+      const prefix = contextLabel ? `${contextLabel}：` : '';
+      summaryEl.textContent = `${prefix}タイトルが完全一致する曲が ${uniqueTitles.length} 件見つかりました。追加方法を選択してください。`;
+      listEl.innerHTML = uniqueTitles.map(t => `<span class="dup-chip">${escapeHtml(t)}</span>`).join('');
+
+      duplicateResolver = choice => {
+        duplicateResolver = null;
+        closeModal('duplicate-title-modal');
+        resolve(choice);
+      };
+
+      document.getElementById('duplicate-title-modal').classList.add('open');
+    });
+  }
+
+  function finishDuplicateModal(choice) {
+    if (duplicateResolver) {
+      duplicateResolver(choice);
+    } else {
+      closeModal('duplicate-title-modal');
+    }
+  }
+
+  document.getElementById('btn-dup-close').addEventListener('click', () => finishDuplicateModal(null));
+  document.getElementById('btn-dup-cancel').addEventListener('click', () => finishDuplicateModal(null));
+  document.getElementById('btn-dup-diff').addEventListener('click', () => finishDuplicateModal('diff'));
+  document.getElementById('btn-dup-duplicate').addEventListener('click', () => finishDuplicateModal('duplicate'));
+  document.getElementById('btn-dup-overwrite').addEventListener('click', () => finishDuplicateModal('overwrite'));
 
   // =========================================================================
   // Compression & Auto-Detect Codec (Raw JSON <-> Deflate + Base64URL)
@@ -2000,6 +2394,10 @@
     status: document.getElementById('header-tap-status')
   });
 
+  document.getElementById('btn-open-tap-modal').addEventListener('click', () => {
+    document.getElementById('tap-tempo-modal').classList.add('open');
+  });
+
   const modalTap = createTapTempo({
     tapBtn: document.getElementById('modal-tap-btn'),
     resetBtn: document.getElementById('modal-tap-reset'),
@@ -2018,6 +2416,47 @@
     startInput.value = val;
     startInput.dispatchEvent(new Event('input'));
     showToast(`開始BPMに ${val} を反映しました`);
+  });
+
+  // =========================================================================
+  // Color Mode Modal
+  // =========================================================================
+  function syncModalBpmVisibility() {
+    const isBpm = document.getElementById('radio-color-bpm').checked;
+    document.getElementById('modal-bpm-range-box').style.display = isBpm ? 'flex' : 'none';
+  }
+
+  function openColorModeModal() {
+    const groupRadio = document.getElementById('radio-color-group');
+    const bpmRadio = document.getElementById('radio-color-bpm');
+    if (state.colorMode === 'bpm') {
+      bpmRadio.checked = true;
+    } else {
+      groupRadio.checked = true;
+    }
+    document.getElementById('bpm-min-input').value = state.bpmRange?.min ?? 50;
+    document.getElementById('bpm-max-input').value = state.bpmRange?.max ?? 200;
+    syncModalBpmVisibility();
+    document.getElementById('color-mode-modal').classList.add('open');
+  }
+
+  document.getElementById('radio-color-group').addEventListener('change', syncModalBpmVisibility);
+  document.getElementById('radio-color-bpm').addEventListener('change', syncModalBpmVisibility);
+
+  document.getElementById('btn-save-color-mode').addEventListener('click', () => {
+    const selectedMode = document.getElementById('radio-color-bpm').checked ? 'bpm' : 'group';
+    const minVal = parseInt(document.getElementById('bpm-min-input').value, 10);
+    const maxVal = parseInt(document.getElementById('bpm-max-input').value, 10);
+
+    state.colorMode = selectedMode;
+    if (!state.bpmRange) state.bpmRange = { min: 50, max: 200 };
+    if (!Number.isNaN(minVal) && minVal > 0) state.bpmRange.min = minVal;
+    if (!Number.isNaN(maxVal) && maxVal > state.bpmRange.min) state.bpmRange.max = maxVal;
+
+    saveState();
+    closeModal('color-mode-modal');
+    render();
+    showToast(selectedMode === 'bpm' ? 'BPMグラデーションを適用しました' : 'グループ色を適用しました');
   });
 
   // =========================================================================
@@ -2277,6 +2716,7 @@
       const parsed = JSON.parse(raw);
       if (!parsed.projects || !parsed.projects.length) return defaultState();
       if (!parsed.colorMode) parsed.colorMode = 'group';
+      if (typeof parsed.compactPool !== 'boolean') parsed.compactPool = false;
       if (!parsed.bpmRange) parsed.bpmRange = { min: 50, max: 200 };
       if (!parsed.layout || typeof parsed.layout.poolWidth !== 'number') {
         parsed.layout = { poolWidth: DEFAULT_POOL_WIDTH };
@@ -2285,16 +2725,23 @@
         (p.groups || []).forEach((g, gi) => {
           if (!g.color) g.color = PALETTE[(pi + gi) % PALETTE.length];
         });
+        (p.setlists || []).forEach(sl => {
+          if (typeof sl.compact !== 'boolean') sl.compact = false;
+        });
       });
       return parsed;
     } catch (e) {
-      console.error(e);
+      console.error('Failed to load state from localStorage:', e);
       return defaultState();
     }
   }
 
   function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.error('Failed to save state to localStorage:', e);
+    }
   }
 
   function getCurrentProject() {
@@ -2319,10 +2766,10 @@
 
   function escapeHtml(str) {
     return String(str ?? '')
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"');
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
   function parseDurationToSec(val) {
@@ -2344,29 +2791,21 @@
     return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
   }
 
-  function syncColorModeUI() {
-    const modeSel = document.getElementById('color-mode-select');
-    const rangeBox = document.getElementById('bpm-range-controls');
-    const minInp = document.getElementById('bpm-min-input');
-    const maxInp = document.getElementById('bpm-max-input');
-
-    modeSel.value = state.colorMode;
-    minInp.value = state.bpmRange.min;
-    maxInp.value = state.bpmRange.max;
-    rangeBox.style.display = state.colorMode === 'bpm' ? 'inline-flex' : 'none';
-  }
-
   function syncMenuStates() {
     const proj = getCurrentProject();
     const reorderBtn = document.getElementById('btn-menu-reorder-setlists');
     if (reorderBtn) {
       reorderBtn.disabled = !Array.isArray(proj.setlists) || proj.setlists.length <= 1;
     }
+    const delProjBtn = document.getElementById('btn-menu-delete-project');
+    if (delProjBtn) {
+      delProjBtn.disabled = state.projects.length <= 1;
+    }
   }
 
   function render() {
     applyPoolWidth();
-    syncColorModeUI();
+    syncCompactPoolUI();
     syncMenuStates();
     renderProjectSelect();
     renderPool();
@@ -2434,8 +2873,10 @@
         </div>
         <div class="group-actions">
           <input type="color" class="group-color-picker" value="${escapeHtml(group.color || PALETTE[0])}" title="グループカラー設定">
-          <button class="icon-btn" data-act="rename" title="グループ名変更">編集</button>
-          ${proj.groups.length > 1 ? '<button class="icon-btn danger" data-act="delete" title="グループ削除">削除</button>' : ''}
+          <span class="group-edit-del-btns">
+            <button class="icon-btn" data-act="rename" title="グループ名変更">編集</button>
+            ${proj.groups.length > 1 ? '<button class="icon-btn danger" data-act="delete" title="グループ削除">削除</button>' : ''}
+          </span>
         </div>
       `;
 
@@ -2494,58 +2935,72 @@
           ? (song.keyEnd && song.keyEnd !== song.keyStart ? `${song.keyStart}→${song.keyEnd}` : song.keyStart)
           : '-';
         const chordText = (song.chordStart || song.chordEnd)
-          ? `${song.chordStart || '?'} → ${song.chordEnd || '?'}`
+          ? `${song.chordStart || '-'}→${song.chordEnd || '-'}`
           : '-';
 
         card.innerHTML = `
           <div class="pool-song-top">
             <div class="pool-song-title-wrap">
-              <span class="drag-handle pool-song-handle" title="ドラッグして移動">⋮⋮</span>
+              <button type="button" class="drag-handle pool-song-handle" title="ドラッグして移動・追加" aria-label="ドラッグして移動・追加">⋮⋮</button>
               <div class="pool-song-title">${escapeHtml(song.title)}</div>
             </div>
+            <button type="button" class="icon-btn add-first-btn" data-act="add-to-first" title="最初のセットリストへ追加" aria-label="最初のセットリストへ追加">
+              <svg class="add-first-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M3 8H13M9 4L13 8L9 12" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
           </div>
           <div class="song-meta-grid">
             <span class="meta-tag"><span class="meta-label">時間:</span>${escapeHtml(song.duration || '-')}</span>
             <span class="meta-tag"><span class="meta-label">BPM:</span>${escapeHtml(bpmText)}</span>
             <span class="meta-tag"><span class="meta-label">Key:</span>${escapeHtml(keyText)}</span>
-            <span class="meta-tag"><span class="meta-label">Code:</span>${escapeHtml(chordText)}</span>
+            <span class="meta-tag"><span class="meta-label">Chord:</span>${escapeHtml(chordText)}</span>
           </div>
           ${song.note1 ? `<div class="song-note1">${escapeHtml(song.note1)}</div>` : ''}
           <div class="pool-song-footer">
             <div class="pool-song-btns">
               <button class="icon-btn" data-act="edit">編集</button>
-              <button class="icon-btn danger" data-act="del">削除</button>
+              <button class="icon-btn danger" data-act="delete">削除</button>
             </div>
           </div>
         `;
 
-        const handle = card.querySelector('.pool-song-handle');
+        const songPayload = { type: 'pool-song', songId: song.id };
         attachTouchHandle(
-          handle,
-          { kind: 'pool-song', songId: song.id, dragContext: { type: 'pool-song', songId: song.id } },
+          card.querySelector('.pool-song-handle'),
+          { kind: 'pool-song', songId: song.id, dragContext: songPayload },
           song.title
         );
 
         card.addEventListener('dragstart', e => {
-          dragContext = { type: 'pool-song', songId: song.id };
+          dragContext = songPayload;
           e.dataTransfer.effectAllowed = 'copyMove';
           e.dataTransfer.setData('text/plain', song.id);
         });
-
         card.addEventListener('dragend', () => {
           dragContext = null;
           clearDropIndicators();
         });
 
-        card.querySelector('[data-act="edit"]').addEventListener('click', () => openSongModal(song));
-        card.querySelector('[data-act="del"]').addEventListener('click', () => {
-          if (!confirm(`「${song.title}」を曲候補から削除しますか？\n（セットリスト内の該当曲も削除されます）`)) return;
+        card.querySelector('[data-act="edit"]').addEventListener('click', () => openSongModal(song.id));
+        card.querySelector('[data-act="delete"]').addEventListener('click', () => {
+          if (!confirm(`曲「${song.title}」を候補から削除しますか？\n（セットリスト上の配置も削除されます）`)) return;
           proj.songs = proj.songs.filter(s => s.id !== song.id);
           proj.setlists.forEach(sl => {
             sl.items = sl.items.filter(it => it.songId !== song.id);
           });
           saveState();
           render();
+        });
+        card.querySelector('[data-act="add-to-first"]').addEventListener('click', () => {
+          if (!proj.setlists.length) {
+            showToast('先にセットリストを作成してください');
+            return;
+          }
+          proj.setlists[0].items.push({ uid: uid(), songId: song.id, note2: '' });
+          saveState();
+          renderBoard();
+          showToast(`「${song.title}」を「${proj.setlists[0].name}」に追加しました`);
         });
 
         list.appendChild(card);
@@ -2559,206 +3014,247 @@
 
   function renderBoard() {
     const proj = getCurrentProject();
-    const board = document.getElementById('board-scroll');
-    board.innerHTML = '';
+    const scrollEl = document.getElementById('board-scroll');
+    const prevScrollLeft = scrollEl.scrollLeft;
+    const prevItemScrolls = {};
+    scrollEl.querySelectorAll('.setlist-items[data-setlist-id]').forEach(el => {
+      prevItemScrolls[el.dataset.setlistId] = el.scrollTop;
+    });
 
-    const songMap = new Map(proj.songs.map(s => [s.id, s]));
-    const groupMap = new Map(proj.groups.map(g => [g.id, g]));
+    scrollEl.innerHTML = '';
 
     proj.setlists.forEach(setlist => {
       const col = document.createElement('section');
-      col.className = 'setlist-col';
+      const isCompact = !!setlist.compact;
+      col.className = 'setlist-col' + (isCompact ? ' compact-setlist' : '');
+      col.dataset.setlistId = setlist.id;
 
       let totalSec = 0;
-      setlist.items.forEach(it => {
-        const s = songMap.get(it.songId);
-        if (s) totalSec += parseDurationToSec(s.duration);
+      setlist.items.forEach(item => {
+        const song = proj.songs.find(s => s.id === item.songId);
+        if (song) totalSec += parseDurationToSec(song.duration);
       });
 
       const header = document.createElement('div');
       header.className = 'setlist-header';
       header.innerHTML = `
         <div class="setlist-title-row">
-          <input type="text" class="setlist-name-input" value="${escapeHtml(setlist.name)}" title="クリックしてセットリスト名を編集">
+          <input type="text" class="setlist-name-input" value="${escapeHtml(setlist.name)}" title="セットリスト名">
           <div class="setlist-actions">
-            <button class="icon-btn" data-act="copy-set" title="このセットリストを複製">複製</button>
-            <button class="icon-btn primary" data-act="export-text" title="クリップボードへ書き出し">テキストコピー</button>
-            ${proj.setlists.length > 1 ? '<button class="icon-btn danger" data-act="del-set" title="この案を削除">✕</button>' : ''}
+            <button type="button" class="eye-toggle-btn setlist-compact-btn ${isCompact ? 'is-closed' : ''}" title="詳細情報の表示切替" aria-label="詳細情報の表示切替" aria-pressed="${String(isCompact)}">${createEyeIconSvg(isCompact)}</button>
+            <div class="dropdown align-right setlist-menu-dropdown">
+              ${createHamburgerButtonHtml('セットリストメニュー')}
+              <div class="dropdown-menu" role="menu">
+                <button type="button" class="dropdown-item" data-sl-act="copy">複製</button>
+                <button type="button" class="dropdown-item" data-sl-act="clear">全曲クリア</button>
+                <div class="dropdown-sep"></div>
+                <button type="button" class="dropdown-item" data-sl-act="delete" ${proj.setlists.length <= 1 ? 'disabled' : ''}>削除</button>
+              </div>
+            </div>
           </div>
         </div>
         <div class="setlist-sub-row">
-          <span>曲数: <strong>${setlist.items.length}</strong> 曲 / 合計演奏時間: <strong>${formatTotalDuration(totalSec)}</strong></span>
+          <span>${setlist.items.length}曲 / 合計 ${formatTotalDuration(totalSec)}</span>
         </div>
       `;
 
       const nameInput = header.querySelector('.setlist-name-input');
-      nameInput.addEventListener('change', () => {
-        const v = nameInput.value.trim();
-        if (v) {
-          setlist.name = v;
-          saveState();
-        } else {
-          nameInput.value = setlist.name;
-        }
-      });
-
-      header.querySelector('[data-act="copy-set"]').addEventListener('click', () => {
-        const cloned = {
-          id: uid(),
-          name: setlist.name + ' (コピー)',
-          items: setlist.items.map(it => ({
-            uid: uid(),
-            songId: it.songId,
-            note2: it.note2 || ''
-          }))
-        };
-        const idx = proj.setlists.findIndex(s => s.id === setlist.id);
-        proj.setlists.splice(idx + 1, 0, cloned);
+      nameInput.addEventListener('change', e => {
+        setlist.name = e.target.value.trim() || '名称未設定';
         saveState();
-        syncMenuStates();
+        renderProjectSelect();
+      });
+
+      const compactBtn = header.querySelector('.setlist-compact-btn');
+      compactBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        setlist.compact = !setlist.compact;
+        saveState();
         renderBoard();
-        showToast('セットリストを複製しました');
       });
 
-      header.querySelector('[data-act="export-text"]').addEventListener('click', () => {
-        exportSetlistToClipboard(setlist, songMap, groupMap);
+      const slDropdown = header.querySelector('.setlist-menu-dropdown');
+      const slTrigger = slDropdown.querySelector('.hamburger-trigger');
+      slTrigger.addEventListener('click', e => {
+        e.stopPropagation();
+        const willOpen = !slDropdown.classList.contains('open');
+        closeAllDropdowns(willOpen ? slDropdown : null);
+        slDropdown.classList.toggle('open', willOpen);
       });
 
-      const delBtn = header.querySelector('[data-act="del-set"]');
-      if (delBtn) {
-        delBtn.addEventListener('click', () => {
-          if (!confirm(`「${setlist.name}」を削除しますか？`)) return;
-          proj.setlists = proj.setlists.filter(s => s.id !== setlist.id);
-          saveState();
-          syncMenuStates();
-          renderBoard();
+      slDropdown.querySelectorAll('[data-sl-act]').forEach(menuBtn => {
+        menuBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          closeAllDropdowns();
+          const act = menuBtn.dataset.slAct;
+          if (act === 'copy') {
+            const cloned = {
+              id: uid(),
+              name: `${setlist.name} (コピー)`,
+              compact: !!setlist.compact,
+              items: setlist.items.map(it => ({ uid: uid(), songId: it.songId, note2: it.note2 || '' }))
+            };
+            proj.setlists.push(cloned);
+            saveState();
+            render();
+            showToast(`「${setlist.name}」を複製しました`);
+          } else if (act === 'clear') {
+            if (!setlist.items.length) return;
+            if (!confirm(`「${setlist.name}」の曲をすべて外しますか？`)) return;
+            setlist.items = [];
+            saveState();
+            renderBoard();
+          } else if (act === 'delete') {
+            if (proj.setlists.length <= 1) return;
+            if (!confirm(`セットリスト「${setlist.name}」を削除しますか？`)) return;
+            proj.setlists = proj.setlists.filter(s => s.id !== setlist.id);
+            saveState();
+            render();
+          }
         });
-      }
+      });
 
-      const itemsWrap = document.createElement('div');
-      itemsWrap.className = 'setlist-items';
-      itemsWrap.dataset.setlistId = setlist.id;
+      const listEl = document.createElement('div');
+      listEl.className = 'setlist-items';
+      listEl.dataset.setlistId = setlist.id;
 
-      itemsWrap.addEventListener('dragover', e => {
+      listEl.addEventListener('dragover', e => {
         if (!dragContext) return;
         e.preventDefault();
-        itemsWrap.classList.add('drag-over');
+        listEl.classList.add('drag-over');
       });
-
-      itemsWrap.addEventListener('dragleave', e => {
-        if (!itemsWrap.contains(e.relatedTarget)) {
-          itemsWrap.classList.remove('drag-over');
+      listEl.addEventListener('dragleave', e => {
+        if (!listEl.contains(e.relatedTarget)) {
+          listEl.classList.remove('drag-over');
         }
       });
-
-      itemsWrap.addEventListener('drop', e => {
-        if (!dragContext) return;
+      listEl.addEventListener('drop', e => {
         e.preventDefault();
-        itemsWrap.classList.remove('drag-over');
+        listEl.classList.remove('drag-over');
         clearDropIndicators();
+        if (!dragContext) return;
 
         if (dragContext.type === 'pool-song') {
-          setlist.items.push({
-            uid: uid(),
-            songId: dragContext.songId,
-            note2: ''
-          });
+          setlist.items.push({ uid: uid(), songId: dragContext.songId, note2: '' });
           saveState();
           renderBoard();
         } else if (dragContext.type === 'set-item') {
-          moveSetItem(proj, dragContext.fromSetlistId, dragContext.itemUid, setlist.id, setlist.items.length);
+          moveSetItem(proj, dragContext.setlistId, dragContext.itemUid, setlist.id, setlist.items.length);
         }
       });
 
-      if (setlist.items.length === 0) {
-        itemsWrap.innerHTML = `<div class="empty-hint">左の曲候補からドラッグ＆ドロップして追加</div>`;
+      if (!setlist.items.length) {
+        const hint = document.createElement('div');
+        hint.className = 'empty-hint';
+        hint.textContent = isTouchDevice
+          ? '⋮⋮ ハンドルをドラッグして曲を配置'
+          : '左の曲候補からドラッグ＆ドロップして曲を追加';
+        listEl.appendChild(hint);
       } else {
-        setlist.items.forEach((item, index) => {
-          const song = songMap.get(item.songId);
-          if (!song) return;
-          const group = groupMap.get(song.groupId);
-          const groupName = group ? group.name : '未分類';
-
+        setlist.items.forEach((item, idx) => {
+          const song = proj.songs.find(s => s.id === item.songId);
+          const group = song ? proj.groups.find(g => g.id === song.groupId) : null;
           const row = document.createElement('div');
           row.className = 'set-item';
           row.draggable = !isTouchDevice;
+          row.dataset.itemUid = item.uid;
           row.dataset.setlistId = setlist.id;
-          row.dataset.itemIndex = String(index);
+          row.dataset.itemIndex = String(idx);
           const tint = getCardTintStyle(song, group);
           if (tint) row.setAttribute('style', tint);
 
-          const bpmChanged = song.bpmStart && song.bpmEnd && song.bpmStart !== song.bpmEnd;
-          const keyChanged = song.keyStart && song.keyEnd && song.keyStart !== song.keyEnd;
+          if (!song) {
+            row.innerHTML = `
+              <div class="set-num">${idx + 1}</div>
+              <div class="set-main">
+                <div class="set-top">
+                  <span class="set-title" style="color:var(--text-muted)">（削除された曲）</span>
+                  <button class="set-remove" title="リストから外す">✕</button>
+                </div>
+              </div>
+            `;
+            row.querySelector('.set-remove').addEventListener('click', () => {
+              setlist.items = setlist.items.filter(x => x.uid !== item.uid);
+              saveState();
+              renderBoard();
+            });
+            listEl.appendChild(row);
+            return;
+          }
 
-          const bpmDisp = song.bpmStart
-            ? (bpmChanged ? `${song.bpmStart} → ${song.bpmEnd}` : song.bpmStart)
+          const bpmChanged = song.bpmEnd && song.bpmEnd !== song.bpmStart;
+          const bpmStr = song.bpmStart
+            ? (bpmChanged ? `${song.bpmStart}→${song.bpmEnd}` : song.bpmStart)
             : '-';
-          const keyDisp = song.keyStart
-            ? (keyChanged ? `${song.keyStart} → ${song.keyEnd}` : song.keyStart)
+
+          const keyChanged = song.keyEnd && song.keyEnd !== song.keyStart;
+          const keyStr = song.keyStart
+            ? (keyChanged ? `${song.keyStart}→${song.keyEnd}` : song.keyStart)
             : '-';
-          const chordDisp = (song.chordStart || song.chordEnd)
-            ? `${song.chordStart || '?'} → ${song.chordEnd || '?'}`
+
+          const chordChanged = song.chordEnd && song.chordEnd !== song.chordStart;
+          const chordStr = (song.chordStart || song.chordEnd)
+            ? `${song.chordStart || '-'}→${song.chordEnd || '-'}`
             : '-';
 
           row.innerHTML = `
-            <span class="drag-handle set-item-handle" title="ドラッグして並べ替え">⋮⋮</span>
-            <div class="set-num">${index + 1}.</div>
+            <button type="button" class="drag-handle set-item-handle" title="ドラッグして並べ替え・移動" aria-label="ドラッグして並べ替え・移動">⋮⋮</button>
+            <div class="set-num">${idx + 1}</div>
             <div class="set-main">
               <div class="set-top">
                 <div class="set-title-area">
-                  <span class="set-group-badge">${escapeHtml(groupName)}</span>
-                  <span class="set-title" title="${escapeHtml(song.title)}">${escapeHtml(song.title)}</span>
+                  <span class="set-group-badge">${escapeHtml(group ? group.name : '未分類')}</span>
+                  <span class="set-title">${escapeHtml(song.title)}</span>
                 </div>
-                <button class="set-remove" title="セットから外す">✕</button>
+                <button class="set-remove" title="リストから外す">✕</button>
               </div>
               <div class="set-specs">
                 <span>時間: ${escapeHtml(song.duration || '-')}</span>
-                <span class="${bpmChanged ? 'changed' : ''}">BPM: ${escapeHtml(bpmDisp)}</span>
-                <span class="${keyChanged ? 'changed' : ''}">Key: ${escapeHtml(keyDisp)}</span>
-                <span>Code: ${escapeHtml(chordDisp)}</span>
+                <span class="${bpmChanged ? 'changed' : ''}">BPM: ${escapeHtml(bpmStr)}</span>
+                <span class="${keyChanged ? 'changed' : ''}">Key: ${escapeHtml(keyStr)}</span>
+                <span class="${chordChanged ? 'changed' : ''}">Chord: ${escapeHtml(chordStr)}</span>
               </div>
               ${song.note1 ? `<div class="set-note1">備考: ${escapeHtml(song.note1)}</div>` : ''}
               <div class="set-note2-wrap">
-                <label>備考2:</label>
-                <input type="text" class="set-note2-input" value="${escapeHtml(item.note2 || '')}" placeholder="このセット内での注釈（MC・つなぎ等）">
+                <label>備考:</label>
+                <input type="text" class="set-note2-input" placeholder="MC・繋ぎ・照明・演出メモなど" value="${escapeHtml(item.note2 || '')}">
               </div>
             </div>
           `;
 
-          const handle = row.querySelector('.set-item-handle');
+          const itemPayload = { type: 'set-item', setlistId: setlist.id, itemUid: item.uid };
           attachTouchHandle(
-            handle,
+            row.querySelector('.set-item-handle'),
             {
               kind: 'set-item',
               fromSetlistId: setlist.id,
               itemUid: item.uid,
-              dragContext: { type: 'set-item', fromSetlistId: setlist.id, itemUid: item.uid }
+              dragContext: itemPayload
             },
-            `${index + 1}. ${song.title}`
+            `${idx + 1}. ${song.title}`
           );
 
           const note2Input = row.querySelector('.set-note2-input');
+          note2Input.addEventListener('pointerdown', e => e.stopPropagation());
           note2Input.addEventListener('mousedown', e => e.stopPropagation());
-          note2Input.addEventListener('focus', () => { row.draggable = false; });
-          note2Input.addEventListener('blur', () => { row.draggable = !isTouchDevice; });
-          note2Input.addEventListener('input', () => {
-            item.note2 = note2Input.value;
+          note2Input.addEventListener('input', e => {
+            item.note2 = e.target.value;
             saveState();
           });
 
           row.querySelector('.set-remove').addEventListener('click', () => {
-            setlist.items = setlist.items.filter(it => it.uid !== item.uid);
+            setlist.items = setlist.items.filter(x => x.uid !== item.uid);
             saveState();
             renderBoard();
           });
 
           row.addEventListener('dragstart', e => {
+            if (e.target.tagName === 'INPUT') {
+              e.preventDefault();
+              return;
+            }
             e.stopPropagation();
-            dragContext = {
-              type: 'set-item',
-              fromSetlistId: setlist.id,
-              itemUid: item.uid
-            };
+            dragContext = itemPayload;
             row.classList.add('dragging');
             e.dataTransfer.effectAllowed = 'move';
             e.dataTransfer.setData('text/plain', item.uid);
@@ -2772,95 +3268,132 @@
 
           row.addEventListener('dragover', e => {
             if (!dragContext) return;
+            if (dragContext.type === 'set-item' && dragContext.itemUid === item.uid) return;
             e.preventDefault();
             e.stopPropagation();
+            clearDropIndicators();
             const rect = row.getBoundingClientRect();
             const isAfter = (e.clientY - rect.top) > rect.height / 2;
-            clearDropIndicators();
             row.classList.add(isAfter ? 'drop-below' : 'drop-above');
           });
 
           row.addEventListener('drop', e => {
-            if (!dragContext) return;
             e.preventDefault();
             e.stopPropagation();
             const rect = row.getBoundingClientRect();
             const isAfter = (e.clientY - rect.top) > rect.height / 2;
-            const targetIndex = isAfter ? index + 1 : index;
-
+            const targetIndex = isAfter ? idx + 1 : idx;
             clearDropIndicators();
-            itemsWrap.classList.remove('drag-over');
 
+            if (!dragContext) return;
             if (dragContext.type === 'pool-song') {
-              setlist.items.splice(targetIndex, 0, {
-                uid: uid(),
-                songId: dragContext.songId,
-                note2: ''
-              });
+              setlist.items.splice(targetIndex, 0, { uid: uid(), songId: dragContext.songId, note2: '' });
               saveState();
               renderBoard();
             } else if (dragContext.type === 'set-item') {
-              moveSetItem(proj, dragContext.fromSetlistId, dragContext.itemUid, setlist.id, targetIndex);
+              moveSetItem(proj, dragContext.setlistId, dragContext.itemUid, setlist.id, targetIndex);
             }
           });
 
-          itemsWrap.appendChild(row);
+          listEl.appendChild(row);
         });
       }
 
       col.appendChild(header);
-      col.appendChild(itemsWrap);
-      board.appendChild(col);
+      col.appendChild(listEl);
+      scrollEl.appendChild(col);
     });
 
     const addBtn = document.createElement('button');
     addBtn.className = 'add-setlist-btn';
-    addBtn.innerHTML = `<span class="plus">＋</span><span>セットリスト案を追加</span>`;
+    addBtn.innerHTML = `<span class="plus">＋</span><span>セットリスト追加</span>`;
     addBtn.addEventListener('click', () => {
+      const proj = getCurrentProject();
       const nextNum = proj.setlists.length + 1;
       proj.setlists.push({
         id: uid(),
-        name: `案${nextNum}`,
+        name: `セットリスト案 ${nextNum}`,
+        compact: false,
         items: []
       });
       saveState();
-      syncMenuStates();
-      renderBoard();
-      board.scrollLeft = board.scrollWidth;
+      render();
+      scrollEl.scrollTo({ left: scrollEl.scrollWidth, behavior: 'smooth' });
     });
-    board.appendChild(addBtn);
+    scrollEl.appendChild(addBtn);
+
+    scrollEl.scrollLeft = prevScrollLeft;
+    scrollEl.querySelectorAll('.setlist-items[data-setlist-id]').forEach(el => {
+      if (prevItemScrolls[el.dataset.setlistId] !== undefined) {
+        el.scrollTop = prevItemScrolls[el.dataset.setlistId];
+      }
+    });
+  }
+
+  function moveSetItem(proj, fromSetId, itemUid, toSetId, targetIndex) {
+    const fromSet = proj.setlists.find(s => s.id === fromSetId);
+    const toSet = proj.setlists.find(s => s.id === toSetId);
+    if (!fromSet || !toSet) return;
+
+    const fromIndex = fromSet.items.findIndex(x => x.uid === itemUid);
+    if (fromIndex === -1) return;
+
+    const [moved] = fromSet.items.splice(fromIndex, 1);
+    let insertAt = targetIndex;
+    if (fromSetId === toSetId && fromIndex < insertAt) {
+      insertAt--;
+    }
+    insertAt = Math.max(0, Math.min(insertAt, toSet.items.length));
+    toSet.items.splice(insertAt, 0, moved);
+
+    saveState();
+    renderBoard();
+  }
+
+  function clearDropIndicators() {
+    document.querySelectorAll('.drop-above, .drop-below, .drag-over').forEach(el => {
+      el.classList.remove('drop-above', 'drop-below', 'drag-over');
+    });
   }
 
   // =========================================================================
   // Reorder Setlists Modal
   // =========================================================================
-  function getSetlistSummary(setlist, songMap) {
-    let sec = 0;
-    setlist.items.forEach(it => {
-      const s = songMap.get(it.songId);
-      if (s) sec += parseDurationToSec(s.duration);
-    });
-    return `${setlist.items.length}曲 / ${formatTotalDuration(sec)}`;
+  function openReorderSetlistsModal() {
+    const proj = getCurrentProject();
+    if (!Array.isArray(proj.setlists) || proj.setlists.length <= 1) {
+      showToast('並べ替え可能なセットリストが複数ありません');
+      return;
+    }
+    draftSetlistOrder = proj.setlists.map(sl => ({
+      id: sl.id,
+      name: sl.name,
+      count: Array.isArray(sl.items) ? sl.items.length : 0
+    }));
+    reorderDragIndex = null;
+    document.getElementById('reorder-setlists-title').textContent =
+      `セットリストの並べ替え（${proj.name}）`;
+    renderReorderList();
+    document.getElementById('reorder-setlists-modal').classList.add('open');
   }
 
   function renderReorderList() {
-    const proj = getCurrentProject();
-    const songMap = new Map(proj.songs.map(s => [s.id, s]));
     const listEl = document.getElementById('reorder-setlists-list');
     listEl.innerHTML = '';
 
-    draftSetlistOrder.forEach((sl, idx) => {
+    draftSetlistOrder.forEach((item, idx) => {
       const row = document.createElement('div');
       row.className = 'reorder-row';
       row.draggable = !isTouchDevice;
+      row.dataset.index = String(idx);
 
       row.innerHTML = `
         <div class="reorder-left">
-          <span class="drag-handle reorder-row-handle" title="ドラッグして移動">⋮⋮</span>
-          <span class="reorder-handle" title="ドラッグして移動">⋮⋮</span>
+          <button type="button" class="drag-handle reorder-row-handle" title="ドラッグして並べ替え" aria-label="ドラッグして並べ替え">⋮⋮</button>
+          <span class="reorder-handle" aria-hidden="true">⋮⋮</span>
           <span class="reorder-idx">${idx + 1}.</span>
-          <span class="reorder-name">${escapeHtml(sl.name)}</span>
-          <span class="reorder-meta">(${escapeHtml(getSetlistSummary(sl, songMap))})</span>
+          <span class="reorder-name">${escapeHtml(item.name)}</span>
+          <span class="reorder-meta">(${item.count}曲)</span>
         </div>
         <div class="reorder-btns">
           <button type="button" class="icon-btn" data-dir="up" ${idx === 0 ? 'disabled' : ''} title="上へ">↑</button>
@@ -2868,24 +3401,23 @@
         </div>
       `;
 
-      const handle = row.querySelector('.reorder-row-handle');
       attachTouchHandle(
-        handle,
+        row.querySelector('.reorder-row-handle'),
         { kind: 'reorder-setlist', index: idx },
-        `${idx + 1}. ${sl.name}`
+        item.name
       );
 
       row.querySelector('[data-dir="up"]').addEventListener('click', () => {
         if (idx <= 0) return;
-        const [item] = draftSetlistOrder.splice(idx, 1);
-        draftSetlistOrder.splice(idx - 1, 0, item);
+        const [moved] = draftSetlistOrder.splice(idx, 1);
+        draftSetlistOrder.splice(idx - 1, 0, moved);
         renderReorderList();
       });
 
       row.querySelector('[data-dir="down"]').addEventListener('click', () => {
         if (idx >= draftSetlistOrder.length - 1) return;
-        const [item] = draftSetlistOrder.splice(idx, 1);
-        draftSetlistOrder.splice(idx + 1, 0, item);
+        const [moved] = draftSetlistOrder.splice(idx, 1);
+        draftSetlistOrder.splice(idx + 1, 0, moved);
         renderReorderList();
       });
 
@@ -2898,28 +3430,31 @@
 
       row.addEventListener('dragend', () => {
         reorderDragIndex = null;
-        listEl.querySelectorAll('.reorder-row').forEach(el => {
-          el.classList.remove('dragging', 'drop-above', 'drop-below');
+        listEl.querySelectorAll('.reorder-row').forEach(r => {
+          r.classList.remove('dragging', 'drop-above', 'drop-below');
         });
       });
 
       row.addEventListener('dragover', e => {
         if (reorderDragIndex === null || reorderDragIndex === idx) return;
         e.preventDefault();
+        listEl.querySelectorAll('.reorder-row').forEach(r => {
+          r.classList.remove('drop-above', 'drop-below');
+        });
         const rect = row.getBoundingClientRect();
         const isAfter = (e.clientY - rect.top) > rect.height / 2;
-        listEl.querySelectorAll('.reorder-row').forEach(el => el.classList.remove('drop-above', 'drop-below'));
         row.classList.add(isAfter ? 'drop-below' : 'drop-above');
       });
 
       row.addEventListener('drop', e => {
-        if (reorderDragIndex === null) return;
         e.preventDefault();
+        if (reorderDragIndex === null || reorderDragIndex === idx) return;
         const rect = row.getBoundingClientRect();
         const isAfter = (e.clientY - rect.top) > rect.height / 2;
-        const [moved] = draftSetlistOrder.splice(reorderDragIndex, 1);
+        const fromIdx = reorderDragIndex;
+        const [moved] = draftSetlistOrder.splice(fromIdx, 1);
         let insertAt = isAfter ? idx + 1 : idx;
-        if (reorderDragIndex < insertAt) insertAt--;
+        if (fromIdx < insertAt) insertAt--;
         draftSetlistOrder.splice(Math.max(0, insertAt), 0, moved);
         reorderDragIndex = null;
         renderReorderList();
@@ -2929,146 +3464,117 @@
     });
   }
 
-  function openReorderSetlistsModal() {
-    const proj = getCurrentProject();
-    if (!proj.setlists || proj.setlists.length <= 1) return;
-    document.getElementById('reorder-setlists-title').textContent = `セットリストの並べ替え（${proj.name}）`;
-    draftSetlistOrder = [...proj.setlists];
-    reorderDragIndex = null;
-    renderReorderList();
-    document.getElementById('reorder-setlists-modal').classList.add('open');
-  }
-
   document.getElementById('btn-save-setlist-order').addEventListener('click', () => {
     const proj = getCurrentProject();
-    if (!draftSetlistOrder.length) return;
-    proj.setlists = [...draftSetlistOrder];
+    const mapById = new Map(proj.setlists.map(sl => [sl.id, sl]));
+    const reordered = [];
+    draftSetlistOrder.forEach(entry => {
+      const found = mapById.get(entry.id);
+      if (found) {
+        reordered.push(found);
+        mapById.delete(entry.id);
+      }
+    });
+    mapById.forEach(leftover => reordered.push(leftover));
+    proj.setlists = reordered;
     saveState();
     closeModal('reorder-setlists-modal');
     renderBoard();
-    showToast('セットリストの並び順を更新しました');
+    showToast('セットリストの順序を反映しました');
   });
 
-  function clearDropIndicators() {
-    document.querySelectorAll('.drop-above, .drop-below, .drag-over').forEach(el => {
-      el.classList.remove('drop-above', 'drop-below', 'drag-over');
-    });
-  }
-
-  function moveSetItem(proj, fromSetlistId, itemUid, toSetlistId, targetIndex) {
-    const fromSet = proj.setlists.find(s => s.id === fromSetlistId);
-    const toSet = proj.setlists.find(s => s.id === toSetlistId);
-    if (!fromSet || !toSet) return;
-
-    const oldIndex = fromSet.items.findIndex(it => it.uid === itemUid);
-    if (oldIndex === -1) return;
-
-    const [moved] = fromSet.items.splice(oldIndex, 1);
-    let insertIdx = targetIndex;
-    if (fromSetlistId === toSetlistId && oldIndex < targetIndex) {
-      insertIdx--;
-    }
-    toSet.items.splice(Math.max(0, insertIdx), 0, moved);
-    saveState();
-    renderBoard();
-  }
-
-  async function exportSetlistToClipboard(setlist, songMap, groupMap) {
-    if (!setlist.items.length) {
-      showToast('セットリストが空です');
-      return;
-    }
-    const lines = setlist.items.map((item, idx) => {
-      const song = songMap.get(item.songId);
-      if (!song) return null;
-      const group = groupMap.get(song.groupId);
-      const groupName = group ? group.name : '未分類';
-      const num = idx + 1;
-      const note2 = (item.note2 || '').trim();
-      return note2
-        ? `[${groupName}] ${num}. ${song.title} / ${note2}`
-        : `[${groupName}] ${num}. ${song.title}`;
-    }).filter(Boolean);
-
-    await copyTextToClipboard(
-      lines.join('\n'),
-      `「${setlist.name}」をクリップボードにコピーしました（${lines.length}曲）`
-    );
-  }
-
-  window.closeModal = id => {
-    document.getElementById(id).classList.remove('open');
-  };
-
-  function openSongModal(song = null) {
+  // =========================================================================
+  // Song Modal & Auto-Sync End BPM / End Key
+  // =========================================================================
+  function openSongModal(songId = null) {
     const proj = getCurrentProject();
     const groupSelect = document.getElementById('song-group');
     groupSelect.innerHTML = proj.groups.map(g =>
       `<option value="${g.id}">${escapeHtml(g.name)}</option>`
     ).join('');
 
-    document.getElementById('song-modal-title').textContent = song ? '曲情報の編集' : '曲情報の登録';
-    document.getElementById('song-id').value = song ? song.id : '';
-    document.getElementById('song-title').value = song ? song.title : '';
-    document.getElementById('song-group').value = song ? song.groupId : proj.groups[0].id;
-    document.getElementById('song-duration').value = song ? song.duration : '';
-    document.getElementById('song-bpm-start').value = song ? song.bpmStart : '';
-    document.getElementById('song-bpm-end').value = song ? song.bpmEnd : '';
-    document.getElementById('song-key-start').value = song ? song.keyStart : '';
-    document.getElementById('song-key-end').value = song ? song.keyEnd : '';
-    document.getElementById('song-chord-start').value = song ? song.chordStart : '';
-    document.getElementById('song-chord-end').value = song ? song.chordEnd : '';
-    document.getElementById('song-note1').value = song ? song.note1 : '';
-
-    bpmSynced = !song || !song.bpmEnd || song.bpmStart === song.bpmEnd;
-    keySynced = !song || !song.keyEnd || song.keyStart === song.keyEnd;
-
     modalTap.reset();
+
+    if (songId) {
+      const song = proj.songs.find(s => s.id === songId);
+      if (!song) return;
+      document.getElementById('song-modal-title').textContent = '曲情報の編集';
+      document.getElementById('song-id').value = song.id;
+      document.getElementById('song-title').value = song.title || '';
+      groupSelect.value = song.groupId || proj.groups[0].id;
+      document.getElementById('song-duration').value = song.duration || '';
+      document.getElementById('song-bpm-start').value = song.bpmStart || '';
+      document.getElementById('song-bpm-end').value = song.bpmEnd || '';
+      document.getElementById('song-key-start').value = song.keyStart || '';
+      document.getElementById('song-key-end').value = song.keyEnd || '';
+      document.getElementById('song-chord-start').value = song.chordStart || '';
+      document.getElementById('song-chord-end').value = song.chordEnd || '';
+      document.getElementById('song-note1').value = song.note1 || '';
+
+      bpmSynced = (song.bpmEnd || '') === (song.bpmStart || '');
+      keySynced = (song.keyEnd || '') === (song.keyStart || '');
+    } else {
+      document.getElementById('song-modal-title').textContent = '曲情報の登録';
+      document.getElementById('song-id').value = '';
+      document.getElementById('song-title').value = '';
+      groupSelect.value = proj.groups[0].id;
+      document.getElementById('song-duration').value = '';
+      document.getElementById('song-bpm-start').value = '';
+      document.getElementById('song-bpm-end').value = '';
+      document.getElementById('song-key-start').value = '';
+      document.getElementById('song-key-end').value = '';
+      document.getElementById('song-chord-start').value = '';
+      document.getElementById('song-chord-end').value = '';
+      document.getElementById('song-note1').value = '';
+
+      bpmSynced = true;
+      keySynced = true;
+    }
+
     document.getElementById('song-modal').classList.add('open');
     document.getElementById('song-title').focus();
   }
 
-  document.getElementById('song-bpm-start').addEventListener('input', e => {
-    if (bpmSynced) {
-      document.getElementById('song-bpm-end').value = e.target.value;
-    }
+  const bpmStartEl = document.getElementById('song-bpm-start');
+  const bpmEndEl = document.getElementById('song-bpm-end');
+  bpmStartEl.addEventListener('input', () => {
+    if (bpmSynced) bpmEndEl.value = bpmStartEl.value;
   });
-  document.getElementById('song-bpm-end').addEventListener('input', e => {
-    const startVal = document.getElementById('song-bpm-start').value;
-    bpmSynced = (e.target.value === '' || e.target.value === startVal);
-  });
-
-  document.getElementById('song-key-start').addEventListener('input', e => {
-    if (keySynced) {
-      document.getElementById('song-key-end').value = e.target.value;
-    }
-  });
-  document.getElementById('song-key-end').addEventListener('input', e => {
-    const startVal = document.getElementById('song-key-start').value;
-    keySynced = (e.target.value === '' || e.target.value === startVal);
+  bpmEndEl.addEventListener('input', () => {
+    bpmSynced = bpmEndEl.value === bpmStartEl.value;
   });
 
-  document.getElementById('btn-save-song').addEventListener('click', () => {
+  const keyStartEl = document.getElementById('song-key-start');
+  const keyEndEl = document.getElementById('song-key-end');
+  keyStartEl.addEventListener('input', () => {
+    if (keySynced) keyEndEl.value = keyStartEl.value;
+  });
+  keyEndEl.addEventListener('input', () => {
+    keySynced = keyEndEl.value === keyStartEl.value;
+  });
+
+  document.getElementById('btn-save-song').addEventListener('click', async () => {
     const proj = getCurrentProject();
-    const id = document.getElementById('song-id').value;
     const title = document.getElementById('song-title').value.trim();
     if (!title) {
       alert('タイトルを入力してください');
       return;
     }
-    const bpmStart = document.getElementById('song-bpm-start').value.trim();
-    const bpmEndRaw = document.getElementById('song-bpm-end').value.trim();
-    const keyStart = document.getElementById('song-key-start').value.trim();
-    const keyEndRaw = document.getElementById('song-key-end').value.trim();
 
-    const data = {
-      groupId: document.getElementById('song-group').value || proj.groups[0].id,
+    const id = document.getElementById('song-id').value;
+    const bpmStart = bpmStartEl.value.trim();
+    const bpmEnd = bpmEndEl.value.trim() || bpmStart;
+    const keyStart = keyStartEl.value.trim();
+    const keyEnd = keyEndEl.value.trim() || keyStart;
+
+    const payload = {
+      groupId: document.getElementById('song-group').value,
       title,
       duration: document.getElementById('song-duration').value.trim(),
       bpmStart,
-      bpmEnd: bpmEndRaw || bpmStart,
+      bpmEnd,
       keyStart,
-      keyEnd: keyEndRaw || keyStart,
+      keyEnd,
       chordStart: document.getElementById('song-chord-start').value.trim(),
       chordEnd: document.getElementById('song-chord-end').value.trim(),
       note1: document.getElementById('song-note1').value.trim()
@@ -3076,223 +3582,83 @@
 
     if (id) {
       const target = proj.songs.find(s => s.id === id);
-      if (target) Object.assign(target, data);
-    } else {
-      proj.songs.push({ id: uid(), ...data });
+      if (target) Object.assign(target, payload);
+      saveState();
+      closeModal('song-modal');
+      render();
+      return;
     }
 
+    const exactMatches = proj.songs.filter(s => normalizeTitleForMatch(s.title) === normalizeTitleForMatch(title));
+    if (exactMatches.length > 0) {
+      const choice = await promptDuplicateResolution([title], '曲の追加');
+      if (!choice) return;
+
+      if (choice === 'diff') {
+        showToast('タイトルが完全一致する曲があるため追加をスキップしました');
+        closeModal('song-modal');
+        return;
+      }
+
+      if (choice === 'overwrite') {
+        exactMatches.forEach(existing => {
+          Object.assign(existing, payload);
+        });
+        saveState();
+        closeModal('song-modal');
+        render();
+        showToast(`「${title}」を新しい内容で上書きしました`);
+        return;
+      }
+    }
+
+    proj.songs.push({ id: uid(), ...payload });
     saveState();
     closeModal('song-modal');
     render();
-    showToast(id ? '曲情報を更新しました' : '曲を追加しました');
   });
 
   // =========================================================================
-  // Data Transfer / Import / Export (All / Project / Candidates)
+  // Unified Transfer Modal (All Data / Project / Candidates)
   // =========================================================================
-  function buildProjectPayload(proj) {
+  function buildProjectExportData(proj) {
     return {
-      kind: 'setlist-project-v1',
-      project: {
-        name: proj.name,
-        groups: proj.groups.map(g => ({
-          id: g.id,
-          name: g.name,
-          color: g.color || PALETTE[0],
-          collapsed: !!g.collapsed
-        })),
-        songs: proj.songs.map(s => ({ ...s })),
-        setlists: proj.setlists.map(sl => ({
-          name: sl.name,
-          items: sl.items.map(it => ({
-            songId: it.songId,
-            note2: it.note2 || ''
-          }))
-        }))
-      }
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      project: proj
     };
   }
 
-  function buildCandidatesPayload(proj) {
+  function buildAllExportData() {
+    return {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      state
+    };
+  }
+
+  function buildSongsExportData(proj) {
     const groupMap = new Map(proj.groups.map(g => [g.id, g.name]));
     return proj.songs.map(s => ({
       title: s.title,
-      group: groupMap.get(s.groupId) || '未分類',
-      duration: s.duration,
-      bpmStart: s.bpmStart,
-      bpmEnd: s.bpmEnd,
-      keyStart: s.keyStart,
-      keyEnd: s.keyEnd,
-      chordStart: s.chordStart,
-      chordEnd: s.chordEnd,
-      note1: s.note1
+      group: groupMap.get(s.groupId) || '',
+      duration: s.duration || '',
+      bpmStart: s.bpmStart || '',
+      bpmEnd: s.bpmEnd || '',
+      keyStart: s.keyStart || '',
+      keyEnd: s.keyEnd || '',
+      chordStart: s.chordStart || '',
+      chordEnd: s.chordEnd || '',
+      note1: s.note1 || ''
     }));
   }
 
-  function getExportObjectByScope(scope) {
+  function getTransferDefaultFilename(scope) {
     const proj = getCurrentProject();
-    if (scope === 'all') return state;
-    if (scope === 'project') return buildProjectPayload(proj);
-    return buildCandidatesPayload(proj);
-  }
-
-  function getDefaultFileNameByScope(scope) {
-    const date = new Date().toISOString().slice(0, 10);
-    const proj = getCurrentProject();
-    const safeProj = (proj.name || 'project').replace(/[\\/:*?"<>|]/g, '_');
-    if (scope === 'all') return `setlist-all-${date}.json`;
-    if (scope === 'project') return `setlist-project-${safeProj}-${date}.json`;
-    return `setlist-candidates-${safeProj}-${date}.json`;
-  }
-
-  function applyImportedData(scope, parsed, targetGroupIdFallback = null) {
-    if (scope === 'all') {
-      if (!parsed || !Array.isArray(parsed.projects) || !parsed.projects.length) {
-        throw new Error('全データの形式が正しくありません（projects配列が必要です）');
-      }
-      if (!confirm('現在の全データを読み込んだ内容で上書きしますか？')) return false;
-      state = {
-        currentProjectId: parsed.currentProjectId || parsed.projects[0].id,
-        colorMode: parsed.colorMode === 'bpm' ? 'bpm' : 'group',
-        bpmRange: {
-          min: Number(parsed.bpmRange?.min) || 50,
-          max: Number(parsed.bpmRange?.max) || 200
-        },
-        layout: {
-          poolWidth: Number(parsed.layout?.poolWidth) || state.layout?.poolWidth || DEFAULT_POOL_WIDTH
-        },
-        projects: parsed.projects
-      };
-      saveState();
-      render();
-      showToast('全データを復元しました');
-      return true;
-    }
-
-    if (scope === 'project') {
-      const rawProj = parsed?.project && typeof parsed.project === 'object' ? parsed.project : parsed;
-      if (!rawProj || !Array.isArray(rawProj.songs)) {
-        throw new Error('プロジェクトデータの形式が正しくありません');
-      }
-      const oldGroupIdMap = new Map();
-      const newGroups = Array.isArray(rawProj.groups) && rawProj.groups.length
-        ? rawProj.groups.map((g, idx) => {
-            const nid = uid();
-            if (g.id) oldGroupIdMap.set(g.id, nid);
-            return {
-              id: nid,
-              name: String(g.name || '未分類'),
-              color: g.color || PALETTE[idx % PALETTE.length],
-              collapsed: !!g.collapsed
-            };
-          })
-        : [{ id: uid(), name: '未分類', color: PALETTE[0], collapsed: false }];
-
-      const fallbackGroupId = newGroups[0].id;
-      const oldSongIdMap = new Map();
-      const newSongs = rawProj.songs
-        .filter(s => s && s.title)
-        .map(s => {
-          const nid = uid();
-          if (s.id) oldSongIdMap.set(s.id, nid);
-          const bpmStart = String(s.bpmStart ?? s.bpm ?? '');
-          const keyStart = String(s.keyStart ?? s.key ?? '');
-          return {
-            id: nid,
-            groupId: oldGroupIdMap.get(s.groupId) || fallbackGroupId,
-            title: String(s.title),
-            duration: String(s.duration ?? ''),
-            bpmStart,
-            bpmEnd: String(s.bpmEnd ?? bpmStart),
-            keyStart,
-            keyEnd: String(s.keyEnd ?? keyStart),
-            chordStart: String(s.chordStart ?? ''),
-            chordEnd: String(s.chordEnd ?? ''),
-            note1: String(s.note1 ?? s.note ?? '')
-          };
-        });
-
-      const newSetlists = Array.isArray(rawProj.setlists)
-        ? rawProj.setlists.map((sl, idx) => ({
-            id: uid(),
-            name: String(sl.name || `案${idx + 1}`),
-            items: Array.isArray(sl.items)
-              ? sl.items
-                  .map(it => {
-                    const mappedSongId = oldSongIdMap.get(it.songId) || (newSongs.find(ns => ns.id === it.songId)?.id);
-                    if (!mappedSongId) return null;
-                    return {
-                      uid: uid(),
-                      songId: mappedSongId,
-                      note2: String(it.note2 || '')
-                    };
-                  })
-                  .filter(Boolean)
-              : []
-          }))
-        : [{ id: uid(), name: '案1', items: [] }];
-
-      const addedProj = {
-        id: uid(),
-        name: String(rawProj.name || '読込プロジェクト'),
-        groups: newGroups,
-        songs: newSongs,
-        setlists: newSetlists.length ? newSetlists : [{ id: uid(), name: '案1', items: [] }]
-      };
-
-      state.projects.push(addedProj);
-      state.currentProjectId = addedProj.id;
-      saveState();
-      render();
-      showToast(`プロジェクト「${addedProj.name}」を追加しました`);
-      return true;
-    }
-
-    const proj = getCurrentProject();
-    const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.songs) ? parsed.songs : null);
-    if (!list) throw new Error('曲候補は配列形式のJSON（または圧縮コード）を指定してください');
-
-    const defaultGroupId = targetGroupIdFallback || proj.groups[0].id;
-    let addedCount = 0;
-    list.forEach(item => {
-      if (!item || !item.title) return;
-      let targetGroupId = defaultGroupId;
-      if (item.group && typeof item.group === 'string') {
-        const gName = item.group.trim();
-        let found = proj.groups.find(g => g.name === gName);
-        if (!found) {
-          found = {
-            id: uid(),
-            name: gName,
-            color: PALETTE[proj.groups.length % PALETTE.length],
-            collapsed: false
-          };
-          proj.groups.push(found);
-        }
-        targetGroupId = found.id;
-      }
-      const bpmStart = String(item.bpmStart ?? item.bpm ?? '');
-      const keyStart = String(item.keyStart ?? item.key ?? '');
-      proj.songs.push({
-        id: uid(),
-        groupId: targetGroupId,
-        title: String(item.title),
-        duration: String(item.duration ?? ''),
-        bpmStart,
-        bpmEnd: String(item.bpmEnd ?? bpmStart),
-        keyStart,
-        keyEnd: String(item.keyEnd ?? keyStart),
-        chordStart: String(item.chordStart ?? ''),
-        chordEnd: String(item.chordEnd ?? ''),
-        note1: String(item.note1 ?? item.note ?? '')
-      });
-      addedCount++;
-    });
-
-    saveState();
-    render();
-    showToast(`${addedCount}曲を曲候補に追加しました`);
-    return true;
+    const safeName = (proj.name || 'project').replace(/[\\/:*?"<>|]/g, '_');
+    if (scope === 'all') return `setlist-all-${safeName}.json`;
+    if (scope === 'project') return `setlist-project-${safeName}.json`;
+    return `setlist-songs-${safeName}.json`;
   }
 
   async function openTransferModal(scope, options = {}) {
@@ -3301,171 +3667,336 @@
     const titleEl = document.getElementById('transfer-modal-title');
     const descEl = document.getElementById('transfer-mode-desc');
     const groupField = document.getElementById('transfer-group-field');
-    const groupSel = document.getElementById('transfer-target-group');
+    const groupSelect = document.getElementById('transfer-target-group');
     const ta = document.getElementById('transfer-textarea');
 
-    if (scope === 'all') {
-      titleEl.textContent = '全データ 入出力（全体バックアップ）';
-      descEl.textContent = '全プロジェクトとカラー設定を丸ごと扱います。取り込み時は現在の全データを上書きします。';
-      groupField.style.display = 'none';
-    } else if (scope === 'project') {
-      titleEl.textContent = options.mode === 'code-save'
-        ? `このプロジェクトのデータを圧縮コードで保存（${proj.name}）`
-        : options.mode === 'code-load'
-          ? `このプロジェクトのデータを圧縮コードで復元（${proj.name}）`
-          : `このプロジェクトの入出力（${proj.name}）`;
-      descEl.textContent = '選択中プロジェクトの曲候補・グループ・セットリスト案・備考2を扱います。取り込み時は新規プロジェクトとして追加されます。';
-      groupField.style.display = 'none';
-    } else {
-      titleEl.textContent = `曲候補 JSON / コード入出力（${proj.name}）`;
-      descEl.textContent = '曲候補リストのみを扱います。手編集・外部生成には生JSON、チャット共有には圧縮コード（SL1:...）が便利です。';
-      groupSel.innerHTML = proj.groups.map(g =>
-        `<option value="${g.id}">${escapeHtml(g.name)}</option>`
-      ).join('');
-      groupField.style.display = 'flex';
-    }
+    groupSelect.innerHTML = proj.groups.map(g =>
+      `<option value="${g.id}">${escapeHtml(g.name)}</option>`
+    ).join('');
 
-    if (options.presetCompressedProject) {
-      const code = await compressToCode(buildProjectPayload(proj));
-      ta.value = code;
-      await copyTextToClipboard(code, `「${proj.name}」の圧縮コードをコピーしました`);
+    if (scope === 'all') {
+      titleEl.textContent = '全データの保存・復元';
+      groupField.style.display = 'none';
+      descEl.textContent = '全プロジェクト・設定を含むデータです。上書きで置換、追加でプロジェクトを追加します。';
+      ta.value = options.prefillText !== undefined ? options.prefillText : JSON.stringify(buildAllExportData(), null, 2);
+    } else if (scope === 'project') {
+      titleEl.textContent = `プロジェクトデータ入出力（${proj.name}）`;
+      groupField.style.display = 'none';
+      descEl.textContent = 'このプロジェクトのグループ・曲候補・セットリストです。上書きで現プロジェクトを置換、追加で別プロジェクトとして追加します。';
+      ta.value = options.prefillText !== undefined ? options.prefillText : JSON.stringify(buildProjectExportData(proj), null, 2);
     } else {
-      ta.value = '';
+      titleEl.textContent = `曲情報JSON入出力（${proj.name}）`;
+      groupField.style.display = 'flex';
+      descEl.textContent = '曲配列JSONまたは圧縮コード（SL1:...）を扱えます。追加時はタイトル完全一致があれば差分のみ追加／重複して追加／上書きを選べます。';
+      ta.value = options.prefillText !== undefined ? options.prefillText : JSON.stringify(buildSongsExportData(proj), null, 2);
     }
 
     document.getElementById('transfer-modal').classList.add('open');
-    if (options.focusTextarea) {
-      ta.focus();
+  }
+
+  async function applyImportedData(parsed, mode) {
+    const proj = getCurrentProject();
+    const isAppend = mode === 'append';
+
+    if (activeTransferScope === 'all') {
+      const nextState = parsed && parsed.state ? parsed.state : parsed;
+      if (!nextState || !Array.isArray(nextState.projects) || !nextState.projects.length) {
+        throw new Error('全データの形式が正しくありません');
+      }
+      if (!isAppend) {
+        state = {
+          currentProjectId: nextState.currentProjectId || nextState.projects[0].id,
+          colorMode: nextState.colorMode === 'bpm' ? 'bpm' : 'group',
+          compactPool: !!nextState.compactPool,
+          bpmRange: nextState.bpmRange && Number(nextState.bpmRange.max) > Number(nextState.bpmRange.min)
+            ? { min: Number(nextState.bpmRange.min), max: Number(nextState.bpmRange.max) }
+            : { min: 50, max: 200 },
+          layout: nextState.layout && typeof nextState.layout.poolWidth === 'number'
+            ? { poolWidth: nextState.layout.poolWidth }
+            : { poolWidth: DEFAULT_POOL_WIDTH },
+          projects: nextState.projects
+        };
+        saveState();
+        closeModal('transfer-modal');
+        render();
+        showToast('全データを上書き復元しました');
+        return;
+      }
+
+      const existingIds = new Set(state.projects.map(p => p.id));
+      let addedCount = 0;
+      nextState.projects.forEach(p => {
+        if (!p || !Array.isArray(p.songs)) return;
+        const cloned = JSON.parse(JSON.stringify(p));
+        if (!cloned.id || existingIds.has(cloned.id)) {
+          cloned.id = uid();
+        }
+        existingIds.add(cloned.id);
+        cloned.name = `${cloned.name || 'プロジェクト'} (追加)`;
+        state.projects.push(cloned);
+        addedCount++;
+      });
+      if (!addedCount) throw new Error('追加できるプロジェクトが見つかりませんでした');
+      saveState();
+      closeModal('transfer-modal');
+      render();
+      showToast(`${addedCount}件のプロジェクトを追加しました`);
+      return;
+    }
+
+    if (activeTransferScope === 'project') {
+      const incomingProj = parsed && parsed.project ? parsed.project : parsed;
+      if (!incomingProj || !Array.isArray(incomingProj.songs)) {
+        throw new Error('プロジェクトデータの形式が正しくありません');
+      }
+      const cloned = JSON.parse(JSON.stringify(incomingProj));
+      if (!Array.isArray(cloned.groups) || !cloned.groups.length) {
+        cloned.groups = [{ id: uid(), name: '未分類', color: PALETTE[0], collapsed: false }];
+      }
+      if (!Array.isArray(cloned.setlists)) {
+        cloned.setlists = [];
+      }
+
+      if (!isAppend) {
+        cloned.id = proj.id;
+        cloned.name = cloned.name || proj.name;
+        const idx = state.projects.findIndex(p => p.id === proj.id);
+        state.projects[idx] = cloned;
+        saveState();
+        closeModal('transfer-modal');
+        render();
+        showToast(`「${cloned.name}」を上書き復元しました`);
+        return;
+      }
+
+      cloned.id = uid();
+      cloned.name = `${cloned.name || 'プロジェクト'} (追加)`;
+      state.projects.push(cloned);
+      state.currentProjectId = cloned.id;
+      saveState();
+      closeModal('transfer-modal');
+      render();
+      showToast(`「${cloned.name}」を追加しました`);
+      return;
+    }
+
+    // scope === 'songs'
+    const rawSongs = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.songs) ? parsed.songs : null);
+    if (!rawSongs) throw new Error('曲配列JSON（[...]）を指定してください');
+
+    const fallbackGroupId = document.getElementById('transfer-target-group').value || proj.groups[0].id;
+    const groupByName = new Map(proj.groups.map(g => [g.name.trim(), g.id]));
+    const groupById = new Set(proj.groups.map(g => g.id));
+
+    const resolveGroupId = raw => {
+      if (raw.groupId && groupById.has(raw.groupId)) return raw.groupId;
+      if (typeof raw.group === 'string' && raw.group.trim()) {
+        const gName = raw.group.trim();
+        if (groupByName.has(gName)) return groupByName.get(gName);
+        const newGrp = {
+          id: uid(),
+          name: gName,
+          color: PALETTE[proj.groups.length % PALETTE.length],
+          collapsed: false
+        };
+        proj.groups.push(newGrp);
+        groupByName.set(gName, newGrp.id);
+        return newGrp.id;
+      }
+      return fallbackGroupId;
+    };
+
+    const normalizedIncoming = rawSongs.map(raw => {
+      const bpmStart = String(raw.bpmStart ?? raw.bpm ?? '').trim();
+      const bpmEnd = String(raw.bpmEnd ?? bpmStart).trim();
+      const keyStart = String(raw.keyStart ?? raw.key ?? '').trim();
+      const keyEnd = String(raw.keyEnd ?? keyStart).trim();
+      const title = String(raw.title ?? '無題').trim() || '無題';
+      return {
+        groupId: resolveGroupId(raw),
+        title,
+        duration: String(raw.duration ?? '').trim(),
+        bpmStart,
+        bpmEnd,
+        keyStart,
+        keyEnd,
+        chordStart: String(raw.chordStart ?? '').trim(),
+        chordEnd: String(raw.chordEnd ?? '').trim(),
+        note1: String(raw.note1 ?? raw.note ?? '').trim()
+      };
+    });
+
+    if (!isAppend) {
+      proj.songs = normalizedIncoming.map(item => ({ id: uid(), ...item }));
+      const validIds = new Set(proj.songs.map(s => s.id));
+      proj.setlists.forEach(sl => {
+        sl.items = sl.items.filter(it => validIds.has(it.songId));
+      });
+      saveState();
+      closeModal('transfer-modal');
+      render();
+      showToast(`${proj.songs.length}曲で上書きしました`);
+      return;
+    }
+
+    const existingTitleMap = new Map();
+    proj.songs.forEach(s => {
+      const key = normalizeTitleForMatch(s.title);
+      if (!existingTitleMap.has(key)) existingTitleMap.set(key, []);
+      existingTitleMap.get(key).push(s);
+    });
+
+    const matchedTitles = normalizedIncoming
+      .map(item => normalizeTitleForMatch(item.title))
+      .filter(t => existingTitleMap.has(t));
+
+    let dupMode = 'duplicate';
+    if (matchedTitles.length > 0) {
+      const chosen = await promptDuplicateResolution(matchedTitles, '曲情報JSONの追加');
+      if (!chosen) return;
+      dupMode = chosen;
+    }
+
+    let addedCount = 0;
+    let skippedCount = 0;
+    let overwrittenCount = 0;
+
+    normalizedIncoming.forEach(item => {
+      const key = normalizeTitleForMatch(item.title);
+      const targets = existingTitleMap.get(key) || [];
+
+      if (targets.length > 0 && dupMode === 'diff') {
+        skippedCount++;
+        return;
+      }
+
+      if (targets.length > 0 && dupMode === 'overwrite') {
+        targets.forEach(existing => {
+          Object.assign(existing, item);
+          overwrittenCount++;
+        });
+        return;
+      }
+
+      proj.songs.push({ id: uid(), ...item });
+      addedCount++;
+    });
+
+    saveState();
+    closeModal('transfer-modal');
+    render();
+
+    if (matchedTitles.length > 0) {
+      showToast(`追加:${addedCount} / 上書き:${overwrittenCount} / スキップ:${skippedCount}`);
+    } else {
+      showToast(`${addedCount}曲を追加しました`);
     }
   }
 
+  // =========================================================================
+  // Header & Modal Events
+  // =========================================================================
   const fileDropdown = document.getElementById('file-dropdown');
-  document.getElementById('btn-file-menu').addEventListener('click', e => {
+  const btnFileMenu = document.getElementById('btn-file-menu');
+  const poolMenuDropdown = document.getElementById('pool-menu-dropdown');
+  const btnPoolMenu = document.getElementById('btn-pool-menu');
+
+  btnFileMenu.addEventListener('click', e => {
     e.stopPropagation();
-    syncMenuStates();
-    fileDropdown.classList.toggle('open');
+    const willOpen = !fileDropdown.classList.contains('open');
+    closeAllDropdowns(willOpen ? fileDropdown : null);
+    fileDropdown.classList.toggle('open', willOpen);
   });
+
+  btnPoolMenu.addEventListener('click', e => {
+    e.stopPropagation();
+    const willOpen = !poolMenuDropdown.classList.contains('open');
+    closeAllDropdowns(willOpen ? poolMenuDropdown : null);
+    poolMenuDropdown.classList.toggle('open', willOpen);
+  });
+
   document.addEventListener('click', e => {
-    if (!fileDropdown.contains(e.target)) {
-      fileDropdown.classList.remove('open');
+    if (!e.target.closest('.dropdown')) {
+      closeAllDropdowns();
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeAllDropdowns();
+      if (duplicateResolver) {
+        finishDuplicateModal(null);
+      }
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
     }
   });
 
   document.querySelectorAll('#file-dropdown [data-io-action]').forEach(btn => {
     btn.addEventListener('click', async () => {
-      if (btn.disabled) return;
+      closeAllDropdowns();
       const act = btn.dataset.ioAction;
-      fileDropdown.classList.remove('open');
+      const proj = getCurrentProject();
 
-      if (act === 'save-all') {
-        downloadTextFile(getDefaultFileNameByScope('all'), JSON.stringify(state, null, 2));
-        showToast('全データを保存しました');
+      if (act === 'new-project') {
+        const name = prompt('新規プロジェクト名を入力', `プロジェクト ${state.projects.length + 1}`);
+        if (!name || !name.trim()) return;
+        const g1 = uid();
+        const newProj = {
+          id: uid(),
+          name: name.trim(),
+          groups: [{ id: g1, name: '未分類', color: PALETTE[0], collapsed: false }],
+          songs: [],
+          setlists: [{ id: uid(), name: 'セットリスト案 1', compact: false, items: [] }]
+        };
+        state.projects.push(newProj);
+        state.currentProjectId = newProj.id;
+        saveState();
+        render();
+        showToast(`プロジェクト「${newProj.name}」を作成しました`);
+      } else if (act === 'rename-project') {
+        const nextName = prompt('プロジェクト名を変更', proj.name);
+        if (!nextName || !nextName.trim()) return;
+        proj.name = nextName.trim();
+        saveState();
+        render();
+        showToast('プロジェクト名を変更しました');
+      } else if (act === 'delete-project') {
+        if (state.projects.length <= 1) {
+          showToast('最後のプロジェクトは削除できません');
+          return;
+        }
+        if (!confirm(`プロジェクト「${proj.name}」を削除しますか？\n（含まれる曲候補・セットリストも削除されます）`)) return;
+        state.projects = state.projects.filter(p => p.id !== proj.id);
+        state.currentProjectId = state.projects[0].id;
+        saveState();
+        render();
+        showToast('プロジェクトを削除しました');
+      } else if (act === 'color-mode') {
+        openColorModeModal();
+      } else if (act === 'save-all') {
+        openTransferModal('all');
       } else if (act === 'load-all') {
-        pendingFileTarget = 'load-all';
-        document.getElementById('hidden-file-input').click();
+        openTransferModal('all', { prefillText: '' });
       } else if (act === 'save-project-file') {
-        const proj = getCurrentProject();
-        downloadTextFile(getDefaultFileNameByScope('project'), JSON.stringify(buildProjectPayload(proj), null, 2));
-        showToast(`プロジェクト「${proj.name}」をファイルで保存しました`);
+        downloadTextFile(
+          `setlist-project-${(proj.name || 'project').replace(/[\\/:*?"<>|]/g, '_')}.json`,
+          JSON.stringify(buildProjectExportData(proj), null, 2)
+        );
+        showToast('プロジェクトファイルを保存しました');
       } else if (act === 'load-project-file') {
-        pendingFileTarget = 'load-project';
+        pendingFileAction = { scope: 'project', mode: 'overwrite' };
         document.getElementById('hidden-file-input').click();
       } else if (act === 'save-project-code') {
-        await openTransferModal('project', { mode: 'code-save', presetCompressedProject: true });
+        const code = await compressToCode(buildProjectExportData(proj));
+        await copyTextToClipboard(code, 'プロジェクトの圧縮コードをクリップボードにコピーしました');
+        openTransferModal('project', { prefillText: code });
       } else if (act === 'load-project-code') {
-        await openTransferModal('project', { mode: 'code-load', focusTextarea: true });
+        openTransferModal('project', { prefillText: '' });
       } else if (act === 'reorder-setlists') {
         openReorderSetlistsModal();
       }
     });
   });
-
-  document.getElementById('hidden-file-input').addEventListener('change', e => {
-    const file = e.target.files[0];
-    const target = pendingFileTarget;
-    pendingFileTarget = null;
-    e.target.value = '';
-    if (!file || !target) return;
-
-    const reader = new FileReader();
-    reader.onload = async ev => {
-      try {
-        const text = String(ev.target.result || '');
-        if (target === 'transfer-modal') {
-          document.getElementById('transfer-textarea').value = text.trim();
-          showToast('ファイル内容を入力欄に読み込みました');
-          return;
-        }
-        const parsed = await parseCodeOrJson(text);
-        if (target === 'load-all') {
-          applyImportedData('all', parsed);
-        } else if (target === 'load-project') {
-          applyImportedData('project', parsed);
-        }
-      } catch (err) {
-        alert('読み込みエラー:\n' + err.message);
-      }
-    };
-    reader.readAsText(file);
-  });
-
-  document.getElementById('btn-transfer-file-load').addEventListener('click', () => {
-    pendingFileTarget = 'transfer-modal';
-    document.getElementById('hidden-file-input').click();
-  });
-
-  document.getElementById('btn-transfer-file-save').addEventListener('click', () => {
-    const obj = getExportObjectByScope(activeTransferScope);
-    downloadTextFile(getDefaultFileNameByScope(activeTransferScope), JSON.stringify(obj, null, 2));
-    showToast('JSONファイルを保存しました');
-  });
-
-  document.getElementById('btn-transfer-copy-raw').addEventListener('click', async () => {
-    const obj = getExportObjectByScope(activeTransferScope);
-    const rawStr = JSON.stringify(obj, null, 2);
-    document.getElementById('transfer-textarea').value = rawStr;
-    await copyTextToClipboard(rawStr, '生JSONをクリップボードにコピーしました');
-  });
-
-  document.getElementById('btn-transfer-copy-comp').addEventListener('click', async () => {
-    const obj = getExportObjectByScope(activeTransferScope);
-    const code = await compressToCode(obj);
-    document.getElementById('transfer-textarea').value = code;
-    await copyTextToClipboard(code, '圧縮コードをクリップボードにコピーしました');
-  });
-
-  document.getElementById('btn-transfer-apply').addEventListener('click', async () => {
-    const rawInput = document.getElementById('transfer-textarea').value;
-    try {
-      const parsed = await parseCodeOrJson(rawInput);
-      const fallbackGroup = document.getElementById('transfer-target-group').value;
-      const ok = applyImportedData(activeTransferScope, parsed, fallbackGroup);
-      if (ok) closeModal('transfer-modal');
-    } catch (err) {
-      alert('データの解析に失敗しました:\n' + err.message);
-    }
-  });
-
-  document.getElementById('color-mode-select').addEventListener('change', e => {
-    state.colorMode = e.target.value;
-    saveState();
-    render();
-  });
-
-  function updateBpmRangeFromInputs() {
-    const minVal = parseInt(document.getElementById('bpm-min-input').value, 10);
-    const maxVal = parseInt(document.getElementById('bpm-max-input').value, 10);
-    if (!Number.isNaN(minVal) && minVal > 0) state.bpmRange.min = minVal;
-    if (!Number.isNaN(maxVal) && maxVal > state.bpmRange.min) state.bpmRange.max = maxVal;
-    saveState();
-    if (state.colorMode === 'bpm') {
-      renderPool();
-      renderBoard();
-    }
-  }
-
-  document.getElementById('bpm-min-input').addEventListener('change', updateBpmRangeFromInputs);
-  document.getElementById('bpm-max-input').addEventListener('change', updateBpmRangeFromInputs);
 
   document.getElementById('project-select').addEventListener('change', e => {
     state.currentProjectId = e.target.value;
@@ -3473,71 +4004,168 @@
     render();
   });
 
-  document.getElementById('btn-new-project').addEventListener('click', () => {
-    const name = prompt('新規プロジェクト名を入力', `ライブ企画 ${state.projects.length + 1}`);
-    if (!name || !name.trim()) return;
-    const newProj = {
-      id: uid(),
-      name: name.trim(),
-      groups: [{ id: uid(), name: '未分類', color: PALETTE[0], collapsed: false }],
-      songs: [],
-      setlists: [{ id: uid(), name: '案1', items: [] }]
-    };
-    state.projects.push(newProj);
-    state.currentProjectId = newProj.id;
+  document.getElementById('btn-toggle-compact-pool').addEventListener('click', () => {
+    state.compactPool = !state.compactPool;
     saveState();
-    render();
-    showToast(`プロジェクト「${newProj.name}」を作成しました`);
+    syncCompactPoolUI();
   });
-
-  document.getElementById('btn-rename-project').addEventListener('click', () => {
-    const proj = getCurrentProject();
-    const name = prompt('プロジェクト名を変更', proj.name);
-    if (!name || !name.trim()) return;
-    proj.name = name.trim();
-    saveState();
-    renderProjectSelect();
-  });
-
-  document.getElementById('btn-delete-project').addEventListener('click', () => {
-    if (state.projects.length <= 1) {
-      alert('最後のプロジェクトは削除できません');
-      return;
-    }
-    const proj = getCurrentProject();
-    if (!confirm(`プロジェクト「${proj.name}」を完全に削除しますか？`)) return;
-    state.projects = state.projects.filter(p => p.id !== proj.id);
-    state.currentProjectId = state.projects[0].id;
-    saveState();
-    render();
-    showToast('プロジェクトを削除しました');
-  });
-
-  document.getElementById('btn-add-song').addEventListener('click', () => openSongModal(null));
 
   document.getElementById('btn-add-group').addEventListener('click', () => {
-    const proj = getCurrentProject();
-    const name = prompt('新しいグループ名（例: 1st Album, Drop D, カバー曲）');
+    closeAllDropdowns();
+    const name = prompt('追加するグループ名を入力');
     if (!name || !name.trim()) return;
-    const color = PALETTE[proj.groups.length % PALETTE.length];
-    proj.groups.push({ id: uid(), name: name.trim(), color, collapsed: false });
+    const proj = getCurrentProject();
+    proj.groups.push({
+      id: uid(),
+      name: name.trim(),
+      color: PALETTE[proj.groups.length % PALETTE.length],
+      collapsed: false
+    });
     saveState();
-    renderPool();
+    render();
   });
 
-  document.getElementById('pool-search').addEventListener('input', renderPool);
+  document.getElementById('btn-add-song').addEventListener('click', () => {
+    closeAllDropdowns();
+    openSongModal();
+  });
 
   document.getElementById('btn-import-songs').addEventListener('click', () => {
-    openTransferModal('candidates');
+    closeAllDropdowns();
+    openTransferModal('songs');
   });
 
-  document.querySelectorAll('.modal-backdrop').forEach(bd => {
-    bd.addEventListener('click', e => {
-      if (e.target === bd) bd.classList.remove('open');
+  document.getElementById('pool-search').addEventListener('input', () => renderPool());
+
+  // Transfer modal controls
+  document.getElementById('btn-transfer-file-load-overwrite').addEventListener('click', () => {
+    pendingFileAction = { scope: activeTransferScope, mode: 'overwrite' };
+    document.getElementById('hidden-file-input').click();
+  });
+
+  document.getElementById('btn-transfer-file-load-append').addEventListener('click', () => {
+    pendingFileAction = { scope: activeTransferScope, mode: 'append' };
+    document.getElementById('hidden-file-input').click();
+  });
+
+  document.getElementById('btn-transfer-file-save').addEventListener('click', () => {
+    const proj = getCurrentProject();
+    const taVal = document.getElementById('transfer-textarea').value.trim();
+    let content = taVal;
+    if (!content) {
+      if (activeTransferScope === 'all') content = JSON.stringify(buildAllExportData(), null, 2);
+      else if (activeTransferScope === 'project') content = JSON.stringify(buildProjectExportData(proj), null, 2);
+      else content = JSON.stringify(buildSongsExportData(proj), null, 2);
+    }
+    downloadTextFile(getTransferDefaultFilename(activeTransferScope), content);
+    showToast('ファイルを保存しました');
+  });
+
+  document.getElementById('btn-transfer-copy-raw').addEventListener('click', async () => {
+    const proj = getCurrentProject();
+    let rawStr = document.getElementById('transfer-textarea').value.trim();
+    if (!rawStr || rawStr.startsWith(COMP_PREFIX)) {
+      if (activeTransferScope === 'all') rawStr = JSON.stringify(buildAllExportData(), null, 2);
+      else if (activeTransferScope === 'project') rawStr = JSON.stringify(buildProjectExportData(proj), null, 2);
+      else rawStr = JSON.stringify(buildSongsExportData(proj), null, 2);
+      document.getElementById('transfer-textarea').value = rawStr;
+    } else {
+      try {
+        const obj = await parseCodeOrJson(rawStr);
+        rawStr = JSON.stringify(obj, null, 2);
+        document.getElementById('transfer-textarea').value = rawStr;
+      } catch (_) {}
+    }
+    await copyTextToClipboard(rawStr, '生JSONをコピーしました');
+  });
+
+  document.getElementById('btn-transfer-copy-comp').addEventListener('click', async () => {
+    const proj = getCurrentProject();
+    const taVal = document.getElementById('transfer-textarea').value.trim();
+    try {
+      let targetObj;
+      if (taVal) {
+        targetObj = await parseCodeOrJson(taVal);
+      } else if (activeTransferScope === 'all') {
+        targetObj = buildAllExportData();
+      } else if (activeTransferScope === 'project') {
+        targetObj = buildProjectExportData(proj);
+      } else {
+        targetObj = buildSongsExportData(proj);
+      }
+      const comp = await compressToCode(targetObj);
+      document.getElementById('transfer-textarea').value = comp;
+      await copyTextToClipboard(comp, '圧縮コードをコピーしました');
+    } catch (err) {
+      alert('圧縮コードの生成に失敗しました: ' + err.message);
+    }
+  });
+
+  document.getElementById('btn-transfer-apply-overwrite').addEventListener('click', async () => {
+    try {
+      const parsed = await parseCodeOrJson(document.getElementById('transfer-textarea').value);
+      await applyImportedData(parsed, 'overwrite');
+    } catch (err) {
+      alert('読み込みに失敗しました: ' + err.message);
+    }
+  });
+
+  document.getElementById('btn-transfer-apply-append').addEventListener('click', async () => {
+    try {
+      const parsed = await parseCodeOrJson(document.getElementById('transfer-textarea').value);
+      await applyImportedData(parsed, 'append');
+    } catch (err) {
+      alert('読み込みに失敗しました: ' + err.message);
+    }
+  });
+
+  document.getElementById('hidden-file-input').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const action = pendingFileAction || { scope: activeTransferScope, mode: 'overwrite' };
+    pendingFileAction = null;
+
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const text = String(reader.result || '');
+        const parsed = await parseCodeOrJson(text);
+        if (action.scope === 'project' && action.mode === 'overwrite' && !document.getElementById('transfer-modal').classList.contains('open')) {
+          activeTransferScope = 'project';
+          await applyImportedData(parsed, 'overwrite');
+        } else {
+          activeTransferScope = action.scope;
+          await openTransferModal(action.scope, { prefillText: text });
+          await applyImportedData(parsed, action.mode);
+        }
+      } catch (err) {
+        alert('ファイル読み込みエラー: ' + err.message);
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  window.closeModal = id => {
+    document.getElementById(id).classList.remove('open');
+  };
+
+  document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+    backdrop.addEventListener('click', e => {
+      if (e.target === backdrop) {
+        if (backdrop.id === 'duplicate-title-modal') {
+          finishDuplicateModal(null);
+        } else {
+          backdrop.classList.remove('open');
+        }
+      }
     });
   });
 
   render();
+  if (wasResetRequested) {
+    showToast('初期ダミーデータにリセットしました');
+  }
 })();
 </script>
 </body>
