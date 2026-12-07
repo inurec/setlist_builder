@@ -657,15 +657,17 @@
     color: #fff;
   }
 
+  /* ハンドルは曲名の行の高さに合わせて縦に伸ばし、中身は縦中央 */
   .pool-song-handle {
     width: 22px;
-    height: 24px;
+    min-height: 24px;
+    align-self: stretch;
   }
 
   .set-item-handle {
     width: 22px;
+    min-height: 24px;
     align-self: stretch;
-    min-height: 36px;
   }
 
   .reorder-row-handle {
@@ -937,7 +939,7 @@
 
   .pool-song-title-wrap {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     gap: 6px;
     min-width: 0;
     flex: 1;
@@ -950,6 +952,7 @@
     word-break: break-word;
     min-width: 0;
     flex: 1;
+    align-self: center;
   }
 
   .pool-song-footer {
@@ -965,12 +968,41 @@
     flex-shrink: 0;
   }
 
-  /* 最初のセットリストへ追加（タイトル行の右端・簡略表示でも出す） */
+  /* 最初のセットリストへ追加：カード右端に上から下まで接する帯（左に縦線）。簡略表示でも出す */
   .add-first-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-left: 1px solid;
+    border-left-color: inherit;   /* カードの枠線と同じ色 */
+    border-radius: 0 3px 3px 0;
+  }
+
+  .add-first-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: transparent;
+    border-left-color: inherit;
+  }
+
+  /* 編集・削除のアイコンボタン */
+  .icon-btn.icon-only {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
+  }
+
+  .icon-btn.icon-only svg {
+    width: 14px;
+    height: 14px;
+    display: block;
   }
 
   .add-first-icon {
@@ -1170,6 +1202,21 @@
     gap: 4px;
   }
 
+  /* 通し番号行＋曲名行。タッチ端末ではこの2行にまたがるハンドルを左に置く */
+  .set-head {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .set-head-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
   /* 1行目：通し番号＋グループ名（右端に✕）、2行目：曲名（行頭から） */
   .set-top {
     display: flex;
@@ -1226,11 +1273,6 @@
     gap: 3px 10px;
     font-size: 12px;
     color: var(--text-sub);
-  }
-
-  .set-specs .changed {
-    color: #f0b866;
-    font-weight: 600;
   }
 
   .set-note1 {
@@ -1586,7 +1628,7 @@
 
     .pool-song-handle {
       width: 20px;
-      height: 22px;
+      min-height: 22px;
       font-size: 12px;
     }
 
@@ -1633,6 +1675,19 @@
     body.pool-collapsed .pool-pane,
     body.pool-collapsed .column-splitter {
       display: none;
+    }
+  }
+
+  /* 右端の「最初のセットリストへ追加」帯のぶん、カードの中身を左に寄せる */
+  .pool-song,
+  .pool-pane.compact-pool .pool-song {
+    padding-right: calc(32px + 10px);
+  }
+
+  @media (max-width: 768px) {
+    .pool-song,
+    .pool-pane.compact-pool .pool-song {
+      padding-right: calc(32px + 8px);
     }
   }
 </style>
@@ -2977,6 +3032,21 @@
     ).join('');
   }
 
+  // 時間・BPM・Key・Chord のうち、入力のある項目だけを [ラベル, 表示文字列] で返す（空欄は出さない）
+  function songSpecItems(song) {
+    const range = (a, b) => a ? (b && b !== a ? `${a}→${b}` : a) : '';
+    const items = [];
+    if (song.duration) items.push(['時間', song.duration]);
+    const bpm = range(song.bpmStart, song.bpmEnd);
+    if (bpm) items.push(['BPM', bpm]);
+    const key = range(song.keyStart, song.keyEnd);
+    if (key) items.push(['Key', key]);
+    const cs = song.chordStart, ce = song.chordEnd;
+    const chord = cs && ce ? `${cs}→${ce}` : cs ? `${cs}→` : ce ? `→${ce}` : '';
+    if (chord) items.push(['Chord', chord]);
+    return items;
+  }
+
   function renderPool() {
     const proj = getCurrentProject();
     const container = document.getElementById('pool-body');
@@ -3085,15 +3155,7 @@
         const tint = getCardTintStyle(song, group);
         if (tint) card.setAttribute('style', tint);
 
-        const bpmText = song.bpmStart
-          ? (song.bpmEnd && song.bpmEnd !== song.bpmStart ? `${song.bpmStart}→${song.bpmEnd}` : song.bpmStart)
-          : '-';
-        const keyText = song.keyStart
-          ? (song.keyEnd && song.keyEnd !== song.keyStart ? `${song.keyStart}→${song.keyEnd}` : song.keyStart)
-          : '-';
-        const chordText = (song.chordStart || song.chordEnd)
-          ? `${song.chordStart || '-'}→${song.chordEnd || '-'}`
-          : '-';
+        const specItems = songSpecItems(song);
 
         card.innerHTML = `
           <div class="pool-song-top">
@@ -3101,25 +3163,30 @@
               <button type="button" class="drag-handle pool-song-handle" title="ドラッグして移動・追加" aria-label="ドラッグして移動・追加">⋮⋮</button>
               <div class="pool-song-title">${escapeHtml(song.title)}</div>
             </div>
-            <button type="button" class="icon-btn add-first-btn" data-act="add-to-first" title="最初のセットリストへ追加" aria-label="最初のセットリストへ追加">
-              <svg class="add-first-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M3 8H13M9 4L13 8L9 12" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
           </div>
-          <div class="song-meta-grid">
-            <span class="meta-tag"><span class="meta-label">時間:</span>${escapeHtml(song.duration || '-')}</span>
-            <span class="meta-tag"><span class="meta-label">BPM:</span>${escapeHtml(bpmText)}</span>
-            <span class="meta-tag"><span class="meta-label">Key:</span>${escapeHtml(keyText)}</span>
-            <span class="meta-tag"><span class="meta-label">Chord:</span>${escapeHtml(chordText)}</span>
-          </div>
+          ${specItems.length ? `<div class="song-meta-grid">${specItems.map(([label, text]) =>
+            `<span class="meta-tag"><span class="meta-label">${label}:</span>${escapeHtml(text)}</span>`).join('')}</div>` : ''}
           ${song.note1 ? `<div class="song-note1">${escapeHtml(song.note1)}</div>` : ''}
           <div class="pool-song-footer">
             <div class="pool-song-btns">
-              <button class="icon-btn" data-act="edit">編集</button>
-              <button class="icon-btn danger" data-act="delete">削除</button>
+              <button class="icon-btn icon-only" data-act="edit" title="編集" aria-label="編集">
+                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M10.8 2.7L13.3 5.2L5.6 12.9L2.6 13.4L3.1 10.4L10.8 2.7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                  <path d="M9.4 4.1L11.9 6.6" stroke="currentColor" stroke-width="1.4"/>
+                </svg>
+              </button>
+              <button class="icon-btn danger icon-only" data-act="delete" title="削除" aria-label="削除">
+                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M2.8 4.3H13.2M6.2 4.3V2.8H9.8V4.3M4.3 4.3L5 13.2H11L11.7 4.3M6.8 6.6V11M9.2 6.6V11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
             </div>
           </div>
+          <button type="button" class="add-first-btn" data-act="add-to-first" title="最初のセットリストへ追加" aria-label="最初のセットリストへ追加">
+            <svg class="add-first-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 8H13M9 4L13 8L9 12" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         `;
 
         const songPayload = { type: 'pool-song', songId: song.id };
@@ -3341,38 +3408,25 @@
             return;
           }
 
-          const bpmChanged = song.bpmEnd && song.bpmEnd !== song.bpmStart;
-          const bpmStr = song.bpmStart
-            ? (bpmChanged ? `${song.bpmStart}→${song.bpmEnd}` : song.bpmStart)
-            : '-';
-
-          const keyChanged = song.keyEnd && song.keyEnd !== song.keyStart;
-          const keyStr = song.keyStart
-            ? (keyChanged ? `${song.keyStart}→${song.keyEnd}` : song.keyStart)
-            : '-';
-
-          const chordChanged = song.chordEnd && song.chordEnd !== song.chordStart;
-          const chordStr = (song.chordStart || song.chordEnd)
-            ? `${song.chordStart || '-'}→${song.chordEnd || '-'}`
-            : '-';
+          const specItems = songSpecItems(song);
 
           row.innerHTML = `
-            <button type="button" class="drag-handle set-item-handle" title="ドラッグして並べ替え・移動" aria-label="ドラッグして並べ替え・移動">⋮⋮</button>
             <div class="set-main">
-              <div class="set-top">
-                <div class="set-title-area">
-                  <span class="set-num">${idx + 1}</span>
-                  <span class="set-group-badge">${escapeHtml(group ? group.name : '未分類')}</span>
+              <div class="set-head">
+                <button type="button" class="drag-handle set-item-handle" title="ドラッグして並べ替え・移動" aria-label="ドラッグして並べ替え・移動">⋮⋮</button>
+                <div class="set-head-body">
+                  <div class="set-top">
+                    <div class="set-title-area">
+                      <span class="set-num">${idx + 1}</span>
+                      <span class="set-group-badge">${escapeHtml(group ? group.name : '未分類')}</span>
+                    </div>
+                    <button class="set-remove" title="リストから外す">✕</button>
+                  </div>
+                  <div class="set-title">${escapeHtml(song.title)}</div>
                 </div>
-                <button class="set-remove" title="リストから外す">✕</button>
               </div>
-              <div class="set-title">${escapeHtml(song.title)}</div>
-              <div class="set-specs">
-                <span>時間: ${escapeHtml(song.duration || '-')}</span>
-                <span class="${bpmChanged ? 'changed' : ''}">BPM: ${escapeHtml(bpmStr)}</span>
-                <span class="${keyChanged ? 'changed' : ''}">Key: ${escapeHtml(keyStr)}</span>
-                <span class="${chordChanged ? 'changed' : ''}">Chord: ${escapeHtml(chordStr)}</span>
-              </div>
+              ${specItems.length ? `<div class="set-specs">${specItems.map(([label, text]) =>
+                `<span>${label}: ${escapeHtml(text)}</span>`).join('')}</div>` : ''}
               ${song.note1 ? `<div class="set-note1">備考: ${escapeHtml(song.note1)}</div>` : ''}
               <div class="set-note2-wrap">
                 <label>備考:</label>
