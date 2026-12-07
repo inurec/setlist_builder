@@ -864,6 +864,14 @@
     flex: 1;
   }
 
+  /* 折り畳み状態：開いているときは－、閉じているときは＋ */
+  .group-toggle-icon {
+    width: 12px;
+    height: 12px;
+    display: block;
+    flex-shrink: 0;
+  }
+
   .group-name {
     font-size: 15px;
     line-height: 1.3;
@@ -1687,7 +1695,17 @@
   @media (max-width: 768px) {
     .pool-song,
     .pool-pane.compact-pool .pool-song {
-      padding-right: calc(32px + 8px);
+      padding-right: calc(20px + 8px);
+    }
+
+    /* スマホは曲名左のハンドルと同じくらいの幅に */
+    .add-first-btn {
+      width: 20px;
+    }
+
+    .add-first-icon {
+      width: 12px;
+      height: 12px;
     }
   }
 </style>
@@ -3094,7 +3112,9 @@
       header.className = 'group-header';
       header.innerHTML = `
         <div class="group-title-wrap">
-          <span>${group.collapsed && !keyword ? '▶' : '▼'}</span>
+          <svg class="group-toggle-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="${group.collapsed && !keyword ? 'M2 6H10M6 2V10' : 'M2 6H10'}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
           <span class="group-name">${escapeHtml(group.name)}</span>
           <span class="group-count">(${songsInGroup.length})</span>
         </div>
