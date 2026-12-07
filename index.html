@@ -1354,6 +1354,86 @@
     gap: 10px;
   }
 
+  /* 曲の一括登録（入力欄のセットを複数並べる） */
+  #song-entries {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .song-entry + .song-entry {
+    border-top: 1px dashed var(--border);
+    padding-top: 14px;
+  }
+
+  .song-entry-head {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  #song-entries.multi .song-entry-head {
+    display: flex;
+  }
+
+  /* 曲登録画面のタップテンポ：ヘッダー直下に固定し、下の入力欄だけをスクロールさせる */
+  .song-modal-tap-area {
+    padding: 0 16px 12px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  /* タイトルとタップテンポの間は仕切り線なし */
+  #song-modal .modal-header {
+    border-bottom: none;
+  }
+
+  #song-modal .modal-body {
+    padding-bottom: 26px;   /* 区切り線上の＋ボタンに最後の欄が隠れないように */
+  }
+
+  #song-modal .modal-footer {
+    position: relative;
+    padding-top: 18px;
+  }
+
+  /* 区切り線の真ん中に乗せる丸囲みの＋ */
+  .add-entry-btn {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-panel);
+    border: 1px solid #4a5160;
+    z-index: 1;
+  }
+
+  .add-entry-btn[hidden] {
+    display: none;
+  }
+
+  .add-entry-btn:hover:not(:disabled) {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .add-entry-btn svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+
   .form-field {
     display: flex;
     flex-direction: column;
@@ -1624,8 +1704,8 @@
           </button>
           <div class="dropdown-menu" role="menu">
             <button type="button" class="dropdown-item" id="btn-add-group">＋グループ追加</button>
-            <button type="button" class="dropdown-item" id="btn-import-songs">曲情報JSON入出力</button>
             <button type="button" class="dropdown-item" id="btn-add-song">＋ 曲を追加</button>
+            <button type="button" class="dropdown-item" id="btn-import-songs">曲情報JSON入出力</button>
           </div>
         </div>
       </div>
@@ -1779,10 +1859,8 @@
       <span id="song-modal-title">曲情報の登録</span>
       <button class="icon-btn" onclick="closeModal('song-modal')">✕</button>
     </div>
-    <div class="modal-body">
-      <input type="hidden" id="song-id">
-
-      <!-- Modal Tap Tempo -->
+    <!-- Modal Tap Tempo（スクロールしても上に流れないよう、スクロール領域の外に置く） -->
+    <div class="song-modal-tap-area">
       <div class="modal-tap-panel" id="modal-tap-box">
         <div class="modal-tap-top">
           <div class="modal-tap-controls">
@@ -1797,51 +1875,64 @@
           <button type="button" class="icon-btn" id="modal-tap-apply" title="算出したBPMを開始BPMに入力">開始BPMへ反映</button>
         </div>
       </div>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="song-id">
 
+      <div id="song-entries">
+      <div class="song-entry">
+      <div class="song-entry-head"><span class="song-entry-num">1曲目</span></div>
       <div class="form-grid">
         <div class="form-field full">
           <label>タイトル *</label>
-          <input type="text" id="song-title" placeholder="例: The Last Reincarnation">
+          <input type="text" id="song-title" data-f="title" placeholder="例: The Last Reincarnation">
         </div>
         <div class="form-field">
           <label>所属グループ</label>
-          <select id="song-group"></select>
+          <select id="song-group" data-f="groupId"></select>
         </div>
         <div class="form-field">
           <label>演奏時間 (例: 4:15 または 秒数)</label>
-          <input type="text" id="song-duration" placeholder="4:15">
+          <input type="text" id="song-duration" data-f="duration" placeholder="4:15">
         </div>
         <div class="form-field">
           <label>開始BPM</label>
-          <input type="text" id="song-bpm-start" placeholder="140">
+          <input type="text" id="song-bpm-start" data-f="bpmStart" placeholder="140">
         </div>
         <div class="form-field">
           <label>終了BPM (開始BPMから自動反映)</label>
-          <input type="text" id="song-bpm-end" placeholder="140">
+          <input type="text" id="song-bpm-end" data-f="bpmEnd" placeholder="140">
         </div>
         <div class="form-field">
           <label>開始キー</label>
-          <input type="text" id="song-key-start" placeholder="Dm">
+          <input type="text" id="song-key-start" data-f="keyStart" placeholder="Dm">
         </div>
         <div class="form-field">
           <label>終了キー (開始キーから自動反映)</label>
-          <input type="text" id="song-key-end" placeholder="Dm">
+          <input type="text" id="song-key-end" data-f="keyEnd" placeholder="Dm">
         </div>
         <div class="form-field">
           <label>開始コード</label>
-          <input type="text" id="song-chord-start" placeholder="D5">
+          <input type="text" id="song-chord-start" data-f="chordStart" placeholder="D5">
         </div>
         <div class="form-field">
           <label>終了コード</label>
-          <input type="text" id="song-chord-end" placeholder="Dmadd9">
+          <input type="text" id="song-chord-end" data-f="chordEnd" placeholder="Dmadd9">
         </div>
         <div class="form-field full">
           <label>備考（曲固有の情報：チューニング、機材、入り方など）</label>
-          <textarea id="song-note1" rows="3" placeholder="カウント6拍 / ギターカウント入り"></textarea>
+          <textarea id="song-note1" data-f="note1" rows="3" placeholder="カウント6拍 / ギターカウント入り"></textarea>
         </div>
+      </div>
+      </div>
       </div>
     </div>
     <div class="modal-footer">
+      <button type="button" class="add-entry-btn" id="btn-add-song-entry" title="もう1曲追加" aria-label="もう1曲追加">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 3.5V12.5M3.5 8H12.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
       <button onclick="closeModal('song-modal')">キャンセル</button>
       <button class="primary" id="btn-save-song">保存</button>
     </div>
@@ -2042,8 +2133,6 @@
   }
 
   let dragContext = null;
-  let bpmSynced = true;
-  let keySynced = true;
   let activeTransferScope = 'all';
   let pendingFileAction = null;
   let draftSetlistOrder = [];
@@ -2476,10 +2565,13 @@
       showToast('反映できるBPMがまだ算出されていません');
       return;
     }
-    const startInput = document.getElementById('song-bpm-start');
+    // 一括登録中は、最後に触った曲の開始BPMへ
+    const entry = activeSongEntry && activeSongEntry.isConnected ? activeSongEntry : getSongEntries()[0];
+    const startInput = entry.querySelector('[data-f="bpmStart"]');
     startInput.value = val;
-    startInput.dispatchEvent(new Event('input'));
-    showToast(`開始BPMに ${val} を反映しました`);
+    startInput.dispatchEvent(new Event('input', { bubbles: true }));
+    const n = getSongEntries().length > 1 ? `${getSongEntries().indexOf(entry) + 1}曲目の` : '';
+    showToast(`${n}開始BPMに ${val} を反映しました`);
   });
 
   // =========================================================================
@@ -3560,6 +3652,7 @@
     ).join('');
 
     modalTap.reset();
+    resetSongEntries();
 
     if (songId) {
       const song = proj.songs.find(s => s.id === songId);
@@ -3577,8 +3670,10 @@
       document.getElementById('song-chord-end').value = song.chordEnd || '';
       document.getElementById('song-note1').value = song.note1 || '';
 
-      bpmSynced = (song.bpmEnd || '') === (song.bpmStart || '');
-      keySynced = (song.keyEnd || '') === (song.keyStart || '');
+      const entry0 = getSongEntries()[0];
+      entry0.dataset.bpmSynced = (song.bpmEnd || '') === (song.bpmStart || '') ? '1' : '0';
+      entry0.dataset.keySynced = (song.keyEnd || '') === (song.keyStart || '') ? '1' : '0';
+      document.getElementById('btn-add-song-entry').hidden = true;   // 編集時は1曲のみ
     } else {
       document.getElementById('song-modal-title').textContent = '曲情報の登録';
       document.getElementById('song-id').value = '';
@@ -3593,60 +3688,102 @@
       document.getElementById('song-chord-end').value = '';
       document.getElementById('song-note1').value = '';
 
-      bpmSynced = true;
-      keySynced = true;
+      document.getElementById('btn-add-song-entry').hidden = false;
     }
 
     document.getElementById('song-modal').classList.add('open');
     document.getElementById('song-title').focus();
   }
 
-  const bpmStartEl = document.getElementById('song-bpm-start');
-  const bpmEndEl = document.getElementById('song-bpm-end');
-  bpmStartEl.addEventListener('input', () => {
-    if (bpmSynced) bpmEndEl.value = bpmStartEl.value;
-  });
-  bpmEndEl.addEventListener('input', () => {
-    bpmSynced = bpmEndEl.value === bpmStartEl.value;
+  // ---- 曲の一括登録：入力欄のセット（.song-entry）を増やして、まとめて保存する ----
+  const songEntriesEl = document.getElementById('song-entries');
+  const SONG_ENTRY_FIELDS = ['title', 'groupId', 'duration', 'bpmStart', 'bpmEnd', 'keyStart', 'keyEnd', 'chordStart', 'chordEnd', 'note1'];
+  let activeSongEntry = null;
+
+  function getSongEntries() {
+    return Array.from(songEntriesEl.querySelectorAll('.song-entry'));
+  }
+
+  function renumberSongEntries() {
+    const entries = getSongEntries();
+    entries.forEach((en, i) => { en.querySelector('.song-entry-num').textContent = `${i + 1}曲目`; });
+    songEntriesEl.classList.toggle('multi', entries.length > 1);
+  }
+
+  // 追加した欄を消して1曲目だけに戻す
+  function resetSongEntries() {
+    getSongEntries().slice(1).forEach(en => en.remove());
+    const entry0 = getSongEntries()[0];
+    entry0.dataset.bpmSynced = '1';
+    entry0.dataset.keySynced = '1';
+    activeSongEntry = null;
+    renumberSongEntries();
+  }
+
+  function addSongEntry() {
+    const first = getSongEntries()[0];
+    const entry = first.cloneNode(true);
+    entry.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));   // idは1曲目だけ
+    entry.querySelectorAll('input, textarea').forEach(el => { el.value = ''; });
+    entry.querySelector('[data-f="groupId"]').value = first.querySelector('[data-f="groupId"]').value;   // グループは1曲目に合わせる
+    entry.dataset.bpmSynced = '1';
+    entry.dataset.keySynced = '1';
+    const head = entry.querySelector('.song-entry-head');
+    head.insertAdjacentHTML('beforeend', '<button type="button" class="icon-btn danger song-entry-remove" title="この曲の入力欄を削除">✕</button>');
+    songEntriesEl.appendChild(entry);
+    renumberSongEntries();
+    const titleEl = entry.querySelector('[data-f="title"]');
+    titleEl.focus({ preventScroll: true });
+    entry.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  document.getElementById('btn-add-song-entry').addEventListener('click', addSongEntry);
+
+  songEntriesEl.addEventListener('click', e => {
+    const btn = e.target.closest('.song-entry-remove');
+    if (!btn) return;
+    const entry = btn.closest('.song-entry');
+    if (activeSongEntry === entry) activeSongEntry = null;
+    entry.remove();
+    renumberSongEntries();
   });
 
-  const keyStartEl = document.getElementById('song-key-start');
-  const keyEndEl = document.getElementById('song-key-end');
-  keyStartEl.addEventListener('input', () => {
-    if (keySynced) keyEndEl.value = keyStartEl.value;
+  songEntriesEl.addEventListener('focusin', e => {
+    const entry = e.target.closest('.song-entry');
+    if (entry) activeSongEntry = entry;
   });
-  keyEndEl.addEventListener('input', () => {
-    keySynced = keyEndEl.value === keyStartEl.value;
+
+  // 終了BPM・終了キーは、手で変えるまで開始側に追従（曲ごと）
+  songEntriesEl.addEventListener('input', e => {
+    const f = e.target.dataset.f;
+    const entry = e.target.closest('.song-entry');
+    if (!f || !entry) return;
+    const q = name => entry.querySelector(`[data-f="${name}"]`);
+    if (f === 'bpmStart' && entry.dataset.bpmSynced !== '0') q('bpmEnd').value = e.target.value;
+    if (f === 'bpmEnd') entry.dataset.bpmSynced = q('bpmEnd').value === q('bpmStart').value ? '1' : '0';
+    if (f === 'keyStart' && entry.dataset.keySynced !== '0') q('keyEnd').value = e.target.value;
+    if (f === 'keyEnd') entry.dataset.keySynced = q('keyEnd').value === q('keyStart').value ? '1' : '0';
   });
+
+  function readSongEntry(entry) {
+    const v = {};
+    SONG_ENTRY_FIELDS.forEach(f => { v[f] = String(entry.querySelector(`[data-f="${f}"]`).value || '').trim(); });
+    v.bpmEnd = v.bpmEnd || v.bpmStart;
+    v.keyEnd = v.keyEnd || v.keyStart;
+    return v;
+  }
 
   document.getElementById('btn-save-song').addEventListener('click', async () => {
     const proj = getCurrentProject();
-    const title = document.getElementById('song-title').value.trim();
-    if (!title) {
-      alert('タイトルを入力してください');
-      return;
-    }
-
     const id = document.getElementById('song-id').value;
-    const bpmStart = bpmStartEl.value.trim();
-    const bpmEnd = bpmEndEl.value.trim() || bpmStart;
-    const keyStart = keyStartEl.value.trim();
-    const keyEnd = keyEndEl.value.trim() || keyStart;
+    const entries = getSongEntries();
 
-    const payload = {
-      groupId: document.getElementById('song-group').value,
-      title,
-      duration: document.getElementById('song-duration').value.trim(),
-      bpmStart,
-      bpmEnd,
-      keyStart,
-      keyEnd,
-      chordStart: document.getElementById('song-chord-start').value.trim(),
-      chordEnd: document.getElementById('song-chord-end').value.trim(),
-      note1: document.getElementById('song-note1').value.trim()
-    };
-
-    if (id) {
+    if (id) {   // 編集（1曲）
+      const payload = readSongEntry(entries[0]);
+      if (!payload.title) {
+        alert('タイトルを入力してください');
+        return;
+      }
       const target = proj.songs.find(s => s.id === id);
       if (target) Object.assign(target, payload);
       saveState();
@@ -3655,33 +3792,59 @@
       return;
     }
 
-    const exactMatches = proj.songs.filter(s => normalizeTitleForMatch(s.title) === normalizeTitleForMatch(title));
-    if (exactMatches.length > 0) {
-      const choice = await promptDuplicateResolution([title], '曲の追加');
-      if (!choice) return;
-
-      if (choice === 'diff') {
-        showToast('タイトルが完全一致する曲があるため追加をスキップしました');
-        closeModal('song-modal');
+    // 追加（1曲または一括）：何も入力していない欄は無視。タイトルなしで他を入力した欄はエラー
+    const payloads = [];
+    for (let i = 0; i < entries.length; i++) {
+      const v = readSongEntry(entries[i]);
+      const touched = SONG_ENTRY_FIELDS.some(f => f !== 'groupId' && v[f]);
+      if (!touched) continue;
+      if (!v.title) {
+        alert(entries.length > 1 ? `${i + 1}曲目のタイトルを入力してください` : 'タイトルを入力してください');
+        entries[i].querySelector('[data-f="title"]').focus();
         return;
       }
-
-      if (choice === 'overwrite') {
-        exactMatches.forEach(existing => {
-          Object.assign(existing, payload);
-        });
-        saveState();
-        closeModal('song-modal');
-        render();
-        showToast(`「${title}」を新しい内容で上書きしました`);
-        return;
-      }
+      payloads.push(v);
+    }
+    if (!payloads.length) {
+      alert('タイトルを入力してください');
+      return;
     }
 
-    proj.songs.push({ id: uid(), ...payload });
+    const existingTitleMap = new Map();
+    proj.songs.forEach(s => {
+      const key = normalizeTitleForMatch(s.title);
+      if (!existingTitleMap.has(key)) existingTitleMap.set(key, []);
+      existingTitleMap.get(key).push(s);
+    });
+    const matchedTitles = payloads.map(p => normalizeTitleForMatch(p.title)).filter(t => existingTitleMap.has(t));
+
+    let dupMode = 'duplicate';
+    if (matchedTitles.length > 0) {
+      const choice = await promptDuplicateResolution(matchedTitles, '曲の追加');
+      if (!choice) return;
+      dupMode = choice;
+    }
+
+    let addedCount = 0, skippedCount = 0, overwrittenCount = 0;
+    payloads.forEach(payload => {
+      const targets = existingTitleMap.get(normalizeTitleForMatch(payload.title)) || [];
+      if (targets.length && dupMode === 'diff') { skippedCount++; return; }
+      if (targets.length && dupMode === 'overwrite') {
+        targets.forEach(existing => { Object.assign(existing, payload); overwrittenCount++; });
+        return;
+      }
+      proj.songs.push({ id: uid(), ...payload });
+      addedCount++;
+    });
+
     saveState();
     closeModal('song-modal');
     render();
+    if (matchedTitles.length > 0) {
+      showToast(`追加:${addedCount} / 上書き:${overwrittenCount} / スキップ:${skippedCount}`);
+    } else if (payloads.length > 1) {
+      showToast(`${addedCount}曲を追加しました`);
+    }
   });
 
   // =========================================================================
