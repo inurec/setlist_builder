@@ -778,6 +778,7 @@
     padding: 10px 12px;
     border-bottom: 1px solid var(--border);
     display: flex;
+    flex-wrap: wrap;   /* 狭いときはアイコンのかたまりを次の行へ落とす */
     align-items: center;
     justify-content: space-between;
     gap: 6px;
@@ -787,6 +788,7 @@
   .pane-title {
     font-weight: 700;
     font-size: 14px;
+    white-space: nowrap;
   }
 
   .pane-header-actions {
@@ -794,6 +796,7 @@
     align-items: center;
     gap: 6px;
     flex-shrink: 0;
+    margin-left: auto;   /* 段落ちしても右寄せのまま */
   }
 
   .pool-tools {
@@ -812,7 +815,7 @@
   .pool-body {
     flex: 1;
     min-height: 0;
-    overflow-y: auto;
+    overflow: auto;   /* カラムを最小幅より狭めたときは、横もこの中でスクロール */
     padding: 10px 12px;
     display: flex;
     flex-direction: column;
@@ -828,6 +831,7 @@
     flex-direction: column;
     flex-shrink: 0;
     position: relative;
+    min-width: 160px;   /* これより狭くは潰さず、曲候補リストの中で横スクロールさせる */
   }
 
   .group-box.drag-over {
