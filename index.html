@@ -499,11 +499,12 @@
     display: none;
     align-items: center;
     justify-content: center;
+    padding: 0;
     color: #e6e9ef;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 4px;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1;
     cursor: grab;
     touch-action: none;
@@ -518,19 +519,19 @@
   }
 
   .pool-song-handle {
-    width: 28px;
-    height: 26px;
+    width: 22px;
+    height: 24px;
   }
 
   .set-item-handle {
-    width: 26px;
+    width: 22px;
     align-self: stretch;
     min-height: 36px;
   }
 
   .reorder-row-handle {
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 24px;
   }
 
   @media (hover: none) and (pointer: coarse) {
@@ -747,6 +748,8 @@
     transition: background-color 0.12s, border-color 0.12s;
     position: relative;
     flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
   }
 
   .pool-song:hover {
@@ -760,7 +763,7 @@
   .pool-song-top {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     gap: 6px;
     margin-bottom: 5px;
     min-width: 0;
@@ -768,7 +771,7 @@
 
   .pool-song-title-wrap {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 6px;
     min-width: 0;
     flex: 1;
@@ -783,9 +786,16 @@
     flex: 1;
   }
 
+  .pool-song-footer {
+    margin-top: 6px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
   .pool-song-btns {
     display: flex;
-    gap: 3px;
+    gap: 4px;
+    margin-left: auto;
     flex-shrink: 0;
   }
 
@@ -1269,6 +1279,20 @@
     .pool-pane {
       min-width: 110px;
       max-width: 82vw;
+    }
+
+    .pool-song {
+      padding: 7px 8px;
+    }
+
+    .pool-song-title-wrap {
+      gap: 5px;
+    }
+
+    .pool-song-handle {
+      width: 20px;
+      height: 22px;
+      font-size: 12px;
     }
 
     .column-splitter {
@@ -2479,10 +2503,6 @@
               <span class="drag-handle pool-song-handle" title="ドラッグして移動">⋮⋮</span>
               <div class="pool-song-title">${escapeHtml(song.title)}</div>
             </div>
-            <div class="pool-song-btns">
-              <button class="icon-btn" data-act="edit">編集</button>
-              <button class="icon-btn danger" data-act="del">削除</button>
-            </div>
           </div>
           <div class="song-meta-grid">
             <span class="meta-tag"><span class="meta-label">時間:</span>${escapeHtml(song.duration || '-')}</span>
@@ -2491,6 +2511,12 @@
             <span class="meta-tag"><span class="meta-label">Code:</span>${escapeHtml(chordText)}</span>
           </div>
           ${song.note1 ? `<div class="song-note1">${escapeHtml(song.note1)}</div>` : ''}
+          <div class="pool-song-footer">
+            <div class="pool-song-btns">
+              <button class="icon-btn" data-act="edit">編集</button>
+              <button class="icon-btn danger" data-act="del">削除</button>
+            </div>
+          </div>
         `;
 
         const handle = card.querySelector('.pool-song-handle');
