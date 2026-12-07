@@ -1686,6 +1686,14 @@
     }
   }
 
+  /* PC幅：グループ見出しの編集・削除の右端を、曲カードの編集・削除の右端にそろえる
+     （曲カード側は右端の追加帯32pxぶん内側にあるため、色選択の左に余白を足して調整） */
+  @media (min-width: 769px) {
+    .group-color-picker {
+      margin-left: 11px;
+    }
+  }
+
   /* 右端の「最初のセットリストへ追加」帯のぶん、カードの中身を左に寄せる */
   .pool-song,
   .pool-pane.compact-pool .pool-song {
@@ -1754,7 +1762,7 @@
   </div>
 
   <div class="header-right">
-    <button type="button" class="icon-btn" id="btn-open-tap-modal">BPM検出</button>
+    <button type="button" class="icon-btn" id="btn-open-tap-modal">テンポ検出</button>
   </div>
 </header>
 
@@ -1809,7 +1817,7 @@
 <div class="modal-backdrop" id="tap-tempo-modal">
   <div class="modal" style="max-width: 420px;">
     <div class="modal-header">
-      <span>BPM検出</span>
+      <span>テンポ検出</span>
       <button class="icon-btn" onclick="closeModal('tap-tempo-modal')">✕</button>
     </div>
     <div class="modal-body">
@@ -3123,11 +3131,11 @@
           <span class="group-count">(${songsInGroup.length})</span>
         </div>
         <div class="group-actions">
-          <input type="color" class="group-color-picker" value="${escapeHtml(group.color || PALETTE[0])}" title="グループカラー設定">
           <span class="group-edit-del-btns">
             <button class="icon-btn icon-only" data-act="rename" title="グループ名変更" aria-label="グループ名変更">${PEN_ICON_SVG}</button>
             ${proj.groups.length > 1 ? `<button class="icon-btn danger icon-only" data-act="delete" title="グループ削除" aria-label="グループ削除">${TRASH_ICON_SVG}</button>` : ''}
           </span>
+          <input type="color" class="group-color-picker" value="${escapeHtml(group.color || PALETTE[0])}" title="グループカラー設定">
         </div>
       `;
 
