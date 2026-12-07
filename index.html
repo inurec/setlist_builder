@@ -150,6 +150,7 @@
     align-items: center;
     gap: 6px;
     flex-wrap: wrap;
+    min-width: 0;
   }
 
   .brand-wrap {
@@ -206,7 +207,8 @@
   }
 
   #project-select {
-    min-width: 165px;
+    min-width: 150px;
+    max-width: 100%;
     font-weight: 600;
     padding: 4px 8px;
   }
@@ -325,7 +327,7 @@
     position: absolute;
     left: 0;
     top: calc(100% + 5px);
-    min-width: 256px;
+    min-width: 272px;
     background: var(--bg-panel);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -480,11 +482,20 @@
     overflow: hidden;
   }
 
+  body.resizing-columns {
+    user-select: none;
+    cursor: col-resize;
+  }
+
+  body.resizing-columns.resizing-rows {
+    cursor: row-resize;
+  }
+
   /* Left Pane: Song Candidates */
   .pool-pane {
     width: 450px;
-    min-width: 350px;
-    max-width: 70vw;
+    min-width: 240px;
+    max-width: 75vw;
     height: 100%;
     min-height: 0;
     background: var(--bg-panel);
@@ -492,8 +503,42 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    resize: horizontal;
     flex-shrink: 0;
+  }
+
+  /* Column Splitter */
+  .column-splitter {
+    width: 8px;
+    flex-shrink: 0;
+    background: transparent;
+    cursor: col-resize;
+    position: relative;
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.12s;
+    z-index: 20;
+  }
+
+  .column-splitter::after {
+    content: "";
+    width: 2px;
+    height: 36px;
+    border-radius: 1px;
+    background: #464e5e;
+    transition: background 0.12s, height 0.12s;
+  }
+
+  .column-splitter:hover,
+  .column-splitter.active {
+    background: rgba(76, 142, 218, 0.14);
+  }
+
+  .column-splitter:hover::after,
+  .column-splitter.active::after {
+    background: var(--accent);
+    height: 52px;
   }
 
   .pane-header {
@@ -522,6 +567,7 @@
 
   .pool-tools input {
     flex: 1;
+    min-width: 0;
   }
 
   .pool-body {
@@ -580,7 +626,7 @@
   }
 
   .group-name {
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.3;
     white-space: nowrap;
     overflow: hidden;
@@ -646,7 +692,7 @@
 
   .pool-song-title {
     font-weight: 600;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.3;
     word-break: break-word;
     min-width: 0;
@@ -718,6 +764,7 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    flex-shrink: 0;
   }
 
   .setlist-header {
@@ -735,6 +782,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
+    flex-wrap: wrap;
   }
 
   .setlist-name-input {
@@ -744,7 +792,7 @@
     border-color: transparent;
     padding: 2px 4px;
     flex: 1;
-    min-width: 0;
+    min-width: 110px;
   }
 
   .setlist-name-input:hover, .setlist-name-input:focus {
@@ -763,6 +811,7 @@
   .setlist-actions {
     display: flex;
     gap: 4px;
+    flex-wrap: wrap;
   }
 
   .setlist-items {
@@ -868,7 +917,7 @@
 
   .set-title {
     font-weight: 600;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.3;
     white-space: nowrap;
     overflow: hidden;
@@ -922,6 +971,7 @@
 
   .set-note2-input {
     flex: 1;
+    min-width: 0;
     padding: 4px 7px;
     font-size: 12px;
     background: rgba(22, 24, 29, 0.78);
@@ -1074,6 +1124,120 @@
     opacity: 1;
     transform: translateY(0);
   }
+
+  /* Smartphone / Narrow Viewport */
+  @media (max-width: 768px) {
+    body {
+      height: auto;
+      min-height: 100vh;
+      overflow-y: auto;
+    }
+
+    header {
+      padding: 6px 8px;
+      gap: 6px;
+    }
+
+    .header-left, .header-right {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      justify-content: flex-start;
+    }
+
+    #project-select {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .color-mode-box, .tap-box {
+      padding: 3px 6px;
+      gap: 4px;
+      font-size: 11px;
+    }
+
+    .tap-bpm-readout {
+      min-width: 62px;
+      font-size: 11px;
+    }
+
+    .tap-status-wrap {
+      min-width: 44px;
+      font-size: 10px;
+    }
+
+    .workspace {
+      flex-direction: column;
+      overflow: visible;
+      flex: none;
+    }
+
+    .pool-pane {
+      width: 100% !important;
+      max-width: 100%;
+      min-width: 0;
+      height: 320px;
+      min-height: 160px;
+      max-height: 75vh;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .column-splitter {
+      width: 100%;
+      height: 12px;
+      cursor: row-resize;
+      background: #171a20;
+    }
+
+    .column-splitter::after {
+      width: 44px;
+      height: 3px;
+    }
+
+    .column-splitter:hover::after,
+    .column-splitter.active::after {
+      width: 64px;
+      height: 3px;
+    }
+
+    .board-pane {
+      flex: none;
+      overflow: visible;
+    }
+
+    .board-scroll {
+      overflow-x: auto;
+      overflow-y: visible;
+      padding: 10px 12px 24px;
+      gap: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .setlist-col {
+      width: calc(100vw - 24px);
+      min-width: 0;
+      max-width: 450px;
+      max-height: none;
+    }
+
+    .setlist-items {
+      max-height: 65vh;
+      min-height: 110px;
+    }
+
+    .add-setlist-btn {
+      min-width: 120px;
+      height: 96px;
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 </head>
 <body>
@@ -1099,8 +1263,10 @@
           <button type="button" class="dropdown-item" data-io-action="save-all">全データを保存</button>
           <button type="button" class="dropdown-item" data-io-action="load-all">全データを復元</button>
           <div class="dropdown-sep"></div>
-          <button type="button" class="dropdown-item" data-io-action="save-project">このプロジェクトのデータを保存</button>
-          <button type="button" class="dropdown-item" data-io-action="load-project">このプロジェクトのデータを復元</button>
+          <button type="button" class="dropdown-item" data-io-action="save-project-file">このプロジェクトのデータをファイルで保存</button>
+          <button type="button" class="dropdown-item" data-io-action="load-project-file">このプロジェクトのデータをファイルで復元</button>
+          <button type="button" class="dropdown-item" data-io-action="save-project-code">このプロジェクトのデータを圧縮コードで保存</button>
+          <button type="button" class="dropdown-item" data-io-action="load-project-code">このプロジェクトのデータを圧縮コードで復元</button>
           <div class="dropdown-sep"></div>
           <button type="button" class="dropdown-item" id="btn-menu-reorder-setlists" data-io-action="reorder-setlists">このプロジェクトのセットリストを並べ替え</button>
         </div>
@@ -1108,9 +1274,9 @@
       <span class="app-title">SETLIST BUILDER</span>
     </div>
     <select id="project-select" title="プロジェクト切替"></select>
-    <button id="btn-new-project">＋ 新規プロジェクト</button>
-    <button id="btn-rename-project">名称変更</button>
-    <button id="btn-delete-project" class="danger">削除</button>
+    <button id="btn-new-project" class="icon-btn">＋ 新規</button>
+    <button id="btn-rename-project" class="icon-btn">名称変更</button>
+    <button id="btn-delete-project" class="icon-btn danger">削除</button>
     <input type="file" id="hidden-file-input" accept=".json,.txt" style="display:none">
   </div>
 
@@ -1120,7 +1286,7 @@
       <span>カラー:</span>
       <select id="color-mode-select">
         <option value="group">グループ色</option>
-        <option value="bpm">BPM</option>
+        <option value="bpm">BPMグラデーション</option>
       </select>
       <span class="bpm-range-inline" id="bpm-range-controls">
         <input type="number" id="bpm-min-input" value="50" min="10" max="400" title="下限BPM">
@@ -1143,8 +1309,8 @@
 </header>
 
 <div class="workspace">
-  <!-- Left: Song Candidates -->
-  <aside class="pool-pane">
+  <!-- Left / Top: Song Candidates -->
+  <aside class="pool-pane" id="pool-pane">
     <div class="pane-header">
       <span class="pane-title">曲候補</span>
       <div style="display:flex; gap:5px; flex-wrap:wrap;">
@@ -1159,7 +1325,10 @@
     <div class="pool-body" id="pool-body"></div>
   </aside>
 
-  <!-- Right: Setlist Board -->
+  <!-- Boundary Splitter -->
+  <div class="column-splitter" id="column-splitter" role="separator" aria-label="左右カラム幅の調整" title="ドラッグして幅を調整"></div>
+
+  <!-- Right / Bottom: Setlist Board -->
   <main class="board-pane">
     <div class="board-scroll" id="board-scroll"></div>
   </main>
@@ -1283,20 +1452,7 @@
 
       <div class="form-field">
         <label>コード／JSON貼り付け・出力欄（生JSON・圧縮コードの両方を自動判別して読み込みます）</label>
-        <textarea id="transfer-textarea" class="code-area" placeholder='[
-  { // ----- 実際のJSONデータではコメントアウトを含めず削除する -----
-    "title": "Sample Song",  //【必須】曲名
-    "group": "ノーマルチューニング",  //登録先グループ、空欄なら「未分類」行き
-    "duration": "3:45",      //【必須】曲の長さ、半角数字
-    "bpmStart": "135",       // 開始時点のBPM
-    "bpmEnd": "135",         // 終了時点のBPM（テンポチェンジする場合に使用）
-    "keyStart": "Am",        // 開始時点のキー
-    "keyEnd": "Am",          // 終了時点のキー（転調したまま終わる場合）
-    "chordStart": "Am",      // でだしのコード
-    "chordEnd": "F",         // 終わりのコード
-    "note1": "備考（任意）"   // 補足情報（セットリストに関わらず固有なもの）
-  }
-]'></textarea>
+        <textarea id="transfer-textarea" class="code-area" placeholder="ここに生JSON、または圧縮コード（SL1:...）を貼り付けるか、出力ボタンを押してください"></textarea>
       </div>
       <div class="io-hint" id="transfer-mode-desc"></div>
     </div>
@@ -1314,6 +1470,8 @@
   const STORAGE_KEY = 'setlist_builder_v1';
   const COMP_PREFIX = 'SL1:';
   const PALETTE = ['#5b76a8', '#4d8a7a', '#9c7a44', '#8f5568', '#685b9c', '#547e96'];
+  const DEFAULT_POOL_WIDTH = 450;
+  const DEFAULT_SP_POOL_HEIGHT = 320;
 
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
@@ -1331,6 +1489,10 @@
       currentProjectId: p1,
       colorMode: 'group',
       bpmRange: { min: 50, max: 200 },
+      layout: {
+        poolWidth: DEFAULT_POOL_WIDTH,
+        spPoolHeight: DEFAULT_SP_POOL_HEIGHT
+      },
       projects: [
         {
           id: p1,
@@ -1766,6 +1928,99 @@
   });
 
   // =========================================================================
+  // Splitter Resize & Persistence
+  // =========================================================================
+  const poolPane = document.getElementById('pool-pane');
+  const splitter = document.getElementById('column-splitter');
+
+  function isMobileLayout() {
+    return window.matchMedia('(max-width: 768px)').matches;
+  }
+
+  function clampPoolWidth(w) {
+    const minW = 240;
+    const maxW = Math.max(minW, Math.min(window.innerWidth * 0.75, window.innerWidth - 280));
+    const num = Number(w);
+    if (Number.isNaN(num)) return Math.min(DEFAULT_POOL_WIDTH, maxW);
+    return Math.max(minW, Math.min(maxW, num));
+  }
+
+  function clampSpPoolHeight(h) {
+    const minH = 150;
+    const maxH = Math.max(minH, Math.round(window.innerHeight * 0.72));
+    const num = Number(h);
+    if (Number.isNaN(num)) return Math.min(DEFAULT_SP_POOL_HEIGHT, maxH);
+    return Math.max(minH, Math.min(maxH, num));
+  }
+
+  function applyPaneSizes() {
+    if (!state.layout) {
+      state.layout = { poolWidth: DEFAULT_POOL_WIDTH, spPoolHeight: DEFAULT_SP_POOL_HEIGHT };
+    }
+    if (isMobileLayout()) {
+      const h = clampSpPoolHeight(state.layout.spPoolHeight);
+      state.layout.spPoolHeight = h;
+      poolPane.style.width = '';
+      poolPane.style.height = `${h}px`;
+    } else {
+      const w = clampPoolWidth(state.layout.poolWidth);
+      state.layout.poolWidth = w;
+      poolPane.style.height = '';
+      poolPane.style.width = `${w}px`;
+    }
+  }
+
+  let activeDragMode = null; // 'col' | 'row' | null
+
+  splitter.addEventListener('pointerdown', e => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    e.preventDefault();
+    splitter.setPointerCapture(e.pointerId);
+    if (isMobileLayout()) {
+      activeDragMode = 'row';
+      document.body.classList.add('resizing-columns', 'resizing-rows');
+    } else {
+      activeDragMode = 'col';
+      document.body.classList.add('resizing-columns');
+    }
+    splitter.classList.add('active');
+  });
+
+  splitter.addEventListener('pointermove', e => {
+    if (!activeDragMode) return;
+    if (activeDragMode === 'col') {
+      const rect = document.querySelector('.workspace').getBoundingClientRect();
+      const nextW = clampPoolWidth(e.clientX - rect.left);
+      state.layout.poolWidth = nextW;
+      poolPane.style.width = `${nextW}px`;
+    } else if (activeDragMode === 'row') {
+      const rect = poolPane.getBoundingClientRect();
+      const nextH = clampSpPoolHeight(e.clientY - rect.top);
+      state.layout.spPoolHeight = nextH;
+      poolPane.style.height = `${nextH}px`;
+    }
+  });
+
+  function endSplitDrag(e) {
+    if (!activeDragMode) return;
+    if (splitter.hasPointerCapture(e.pointerId)) {
+      splitter.releasePointerCapture(e.pointerId);
+    }
+    activeDragMode = null;
+    splitter.classList.remove('active');
+    document.body.classList.remove('resizing-columns', 'resizing-rows');
+    saveState();
+  }
+
+  splitter.addEventListener('pointerup', endSplitDrag);
+  splitter.addEventListener('pointercancel', endSplitDrag);
+
+  window.addEventListener('resize', () => {
+    applyPaneSizes();
+    saveState();
+  });
+
+  // =========================================================================
   // Storage & Core State
   // =========================================================================
   function loadState() {
@@ -1776,6 +2031,12 @@
       if (!parsed.projects || !parsed.projects.length) return defaultState();
       if (!parsed.colorMode) parsed.colorMode = 'group';
       if (!parsed.bpmRange) parsed.bpmRange = { min: 50, max: 200 };
+      if (!parsed.layout || typeof parsed.layout !== 'object') {
+        parsed.layout = { poolWidth: DEFAULT_POOL_WIDTH, spPoolHeight: DEFAULT_SP_POOL_HEIGHT };
+      } else {
+        if (typeof parsed.layout.poolWidth !== 'number') parsed.layout.poolWidth = DEFAULT_POOL_WIDTH;
+        if (typeof parsed.layout.spPoolHeight !== 'number') parsed.layout.spPoolHeight = DEFAULT_SP_POOL_HEIGHT;
+      }
       parsed.projects.forEach((p, pi) => {
         (p.groups || []).forEach((g, gi) => {
           if (!g.color) g.color = PALETTE[(pi + gi) % PALETTE.length];
@@ -1860,6 +2121,7 @@
   }
 
   function render() {
+    applyPaneSizes();
     syncColorModeUI();
     syncMenuStates();
     renderProjectSelect();
@@ -2616,6 +2878,10 @@
           min: Number(parsed.bpmRange?.min) || 50,
           max: Number(parsed.bpmRange?.max) || 200
         },
+        layout: {
+          poolWidth: Number(parsed.layout?.poolWidth) || state.layout?.poolWidth || DEFAULT_POOL_WIDTH,
+          spPoolHeight: Number(parsed.layout?.spPoolHeight) || state.layout?.spPoolHeight || DEFAULT_SP_POOL_HEIGHT
+        },
         projects: parsed.projects
       };
       saveState();
@@ -2750,7 +3016,7 @@
     return true;
   }
 
-  function openTransferModal(scope) {
+  async function openTransferModal(scope, options = {}) {
     activeTransferScope = scope;
     const proj = getCurrentProject();
     const titleEl = document.getElementById('transfer-modal-title');
@@ -2764,7 +3030,11 @@
       descEl.textContent = '全プロジェクトとカラー設定を丸ごと扱います。取り込み時は現在の全データを上書きします。';
       groupField.style.display = 'none';
     } else if (scope === 'project') {
-      titleEl.textContent = `このプロジェクトの入出力（${proj.name}）`;
+      titleEl.textContent = options.mode === 'code-save'
+        ? `このプロジェクトのデータを圧縮コードで保存（${proj.name}）`
+        : options.mode === 'code-load'
+          ? `このプロジェクトのデータを圧縮コードで復元（${proj.name}）`
+          : `このプロジェクトの入出力（${proj.name}）`;
       descEl.textContent = '選択中プロジェクトの曲候補・グループ・セットリスト案・備考2を扱います。取り込み時は新規プロジェクトとして追加されます。';
       groupField.style.display = 'none';
     } else {
@@ -2776,8 +3046,18 @@
       groupField.style.display = 'flex';
     }
 
-    ta.value = '';
+    if (options.presetCompressedProject) {
+      const code = await compressToCode(buildProjectPayload(proj));
+      ta.value = code;
+      await copyTextToClipboard(code, `「${proj.name}」の圧縮コードをコピーしました`);
+    } else {
+      ta.value = '';
+    }
+
     document.getElementById('transfer-modal').classList.add('open');
+    if (options.focusTextarea) {
+      ta.focus();
+    }
   }
 
   const fileDropdown = document.getElementById('file-dropdown');
@@ -2793,7 +3073,7 @@
   });
 
   document.querySelectorAll('#file-dropdown [data-io-action]').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       if (btn.disabled) return;
       const act = btn.dataset.ioAction;
       fileDropdown.classList.remove('open');
@@ -2804,13 +3084,17 @@
       } else if (act === 'load-all') {
         pendingFileTarget = 'load-all';
         document.getElementById('hidden-file-input').click();
-      } else if (act === 'save-project') {
+      } else if (act === 'save-project-file') {
         const proj = getCurrentProject();
         downloadTextFile(getDefaultFileNameByScope('project'), JSON.stringify(buildProjectPayload(proj), null, 2));
-        showToast(`プロジェクト「${proj.name}」を保存しました`);
-      } else if (act === 'load-project') {
+        showToast(`プロジェクト「${proj.name}」をファイルで保存しました`);
+      } else if (act === 'load-project-file') {
         pendingFileTarget = 'load-project';
         document.getElementById('hidden-file-input').click();
+      } else if (act === 'save-project-code') {
+        await openTransferModal('project', { mode: 'code-save', presetCompressedProject: true });
+      } else if (act === 'load-project-code') {
+        await openTransferModal('project', { mode: 'code-load', focusTextarea: true });
       } else if (act === 'reorder-setlists') {
         openReorderSetlistsModal();
       }
