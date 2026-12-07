@@ -36,7 +36,7 @@
     color: var(--text-main);
     font-size: 14px;
     line-height: 1.45;
-    height: 100vh;
+    height: 100dvh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -477,6 +477,7 @@
   /* Workspace */
   .workspace {
     display: flex;
+    flex-direction: row;
     flex: 1;
     min-height: 0;
     overflow: hidden;
@@ -487,15 +488,87 @@
     cursor: col-resize;
   }
 
-  body.resizing-columns.resizing-rows {
-    cursor: row-resize;
+  body.touch-dragging,
+  body.touch-dragging * {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
+
+  /* Touch Drag Handle (Hidden on non-touch / desktop) */
+  .drag-handle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: #e6e9ef;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1;
+    cursor: grab;
+    touch-action: none;
+    -webkit-touch-callout: none;
+    flex-shrink: 0;
+  }
+
+  .drag-handle:active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .pool-song-handle {
+    width: 28px;
+    height: 26px;
+  }
+
+  .set-item-handle {
+    width: 26px;
+    align-self: stretch;
+    min-height: 36px;
+  }
+
+  .reorder-row-handle {
+    width: 26px;
+    height: 26px;
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .drag-handle {
+      display: inline-flex;
+    }
+    .reorder-handle {
+      display: none;
+    }
+  }
+
+  /* Floating Touch Drag Ghost */
+  .touch-drag-ghost {
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    z-index: 3000;
+    background: #2b313c;
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+    padding: 7px 10px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    max-width: 260px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transform: translate3d(-9999px, -9999px, 0);
   }
 
   /* Left Pane: Song Candidates */
   .pool-pane {
     width: 450px;
-    min-width: 240px;
-    max-width: 75vw;
+    min-width: 140px;
+    max-width: 85vw;
     height: 100%;
     min-height: 0;
     background: var(--bg-panel);
@@ -506,11 +579,11 @@
     flex-shrink: 0;
   }
 
-  /* Column Splitter */
+  /* Column Splitter (White indicator on PC & all screens) */
   .column-splitter {
-    width: 8px;
+    width: 10px;
     flex-shrink: 0;
-    background: transparent;
+    background: rgba(255, 255, 255, 0.04);
     cursor: col-resize;
     position: relative;
     touch-action: none;
@@ -523,22 +596,25 @@
 
   .column-splitter::after {
     content: "";
-    width: 2px;
-    height: 36px;
-    border-radius: 1px;
-    background: #464e5e;
-    transition: background 0.12s, height 0.12s;
+    width: 3px;
+    height: 44px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
+    transition: background 0.12s, height 0.12s, width 0.12s, box-shadow 0.12s;
   }
 
   .column-splitter:hover,
   .column-splitter.active {
-    background: rgba(76, 142, 218, 0.14);
+    background: rgba(255, 255, 255, 0.12);
   }
 
   .column-splitter:hover::after,
   .column-splitter.active::after {
-    background: var(--accent);
-    height: 52px;
+    width: 4px;
+    height: 64px;
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
   }
 
   .pane-header {
@@ -690,6 +766,14 @@
     min-width: 0;
   }
 
+  .pool-song-title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+  }
+
   .pool-song-title {
     font-weight: 600;
     font-size: 15px;
@@ -745,12 +829,12 @@
   .board-scroll {
     flex: 1;
     min-height: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
+    overflow: auto;
     padding: 12px;
     display: flex;
     align-items: flex-start;
     gap: 14px;
+    -webkit-overflow-scrolling: touch;
   }
 
   /* Setlist Column */
@@ -822,6 +906,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    -webkit-overflow-scrolling: touch;
   }
 
   .setlist-items.drag-over {
@@ -1125,14 +1210,23 @@
     transform: translateY(0);
   }
 
-  /* Smartphone / Narrow Viewport */
-  @media (max-width: 768px) {
-    body {
-      height: auto;
-      min-height: 100vh;
-      overflow-y: auto;
+  /* Tablet / Small Screen Breakpoint: Highlight splitter in white */
+  @media (max-width: 1024px) {
+    .column-splitter {
+      width: 14px;
+      background: rgba(255, 255, 255, 0.08);
     }
 
+    .column-splitter::after {
+      width: 4px;
+      height: 64px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    }
+  }
+
+  /* Smartphone / Narrow Viewport: Keep horizontal split, allow overflow/scroll */
+  @media (max-width: 768px) {
     header {
       padding: 6px 8px;
       gap: 6px;
@@ -1149,7 +1243,7 @@
 
     #project-select {
       flex: 1;
-      min-width: 120px;
+      min-width: 110px;
     }
 
     .color-mode-box, .tap-box {
@@ -1169,69 +1263,39 @@
     }
 
     .workspace {
-      flex-direction: column;
-      overflow: visible;
-      flex: none;
+      flex-direction: row;
     }
 
     .pool-pane {
-      width: 100% !important;
-      max-width: 100%;
-      min-width: 0;
-      height: 320px;
-      min-height: 160px;
-      max-height: 75vh;
-      border-right: none;
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
+      min-width: 110px;
+      max-width: 82vw;
     }
 
     .column-splitter {
-      width: 100%;
-      height: 12px;
-      cursor: row-resize;
-      background: #171a20;
+      width: 16px;
+      background: rgba(255, 255, 255, 0.11);
     }
 
     .column-splitter::after {
-      width: 44px;
-      height: 3px;
-    }
-
-    .column-splitter:hover::after,
-    .column-splitter.active::after {
-      width: 64px;
-      height: 3px;
-    }
-
-    .board-pane {
-      flex: none;
-      overflow: visible;
+      width: 4px;
+      height: 76px;
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.75);
     }
 
     .board-scroll {
-      overflow-x: auto;
-      overflow-y: visible;
-      padding: 10px 12px 24px;
+      padding: 10px;
       gap: 10px;
-      -webkit-overflow-scrolling: touch;
     }
 
     .setlist-col {
-      width: calc(100vw - 24px);
-      min-width: 0;
-      max-width: 450px;
-      max-height: none;
-    }
-
-    .setlist-items {
-      max-height: 65vh;
-      min-height: 110px;
+      width: 310px;
+      min-width: 310px;
     }
 
     .add-setlist-btn {
       min-width: 120px;
-      height: 96px;
+      height: 100px;
     }
 
     .form-grid {
@@ -1308,8 +1372,8 @@
   </div>
 </header>
 
-<div class="workspace">
-  <!-- Left / Top: Song Candidates -->
+<div class="workspace" id="workspace">
+  <!-- Left Column: Song Candidates -->
   <aside class="pool-pane" id="pool-pane">
     <div class="pane-header">
       <span class="pane-title">曲候補</span>
@@ -1325,14 +1389,16 @@
     <div class="pool-body" id="pool-body"></div>
   </aside>
 
-  <!-- Boundary Splitter -->
+  <!-- Column Boundary Splitter -->
   <div class="column-splitter" id="column-splitter" role="separator" aria-label="左右カラム幅の調整" title="ドラッグして幅を調整"></div>
 
-  <!-- Right / Bottom: Setlist Board -->
-  <main class="board-pane">
+  <!-- Right Column: Setlist Board -->
+  <main class="board-pane" id="board-pane">
     <div class="board-scroll" id="board-scroll"></div>
   </main>
 </div>
+
+<div class="touch-drag-ghost" id="touch-drag-ghost" aria-hidden="true"></div>
 
 <!-- Reorder Setlists Modal -->
 <div class="modal-backdrop" id="reorder-setlists-modal">
@@ -1471,7 +1537,11 @@
   const COMP_PREFIX = 'SL1:';
   const PALETTE = ['#5b76a8', '#4d8a7a', '#9c7a44', '#8f5568', '#685b9c', '#547e96'];
   const DEFAULT_POOL_WIDTH = 450;
-  const DEFAULT_SP_POOL_HEIGHT = 320;
+
+  const isTouchDevice =
+    window.matchMedia('(hover: none) and (pointer: coarse)').matches ||
+    'ontouchstart' in window ||
+    (navigator.maxTouchPoints || 0) > 0;
 
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
@@ -1490,8 +1560,7 @@
       colorMode: 'group',
       bpmRange: { min: 50, max: 200 },
       layout: {
-        poolWidth: DEFAULT_POOL_WIDTH,
-        spPoolHeight: DEFAULT_SP_POOL_HEIGHT
+        poolWidth: DEFAULT_POOL_WIDTH
       },
       projects: [
         {
@@ -1928,97 +1997,251 @@
   });
 
   // =========================================================================
-  // Splitter Resize & Persistence
+  // Horizontal Column Splitter & Persistence
   // =========================================================================
   const poolPane = document.getElementById('pool-pane');
   const splitter = document.getElementById('column-splitter');
-
-  function isMobileLayout() {
-    return window.matchMedia('(max-width: 768px)').matches;
-  }
+  const workspaceEl = document.getElementById('workspace');
 
   function clampPoolWidth(w) {
-    const minW = 240;
-    const maxW = Math.max(minW, Math.min(window.innerWidth * 0.75, window.innerWidth - 280));
+    const minW = window.innerWidth <= 768 ? 110 : 160;
+    const maxW = Math.max(minW, Math.min(window.innerWidth * 0.85, window.innerWidth - 110));
     const num = Number(w);
     if (Number.isNaN(num)) return Math.min(DEFAULT_POOL_WIDTH, maxW);
     return Math.max(minW, Math.min(maxW, num));
   }
 
-  function clampSpPoolHeight(h) {
-    const minH = 150;
-    const maxH = Math.max(minH, Math.round(window.innerHeight * 0.72));
-    const num = Number(h);
-    if (Number.isNaN(num)) return Math.min(DEFAULT_SP_POOL_HEIGHT, maxH);
-    return Math.max(minH, Math.min(maxH, num));
+  function applyPoolWidth() {
+    if (!state.layout || typeof state.layout.poolWidth !== 'number') {
+      state.layout = { poolWidth: DEFAULT_POOL_WIDTH };
+    }
+    const clamped = clampPoolWidth(state.layout.poolWidth);
+    state.layout.poolWidth = clamped;
+    poolPane.style.width = `${clamped}px`;
   }
 
-  function applyPaneSizes() {
-    if (!state.layout) {
-      state.layout = { poolWidth: DEFAULT_POOL_WIDTH, spPoolHeight: DEFAULT_SP_POOL_HEIGHT };
-    }
-    if (isMobileLayout()) {
-      const h = clampSpPoolHeight(state.layout.spPoolHeight);
-      state.layout.spPoolHeight = h;
-      poolPane.style.width = '';
-      poolPane.style.height = `${h}px`;
-    } else {
-      const w = clampPoolWidth(state.layout.poolWidth);
-      state.layout.poolWidth = w;
-      poolPane.style.height = '';
-      poolPane.style.width = `${w}px`;
-    }
-  }
-
-  let activeDragMode = null; // 'col' | 'row' | null
+  let isResizingColumn = false;
 
   splitter.addEventListener('pointerdown', e => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     e.preventDefault();
     splitter.setPointerCapture(e.pointerId);
-    if (isMobileLayout()) {
-      activeDragMode = 'row';
-      document.body.classList.add('resizing-columns', 'resizing-rows');
-    } else {
-      activeDragMode = 'col';
-      document.body.classList.add('resizing-columns');
-    }
+    isResizingColumn = true;
     splitter.classList.add('active');
+    document.body.classList.add('resizing-columns');
   });
 
   splitter.addEventListener('pointermove', e => {
-    if (!activeDragMode) return;
-    if (activeDragMode === 'col') {
-      const rect = document.querySelector('.workspace').getBoundingClientRect();
-      const nextW = clampPoolWidth(e.clientX - rect.left);
-      state.layout.poolWidth = nextW;
-      poolPane.style.width = `${nextW}px`;
-    } else if (activeDragMode === 'row') {
-      const rect = poolPane.getBoundingClientRect();
-      const nextH = clampSpPoolHeight(e.clientY - rect.top);
-      state.layout.spPoolHeight = nextH;
-      poolPane.style.height = `${nextH}px`;
-    }
+    if (!isResizingColumn) return;
+    const rect = workspaceEl.getBoundingClientRect();
+    const nextW = clampPoolWidth(e.clientX - rect.left);
+    state.layout.poolWidth = nextW;
+    poolPane.style.width = `${nextW}px`;
   });
 
-  function endSplitDrag(e) {
-    if (!activeDragMode) return;
+  function finishSplitResize(e) {
+    if (!isResizingColumn) return;
     if (splitter.hasPointerCapture(e.pointerId)) {
       splitter.releasePointerCapture(e.pointerId);
     }
-    activeDragMode = null;
+    isResizingColumn = false;
     splitter.classList.remove('active');
-    document.body.classList.remove('resizing-columns', 'resizing-rows');
+    document.body.classList.remove('resizing-columns');
     saveState();
   }
 
-  splitter.addEventListener('pointerup', endSplitDrag);
-  splitter.addEventListener('pointercancel', endSplitDrag);
+  splitter.addEventListener('pointerup', finishSplitResize);
+  splitter.addEventListener('pointercancel', finishSplitResize);
 
   window.addEventListener('resize', () => {
-    applyPaneSizes();
+    applyPoolWidth();
     saveState();
   });
+
+  // =========================================================================
+  // Instant Touch Handle Drag Controller
+  // =========================================================================
+  const touchGhost = document.getElementById('touch-drag-ghost');
+  let touchDragState = null;
+
+  function updateTouchGhost(x, y) {
+    touchGhost.style.transform = `translate3d(${Math.round(x + 12)}px, ${Math.round(y - 18)}px, 0)`;
+  }
+
+  function updateTouchHoverIndicators(clientX, clientY) {
+    clearDropIndicators();
+    if (!touchDragState) return;
+
+    if (touchDragState.kind === 'reorder-setlist') {
+      const listEl = document.getElementById('reorder-setlists-list');
+      const rows = Array.from(listEl.querySelectorAll('.reorder-row'));
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i].getBoundingClientRect();
+        if (clientY >= r.top && clientY <= r.bottom) {
+          const isAfter = (clientY - r.top) > r.height / 2;
+          rows[i].classList.add(isAfter ? 'drop-below' : 'drop-above');
+          touchDragState.targetReorder = { index: i, isAfter };
+          return;
+        }
+      }
+      touchDragState.targetReorder = null;
+      return;
+    }
+
+    const setRows = Array.from(document.querySelectorAll('.set-item'));
+    for (const row of setRows) {
+      const r = row.getBoundingClientRect();
+      if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+        const isAfter = (clientY - r.top) > r.height / 2;
+        row.classList.add(isAfter ? 'drop-below' : 'drop-above');
+        touchDragState.dropTarget = {
+          type: 'set-item-pos',
+          setlistId: row.dataset.setlistId,
+          index: Number(row.dataset.itemIndex),
+          isAfter
+        };
+        return;
+      }
+    }
+
+    const listBoxes = Array.from(document.querySelectorAll('.setlist-items'));
+    for (const lb of listBoxes) {
+      const r = lb.getBoundingClientRect();
+      if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+        lb.classList.add('drag-over');
+        touchDragState.dropTarget = {
+          type: 'setlist-end',
+          setlistId: lb.dataset.setlistId
+        };
+        return;
+      }
+    }
+
+    if (touchDragState.kind === 'pool-song') {
+      const groupBoxes = Array.from(document.querySelectorAll('.group-box'));
+      for (const gb of groupBoxes) {
+        const r = gb.getBoundingClientRect();
+        if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+          gb.classList.add('drag-over');
+          touchDragState.dropTarget = {
+            type: 'pool-group',
+            groupId: gb.dataset.groupId
+          };
+          return;
+        }
+      }
+    }
+
+    touchDragState.dropTarget = null;
+  }
+
+  function attachTouchHandle(handleEl, payload, labelText) {
+    if (!isTouchDevice) return;
+    handleEl.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+      e.preventDefault();
+      e.stopPropagation();
+      handleEl.setPointerCapture(e.pointerId);
+
+      touchDragState = {
+        pointerId: e.pointerId,
+        ...payload,
+        dropTarget: null,
+        targetReorder: null
+      };
+      dragContext = payload.dragContext || null;
+
+      document.body.classList.add('touch-dragging');
+      touchGhost.textContent = labelText;
+      updateTouchGhost(e.clientX, e.clientY);
+      updateTouchHoverIndicators(e.clientX, e.clientY);
+    });
+
+    handleEl.addEventListener('pointermove', e => {
+      if (!touchDragState || touchDragState.pointerId !== e.pointerId) return;
+      e.preventDefault();
+      e.stopPropagation();
+      updateTouchGhost(e.clientX, e.clientY);
+      updateTouchHoverIndicators(e.clientX, e.clientY);
+    });
+
+    function onTouchEnd(e) {
+      if (!touchDragState || touchDragState.pointerId !== e.pointerId) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (handleEl.hasPointerCapture(e.pointerId)) {
+        handleEl.releasePointerCapture(e.pointerId);
+      }
+
+      const current = touchDragState;
+      touchDragState = null;
+      dragContext = null;
+      touchGhost.style.transform = 'translate3d(-9999px, -9999px, 0)';
+      document.body.classList.remove('touch-dragging');
+      clearDropIndicators();
+
+      const proj = getCurrentProject();
+
+      if (current.kind === 'reorder-setlist') {
+        if (current.targetReorder) {
+          const fromIdx = current.index;
+          const { index: toIdx, isAfter } = current.targetReorder;
+          if (fromIdx !== toIdx) {
+            const [moved] = draftSetlistOrder.splice(fromIdx, 1);
+            let insertAt = isAfter ? toIdx + 1 : toIdx;
+            if (fromIdx < insertAt) insertAt--;
+            draftSetlistOrder.splice(Math.max(0, insertAt), 0, moved);
+            renderReorderList();
+          }
+        }
+        return;
+      }
+
+      if (!current.dropTarget) return;
+      const dt = current.dropTarget;
+
+      if (current.kind === 'pool-song') {
+        if (dt.type === 'setlist-end') {
+          const targetSet = proj.setlists.find(s => s.id === dt.setlistId);
+          if (targetSet) {
+            targetSet.items.push({ uid: uid(), songId: current.songId, note2: '' });
+            saveState();
+            renderBoard();
+          }
+        } else if (dt.type === 'set-item-pos') {
+          const targetSet = proj.setlists.find(s => s.id === dt.setlistId);
+          if (targetSet) {
+            const insertIdx = dt.isAfter ? dt.index + 1 : dt.index;
+            targetSet.items.splice(insertIdx, 0, { uid: uid(), songId: current.songId, note2: '' });
+            saveState();
+            renderBoard();
+          }
+        } else if (dt.type === 'pool-group') {
+          const song = proj.songs.find(s => s.id === current.songId);
+          const grp = proj.groups.find(g => g.id === dt.groupId);
+          if (song && grp && song.groupId !== grp.id) {
+            song.groupId = grp.id;
+            saveState();
+            render();
+            showToast(`「${song.title}」を「${grp.name}」へ移動しました`);
+          }
+        }
+      } else if (current.kind === 'set-item') {
+        if (dt.type === 'setlist-end') {
+          const toSet = proj.setlists.find(s => s.id === dt.setlistId);
+          if (toSet) {
+            moveSetItem(proj, current.fromSetlistId, current.itemUid, dt.setlistId, toSet.items.length);
+          }
+        } else if (dt.type === 'set-item-pos') {
+          const targetIndex = dt.isAfter ? dt.index + 1 : dt.index;
+          moveSetItem(proj, current.fromSetlistId, current.itemUid, dt.setlistId, targetIndex);
+        }
+      }
+    }
+
+    handleEl.addEventListener('pointerup', onTouchEnd);
+    handleEl.addEventListener('pointercancel', onTouchEnd);
+  }
 
   // =========================================================================
   // Storage & Core State
@@ -2031,11 +2254,8 @@
       if (!parsed.projects || !parsed.projects.length) return defaultState();
       if (!parsed.colorMode) parsed.colorMode = 'group';
       if (!parsed.bpmRange) parsed.bpmRange = { min: 50, max: 200 };
-      if (!parsed.layout || typeof parsed.layout !== 'object') {
-        parsed.layout = { poolWidth: DEFAULT_POOL_WIDTH, spPoolHeight: DEFAULT_SP_POOL_HEIGHT };
-      } else {
-        if (typeof parsed.layout.poolWidth !== 'number') parsed.layout.poolWidth = DEFAULT_POOL_WIDTH;
-        if (typeof parsed.layout.spPoolHeight !== 'number') parsed.layout.spPoolHeight = DEFAULT_SP_POOL_HEIGHT;
+      if (!parsed.layout || typeof parsed.layout.poolWidth !== 'number') {
+        parsed.layout = { poolWidth: DEFAULT_POOL_WIDTH };
       }
       parsed.projects.forEach((p, pi) => {
         (p.groups || []).forEach((g, gi) => {
@@ -2121,7 +2341,7 @@
   }
 
   function render() {
-    applyPaneSizes();
+    applyPoolWidth();
     syncColorModeUI();
     syncMenuStates();
     renderProjectSelect();
@@ -2239,7 +2459,7 @@
       songsInGroup.forEach(song => {
         const card = document.createElement('div');
         card.className = 'pool-song';
-        card.draggable = true;
+        card.draggable = !isTouchDevice;
         const tint = getCardTintStyle(song, group);
         if (tint) card.setAttribute('style', tint);
 
@@ -2255,7 +2475,10 @@
 
         card.innerHTML = `
           <div class="pool-song-top">
-            <div class="pool-song-title">${escapeHtml(song.title)}</div>
+            <div class="pool-song-title-wrap">
+              <span class="drag-handle pool-song-handle" title="ドラッグして移動">⋮⋮</span>
+              <div class="pool-song-title">${escapeHtml(song.title)}</div>
+            </div>
             <div class="pool-song-btns">
               <button class="icon-btn" data-act="edit">編集</button>
               <button class="icon-btn danger" data-act="del">削除</button>
@@ -2269,6 +2492,13 @@
           </div>
           ${song.note1 ? `<div class="song-note1">${escapeHtml(song.note1)}</div>` : ''}
         `;
+
+        const handle = card.querySelector('.pool-song-handle');
+        attachTouchHandle(
+          handle,
+          { kind: 'pool-song', songId: song.id, dragContext: { type: 'pool-song', songId: song.id } },
+          song.title
+        );
 
         card.addEventListener('dragstart', e => {
           dragContext = { type: 'pool-song', songId: song.id };
@@ -2381,6 +2611,7 @@
 
       const itemsWrap = document.createElement('div');
       itemsWrap.className = 'setlist-items';
+      itemsWrap.dataset.setlistId = setlist.id;
 
       itemsWrap.addEventListener('dragover', e => {
         if (!dragContext) return;
@@ -2424,7 +2655,9 @@
 
           const row = document.createElement('div');
           row.className = 'set-item';
-          row.draggable = true;
+          row.draggable = !isTouchDevice;
+          row.dataset.setlistId = setlist.id;
+          row.dataset.itemIndex = String(index);
           const tint = getCardTintStyle(song, group);
           if (tint) row.setAttribute('style', tint);
 
@@ -2442,6 +2675,7 @@
             : '-';
 
           row.innerHTML = `
+            <span class="drag-handle set-item-handle" title="ドラッグして並べ替え">⋮⋮</span>
             <div class="set-num">${index + 1}.</div>
             <div class="set-main">
               <div class="set-top">
@@ -2465,10 +2699,22 @@
             </div>
           `;
 
+          const handle = row.querySelector('.set-item-handle');
+          attachTouchHandle(
+            handle,
+            {
+              kind: 'set-item',
+              fromSetlistId: setlist.id,
+              itemUid: item.uid,
+              dragContext: { type: 'set-item', fromSetlistId: setlist.id, itemUid: item.uid }
+            },
+            `${index + 1}. ${song.title}`
+          );
+
           const note2Input = row.querySelector('.set-note2-input');
           note2Input.addEventListener('mousedown', e => e.stopPropagation());
           note2Input.addEventListener('focus', () => { row.draggable = false; });
-          note2Input.addEventListener('blur', () => { row.draggable = true; });
+          note2Input.addEventListener('blur', () => { row.draggable = !isTouchDevice; });
           note2Input.addEventListener('input', () => {
             item.note2 = note2Input.value;
             saveState();
@@ -2580,10 +2826,11 @@
     draftSetlistOrder.forEach((sl, idx) => {
       const row = document.createElement('div');
       row.className = 'reorder-row';
-      row.draggable = true;
+      row.draggable = !isTouchDevice;
 
       row.innerHTML = `
         <div class="reorder-left">
+          <span class="drag-handle reorder-row-handle" title="ドラッグして移動">⋮⋮</span>
           <span class="reorder-handle" title="ドラッグして移動">⋮⋮</span>
           <span class="reorder-idx">${idx + 1}.</span>
           <span class="reorder-name">${escapeHtml(sl.name)}</span>
@@ -2594,6 +2841,13 @@
           <button type="button" class="icon-btn" data-dir="down" ${idx === draftSetlistOrder.length - 1 ? 'disabled' : ''} title="下へ">↓</button>
         </div>
       `;
+
+      const handle = row.querySelector('.reorder-row-handle');
+      attachTouchHandle(
+        handle,
+        { kind: 'reorder-setlist', index: idx },
+        `${idx + 1}. ${sl.name}`
+      );
 
       row.querySelector('[data-dir="up"]').addEventListener('click', () => {
         if (idx <= 0) return;
@@ -2879,8 +3133,7 @@
           max: Number(parsed.bpmRange?.max) || 200
         },
         layout: {
-          poolWidth: Number(parsed.layout?.poolWidth) || state.layout?.poolWidth || DEFAULT_POOL_WIDTH,
-          spPoolHeight: Number(parsed.layout?.spPoolHeight) || state.layout?.spPoolHeight || DEFAULT_SP_POOL_HEIGHT
+          poolWidth: Number(parsed.layout?.poolWidth) || state.layout?.poolWidth || DEFAULT_POOL_WIDTH
         },
         projects: parsed.projects
       };
