@@ -1284,17 +1284,17 @@
       <div class="form-field">
         <label>コード／JSON貼り付け・出力欄（生JSON・圧縮コードの両方を自動判別して読み込みます）</label>
         <textarea id="transfer-textarea" class="code-area" placeholder='[
-  {
+  { // ----- 実際のJSONデータではコメントアウトを含めず削除する -----
     "title": "Sample Song",  //【必須】曲名
     "group": "ノーマルチューニング",  //登録先グループ、空欄なら「未分類」行き
     "duration": "3:45",      //【必須】曲の長さ、半角数字
-    "bpmStart": "135",       //開始時点のBPM
-    "bpmEnd": "135",         //終了時点のBPM（テンポチェンジする場合に使用）
-    "keyStart": "Am",        //開始時点のキー
-    "keyEnd": "Am",          //終了時点のキー（転調したまま終わる場合）
-    "chordStart": "Am",      //でだしのコード
-    "chordEnd": "F",         //終わりのコード
-    "note1": "備考（任意）"   //補足情報（セットリストに関わらず固有なもの）
+    "bpmStart": "135",       // 開始時点のBPM
+    "bpmEnd": "135",         // 終了時点のBPM（テンポチェンジする場合に使用）
+    "keyStart": "Am",        // 開始時点のキー
+    "keyEnd": "Am",          // 終了時点のキー（転調したまま終わる場合）
+    "chordStart": "Am",      // でだしのコード
+    "chordEnd": "F",         // 終わりのコード
+    "note1": "備考（任意）"   // 補足情報（セットリストに関わらず固有なもの）
   }
 ]'></textarea>
       </div>
