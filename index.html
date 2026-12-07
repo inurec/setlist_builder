@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Setlist Builder（ボーダー削減版）</title>
+<title>Setlist Builder</title>
 <style>
   :root {
     --bg-app: #121417;
@@ -1725,102 +1725,6 @@
       height: 12px;
     }
   }
-
-  /* =====================================================================
-     【ボーダー削減版】枠線をできるだけ外し、背景色の差だけでカードに見せる
-     （背景の明るさ：アプリ < パネル < グループ < カード）
-     ===================================================================== */
-  :root {
-    --bg-app: #08090b;          /* 右の盤面（いちばん暗い） */
-    --bg-panel: #171a1f;        /* 左の曲候補の列・ヘッダー（右との明度差で境目を見せる） */
-    --bg-group: #21252c;        /* グループ・セットリストの列 */
-    --bg-group-head: #282c34;
-    --bg-card: #31363f;
-    --bg-card-hover: #393f4a;
-    --bg-input: #0c0e11;
-  }
-
-  header { border-bottom: none; }
-  .pool-pane { border-right: none; }
-  .pane-header, .pool-tools { border-bottom: none; }
-  .pool-tools { padding-top: 0; }
-
-  /* グループ */
-  .group-box { border: none; background: var(--bg-group); }
-  .group-header { border-bottom: none; background: var(--bg-group-head); }
-  .group-box.drag-over { border: none; box-shadow: 0 0 0 2px var(--accent); background: rgba(76, 142, 218, 0.10); }
-
-  /* 曲カード（左）・セットリストの曲（右） */
-  .pool-song, .set-item { border: none !important; }
-  .pool-song:hover, .set-item:hover { filter: brightness(1.1); }
-  .set-item.drop-above { box-shadow: 0 -3px 0 var(--accent); }
-  .set-item.drop-below { box-shadow: 0 3px 0 var(--accent); }
-
-  /* 右端の追加帯：線ではなく、わずかに明るい帯で区切る */
-  .add-first-btn, .add-first-btn:hover:not(:disabled) { border-left: none; }
-  .add-first-btn { background: rgba(255, 255, 255, 0.05); }
-  .add-first-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
-
-  /* セットリストの列 */
-  .setlist-col { border: none; background: var(--bg-group); }
-  .setlist-header { border-bottom: none; background: var(--bg-group-head); }
-  .setlist-items.drag-over { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
-  .add-setlist-btn { border: none; background: rgba(255, 255, 255, 0.03); }
-  .set-group-badge { border: none; background: rgba(0, 0, 0, 0.35); }
-
-  /* ボタン・入力欄：枠なしで面だけ（フォーカス時だけ縁を出す） */
-  button, .eye-toggle-btn, .hamburger-trigger { border-color: transparent; }
-  button.danger { border-color: transparent; }
-  button:hover:not(:disabled), .eye-toggle-btn:hover, .hamburger-trigger:hover { border-color: transparent; }
-  input[type="text"], input[type="number"], select, textarea { border-color: transparent; }
-  input:focus, select:focus, textarea:focus { border-color: var(--border-focus); }
-  input[type="color"] { border-color: transparent; }
-  .set-note2-input { background: rgba(0, 0, 0, 0.3); }
-  .setlist-name-input { border-color: transparent; }
-
-  /* モーダル・メニュー */
-  .modal, .dropdown-menu { border: none; }
-  .modal-header { border-color: transparent; }   /* 下の区切り線（＋が乗る線・タップテンポ下の線）は構造の区切りなので残す */
-  .modal-tap-panel, .bpm-range-modal-row, .dup-list-box, .dup-option-item, .color-mode-choice, .reorder-row { border-color: transparent; }
-  .song-entry + .song-entry { border-top: none; }
-  .add-entry-btn { border-color: transparent; background: var(--bg-card); }
-  .pool-collapse-btn { border: none; }
-
-  /* 目アイコン：閉じた目の絵だけで状態がわかるので、オン時の青枠・青背景は付けない */
-  .eye-toggle-btn.is-closed { border-color: transparent; background: var(--bg-card); }
-  .eye-toggle-btn.is-closed:hover { background: var(--bg-card-hover); }
-
-  /* ドロップダウン（左上メニュー・曲候補／セットリストの ☰）：背後より明るい面で浮かせる */
-  .dropdown-menu {
-    background: #3b414c;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
-  }
-  .dropdown-item:hover:not(:disabled) { background: #474e5a; }
-  .dropdown-sep { background: #505764; }
-
-  /* 境界があいまいになる3か所だけ、うすく明るい線で縁取る */
-  header { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-  .group-box, .setlist-col { border: 1px solid rgba(255, 255, 255, 0.07); }
-  .group-box.drag-over { border-color: transparent; }
-
-  /* 左右の境界：上下に通る帯は消して、つまみ（白いバー）だけ残す。左右の明度差で境目を見せる */
-  .column-splitter,
-  .column-splitter:hover,
-  .column-splitter.active { background: transparent; }
-  @media (max-width: 1024px) { .column-splitter { background: transparent; } }
-  @media (max-width: 768px) { .column-splitter { background: transparent; } }
-
-  /* 曲の登録フォームの入力欄だけは、常にうすい枠で欄の範囲を示す */
-  #song-modal input[type="text"], #song-modal select, #song-modal textarea { border-color: rgba(255, 255, 255, 0.1); }
-  #song-modal input:focus, #song-modal select:focus, #song-modal textarea:focus { border-color: var(--border-focus); }
-
-  /* モーダルの背景（曲の登録・データ入出力・カラー切替など全モーダル共通）：
-     黒より明るい灰色の半透明＋ぼかし */
-  .modal-backdrop {
-    background: rgba(52, 56, 64, 0.5);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-  }
 </style>
 </head>
 <body>
@@ -2133,7 +2037,7 @@
     </div>
     <div class="modal-body">
       <div class="form-field" id="transfer-group-field" style="display:none;">
-        <label>曲候補インポート先グループ（JSON内に group 指定がない場合に使用）</label>
+        <label>インポート先グループの初期値（JSON内でgroupが明示されていない曲はここに入る）</label>
         <select id="transfer-target-group"></select>
       </div>
 
@@ -2150,7 +2054,7 @@
       </div>
 
       <div class="form-field">
-        <label>コード／JSON貼り付け・出力欄（生JSON・圧縮コードの両方を自動判別して読み込みます）</label>
+        <label id="transfer-textarea-label">コード／JSON貼り付け・出力欄（生JSON・圧縮コードの両方を自動判別して読み込みます）</label>
         <textarea id="transfer-textarea" class="code-area" placeholder="ここに生JSON、または圧縮コード（SL1:...）を貼り付けるか、出力ボタンを押してください"></textarea>
       </div>
       <div class="io-hint" id="transfer-mode-desc"></div>
@@ -2319,6 +2223,7 @@
 
   let dragContext = null;
   let activeTransferScope = 'all';
+  let activeTransferMode = 'io';   // save：書き出し専用／load：読み込み専用／io：曲情報JSONの入出力（全部入り）
   let pendingFileAction = null;
   let draftSetlistOrder = [];
   let reorderDragIndex = null;
@@ -2588,7 +2493,7 @@
       const border = rgbaStr(c.r, c.g, c.b, Math.min(0.55, c.alpha + 0.2));
       return `background-color: ${bg}; border-color: ${border};`;
     }
-    const base = { r: 49, g: 54, b: 63 };   // 【ボーダー削減版】カードを一段明るく
+    const base = { r: 36, g: 40, b: 48 };
     const gRgb = hexToRgb(group?.color || PALETTE[0]);
     const mixRatio = 0.16;
     const r = lerp(base.r, gRgb.r, mixRatio);
@@ -2601,9 +2506,7 @@
   function getGroupBoxTintStyle(group) {
     if (state.colorMode !== 'group') return '';
     const gRgb = hexToRgb(group?.color || PALETTE[0]);
-    // 【ボーダー削減版】グループの枠線の代わりに、背景をグループ色でごく薄く染める
-    const base = { r: 33, g: 37, b: 44 };
-    return `background-color: ${rgbaStr(lerp(base.r, gRgb.r, 0.07), lerp(base.g, gRgb.g, 0.07), lerp(base.b, gRgb.b, 0.07), 1)};`;
+    return `border-color: ${rgbaStr(gRgb.r, gRgb.g, gRgb.b, 0.38)};`;
   }
 
   // =========================================================================
@@ -3403,6 +3306,8 @@
             <div class="dropdown align-right setlist-menu-dropdown">
               ${createHamburgerButtonHtml('セットリストメニュー')}
               <div class="dropdown-menu" role="menu">
+                <button type="button" class="dropdown-item" data-sl-act="clipboard">クリップボードにコピー</button>
+                <div class="dropdown-sep"></div>
                 <button type="button" class="dropdown-item" data-sl-act="copy">複製</button>
                 <button type="button" class="dropdown-item" data-sl-act="clear">全曲クリア</button>
                 <div class="dropdown-sep"></div>
@@ -3445,7 +3350,21 @@
           e.stopPropagation();
           closeAllDropdowns();
           const act = menuBtn.dataset.slAct;
-          if (act === 'copy') {
+          if (act === 'clipboard') {
+            // 印刷・共有用：曲順番号・グループ名・曲名・備考（この案のメモ）だけのテキスト
+            const lines = setlist.items.map((item, idx) => {
+              const song = proj.songs.find(s => s.id === item.songId);
+              if (!song) return null;
+              const grp = proj.groups.find(g => g.id === song.groupId);
+              const note2 = (item.note2 || '').trim();
+              return `${idx + 1}. [${grp ? grp.name : '未分類'}] ${song.title}${note2 ? ` / ${note2}` : ''}`;
+            }).filter(Boolean);
+            if (!lines.length) {
+              showToast('セットリストが空です');
+              return;
+            }
+            copyTextToClipboard(lines.join('\n'), `「${setlist.name}」をクリップボードにコピーしました（${lines.length}曲）`);
+          } else if (act === 'copy') {
             const cloned = {
               id: uid(),
               name: `${setlist.name} (コピー)`,
@@ -4079,8 +3998,48 @@
     return `setlist-songs-${safeName}.json`;
   }
 
+  // 入出力モーダルの部品を、開き方（保存／復元／曲情報の入出力）に合わせて出し分ける
+  const TRANSFER_UI = {
+    'io':          { fileLoad: true,  fileSave: true,  raw: true,  comp: true,  apply: true  },
+    'save-all':    { fileLoad: false, fileSave: true,  raw: false, comp: true,  apply: false },
+    'save-project':{ fileLoad: false, fileSave: false, raw: false, comp: true,  apply: false },
+    'load-all':    { fileLoad: true,  fileSave: false, raw: false, comp: false, apply: true  },
+    'load-project':{ fileLoad: false, fileSave: false, raw: false, comp: false, apply: true  }
+  };
+  function syncTransferUI(scope, mode) {
+    const ui = mode === 'io' ? TRANSFER_UI.io : TRANSFER_UI[`${mode}-${scope}`] || TRANSFER_UI.io;
+    const show = (id, on) => { document.getElementById(id).style.display = on ? '' : 'none'; };
+    show('btn-transfer-file-load-overwrite', ui.fileLoad);
+    show('btn-transfer-file-load-append', ui.fileLoad);
+    show('btn-transfer-file-save', ui.fileSave);
+    show('btn-transfer-copy-raw', ui.raw);
+    show('btn-transfer-copy-comp', ui.comp);
+    show('btn-transfer-apply-append', ui.apply);
+    show('btn-transfer-apply-overwrite', ui.apply);
+    // 片方のグループが空になったら、そのグループごと隠す（余白を残さない）
+    document.querySelectorAll('#transfer-modal .io-btn-group').forEach(g => {
+      g.style.display = [...g.children].some(c => c.style.display !== 'none') ? '' : 'none';
+    });
+    document.querySelector('#transfer-modal .io-toolbar').style.display =
+      (ui.fileLoad || ui.fileSave || ui.raw || ui.comp) ? '' : 'none';
+    document.getElementById('btn-transfer-copy-comp').textContent = mode === 'save' ? 'コードをコピー' : '圧縮コードコピー';
+    document.getElementById('btn-transfer-file-save').textContent = mode === 'save' ? 'ファイルで保存' : 'ファイル保存';
+    const ta = document.getElementById('transfer-textarea');
+    ta.readOnly = mode === 'save';
+    ta.placeholder = mode === 'load'
+      ? 'ここに圧縮コード（SL1:...）または生JSONを貼り付けてください'
+      : 'ここに生JSON、または圧縮コード（SL1:...）を貼り付けるか、出力ボタンを押してください';
+    document.getElementById('transfer-textarea-label').textContent =
+      mode === 'save' ? '圧縮コード' :
+      mode === 'load' ? 'コード貼り付け欄（圧縮コード・生JSONのどちらも読み込めます）' :
+      'コード／JSON貼り付け・出力欄（生JSON・圧縮コードの両方を自動判別して読み込みます）';
+  }
+
+  // options.mode：'save' | 'load' | 'io'（省略時は、曲情報なら io、それ以外は prefillText の有無で判断）
   async function openTransferModal(scope, options = {}) {
     activeTransferScope = scope;
+    const mode = options.mode || (scope === 'songs' ? 'io' : (options.prefillText === '' ? 'load' : 'save'));
+    activeTransferMode = mode;
     const proj = getCurrentProject();
     const titleEl = document.getElementById('transfer-modal-title');
     const descEl = document.getElementById('transfer-mode-desc');
@@ -4093,15 +4052,27 @@
     ).join('');
 
     if (scope === 'all') {
-      titleEl.textContent = '全データの保存・復元';
       groupField.style.display = 'none';
-      descEl.textContent = '全プロジェクト・設定を含むデータです。上書きで置換、追加でプロジェクトを追加します。';
-      ta.value = options.prefillText !== undefined ? options.prefillText : JSON.stringify(buildAllExportData(), null, 2);
+      if (mode === 'save') {
+        titleEl.textContent = '全データを保存';
+        descEl.textContent = '全プロジェクト・設定を含むデータです。ファイルで保存するか、コードをコピーして別の端末・ブラウザの「全データを復元」に貼り付けてください。';
+        ta.value = options.prefillText !== undefined ? options.prefillText : await compressToCode(buildAllExportData());
+      } else {
+        titleEl.textContent = '全データを復元';
+        descEl.textContent = '上書きで全データを置換、追加でプロジェクトを追加します。';
+        ta.value = options.prefillText || '';
+      }
     } else if (scope === 'project') {
-      titleEl.textContent = `プロジェクトデータ入出力（${proj.name}）`;
       groupField.style.display = 'none';
-      descEl.textContent = 'このプロジェクトのグループ・曲候補・セットリストです。上書きで現プロジェクトを置換、追加で別プロジェクトとして追加します。';
-      ta.value = options.prefillText !== undefined ? options.prefillText : JSON.stringify(buildProjectExportData(proj), null, 2);
+      if (mode === 'save') {
+        titleEl.textContent = `プロジェクトを圧縮コードで保存（${proj.name}）`;
+        descEl.textContent = 'このプロジェクトのグループ・曲候補・セットリストです。別の端末・ブラウザの「圧縮コードで復元」に貼り付けると読み込めます。';
+        ta.value = options.prefillText !== undefined ? options.prefillText : await compressToCode(buildProjectExportData(proj));
+      } else {
+        titleEl.textContent = `プロジェクトを圧縮コードで復元（${proj.name}）`;
+        descEl.textContent = '上書きで現プロジェクトを置換、追加で別プロジェクトとして追加します。';
+        ta.value = options.prefillText || '';
+      }
     } else {
       titleEl.textContent = `曲情報JSON入出力（${proj.name}）`;
       groupField.style.display = 'flex';
@@ -4109,6 +4080,7 @@
       ta.value = options.prefillText !== undefined ? options.prefillText : JSON.stringify(buildSongsExportData(proj), null, 2);
     }
 
+    syncTransferUI(scope, mode);
     document.getElementById('transfer-modal').classList.add('open');
   }
 
@@ -4392,9 +4364,9 @@
       } else if (act === 'color-mode') {
         openColorModeModal();
       } else if (act === 'save-all') {
-        openTransferModal('all');
+        openTransferModal('all', { mode: 'save' });
       } else if (act === 'load-all') {
-        openTransferModal('all', { prefillText: '' });
+        openTransferModal('all', { mode: 'load' });
       } else if (act === 'save-project-file') {
         downloadTextFile(
           `setlist-project-${(proj.name || 'project').replace(/[\\/:*?"<>|]/g, '_')}.json`,
@@ -4407,9 +4379,9 @@
       } else if (act === 'save-project-code') {
         const code = await compressToCode(buildProjectExportData(proj));
         await copyTextToClipboard(code, 'プロジェクトの圧縮コードをクリップボードにコピーしました');
-        openTransferModal('project', { prefillText: code });
+        openTransferModal('project', { mode: 'save', prefillText: code });
       } else if (act === 'load-project-code') {
-        openTransferModal('project', { prefillText: '' });
+        openTransferModal('project', { mode: 'load' });
       } else if (act === 'reorder-setlists') {
         openReorderSetlistsModal();
       }
@@ -4475,7 +4447,7 @@
   document.getElementById('btn-transfer-file-save').addEventListener('click', () => {
     const proj = getCurrentProject();
     const taVal = document.getElementById('transfer-textarea').value.trim();
-    let content = taVal;
+    let content = activeTransferMode === 'save' ? '' : taVal;   // 保存モードの欄は圧縮コードなので、ファイルは常にJSONで
     if (!content) {
       if (activeTransferScope === 'all') content = JSON.stringify(buildAllExportData(), null, 2);
       else if (activeTransferScope === 'project') content = JSON.stringify(buildProjectExportData(proj), null, 2);
@@ -4506,6 +4478,10 @@
   document.getElementById('btn-transfer-copy-comp').addEventListener('click', async () => {
     const proj = getCurrentProject();
     const taVal = document.getElementById('transfer-textarea').value.trim();
+    if (activeTransferMode === 'save' && taVal.startsWith(COMP_PREFIX)) {
+      await copyTextToClipboard(taVal, 'コードをクリップボードにコピーしました');
+      return;
+    }
     try {
       let targetObj;
       if (taVal) {
@@ -4559,7 +4535,7 @@
           await applyImportedData(parsed, 'overwrite');
         } else {
           activeTransferScope = action.scope;
-          await openTransferModal(action.scope, { prefillText: text });
+          await openTransferModal(action.scope, { prefillText: text, mode: action.scope === 'songs' ? 'io' : 'load' });
           await applyImportedData(parsed, action.mode);
         }
       } catch (err) {
