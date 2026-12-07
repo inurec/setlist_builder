@@ -1157,11 +1157,9 @@
     font-weight: 700;
     font-size: 15px;
     color: var(--accent);
-    min-width: 24px;
-    text-align: right;
-    padding-top: 1px;
     font-variant-numeric: tabular-nums;
     user-select: none;
+    flex-shrink: 0;
   }
 
   .set-main {
@@ -1172,16 +1170,17 @@
     gap: 4px;
   }
 
+  /* 1行目：通し番号＋グループ名（右端に✕）、2行目：曲名（行頭から） */
   .set-top {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 6px;
   }
 
   .set-title-area {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 6px;
     min-width: 0;
     flex: 1;
@@ -3323,12 +3322,14 @@
 
           if (!song) {
             row.innerHTML = `
-              <div class="set-num">${idx + 1}</div>
               <div class="set-main">
                 <div class="set-top">
-                  <span class="set-title" style="color:var(--text-muted)">（削除された曲）</span>
+                  <div class="set-title-area">
+                    <span class="set-num">${idx + 1}</span>
+                  </div>
                   <button class="set-remove" title="リストから外す">✕</button>
                 </div>
+                <div class="set-title" style="color:var(--text-muted)">（削除された曲）</div>
               </div>
             `;
             row.querySelector('.set-remove').addEventListener('click', () => {
@@ -3357,15 +3358,15 @@
 
           row.innerHTML = `
             <button type="button" class="drag-handle set-item-handle" title="ドラッグして並べ替え・移動" aria-label="ドラッグして並べ替え・移動">⋮⋮</button>
-            <div class="set-num">${idx + 1}</div>
             <div class="set-main">
               <div class="set-top">
                 <div class="set-title-area">
+                  <span class="set-num">${idx + 1}</span>
                   <span class="set-group-badge">${escapeHtml(group ? group.name : '未分類')}</span>
-                  <span class="set-title">${escapeHtml(song.title)}</span>
                 </div>
                 <button class="set-remove" title="リストから外す">✕</button>
               </div>
+              <div class="set-title">${escapeHtml(song.title)}</div>
               <div class="set-specs">
                 <span>時間: ${escapeHtml(song.duration || '-')}</span>
                 <span class="${bpmChanged ? 'changed' : ''}">BPM: ${escapeHtml(bpmStr)}</span>
