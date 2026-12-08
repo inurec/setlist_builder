@@ -2978,6 +2978,25 @@
       }
     }
 
+    if (touchDragState.kind === 'pool-group') {
+      const groupBoxes = Array.from(document.querySelectorAll('.group-box'));
+      for (const gb of groupBoxes) {
+        const targetGroupId = gb.dataset.groupId;
+        if (!targetGroupId || targetGroupId === touchDragState.groupId) continue;
+        const r = gb.getBoundingClientRect();
+        if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+          const isAfter = (clientY - r.top) > r.height / 2;
+          gb.classList.add(isAfter ? 'drop-below' : 'drop-above');
+          touchDragState.dropTarget = {
+            type: 'pool-group-pos',
+            targetGroupId,
+            isAfter
+          };
+          return;
+        }
+      }
+    }
+
     touchDragState.dropTarget = null;
   }
 
@@ -3079,6 +3098,13 @@
             if (song.groupId === grp.id) {
               showToast(`「${song.title}」を「${grp.name}」へ移動しました`);
             }
+          }
+        }
+      } else if (current.kind === 'pool-group') {
+        if (dt.type === 'pool-group-pos') {
+          if (moveGroupOrder(proj, current.groupId, dt.targetGroupId, dt.isAfter)) {
+            saveState();
+            renderPool();
           }
         }
       } else if (current.kind === 'set-item') {
@@ -3341,6 +3367,126 @@
       });
 
       let suppressHeaderClick = false;
+
+      if (isTouchDevice) {
+        const HOLD_MS = 280;
+        const MOVE_TOLERANCE_PX = 8;
+        let holdTimer = null;
+        let startX = 0;
+        let startY = 0;
+        let activeHoldPointerId = null;
+        let groupTouchDragging = false;
+        let groupTouchDropTarget = null;
+
+        const clearHoldTimer = () => {
+          if (holdTimer !== null) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+          }
+        };
+
+        const cleanupGroupTouchDrag = () => {
+          clearHoldTimer();
+          activeHoldPointerId = null;
+          groupTouchDragging = false;
+          groupTouchDropTarget = null;
+          dragContext = null;
+          box.classList.remove('dragging');
+          touchGhost.style.transform = 'translate3d(-9999px, -9999px, 0)';
+          document.body.classList.remove('touch-dragging');
+          clearDropIndicators();
+        };
+
+        const updateGroupTouchTarget = (clientX, clientY) => {
+          clearDropIndicators();
+          groupTouchDropTarget = null;
+          const groupBoxes = Array.from(document.querySelectorAll('.group-box'));
+          for (const gb of groupBoxes) {
+            const targetId = gb.dataset.groupId;
+            if (!targetId || targetId === group.id) continue;
+            const r = gb.getBoundingClientRect();
+            if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+              const isAfter = (clientY - r.top) > r.height / 2;
+              gb.classList.add(isAfter ? 'drop-below' : 'drop-above');
+              groupTouchDropTarget = { targetGroupId: targetId, isAfter };
+              return;
+            }
+          }
+        };
+
+        header.addEventListener('pointerdown', e => {
+          if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+          if (e.target.closest('button, input')) return;
+
+          cleanupGroupTouchDrag();
+          activeHoldPointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          groupTouchDragging = false;
+          groupTouchDropTarget = null;
+
+          holdTimer = setTimeout(() => {
+            holdTimer = null;
+            if (activeHoldPointerId !== e.pointerId) return;
+            groupTouchDragging = true;
+            suppressHeaderClick = true;
+            dragContext = { type: 'pool-group', groupId: group.id };
+            try {
+              header.setPointerCapture(e.pointerId);
+            } catch (_) {}
+            box.classList.add('dragging');
+            document.body.classList.add('touch-dragging');
+            touchGhost.textContent = group.name;
+            updateTouchGhost(startX, startY);
+            updateGroupTouchTarget(startX, startY);
+          }, HOLD_MS);
+        });
+
+        header.addEventListener('pointermove', e => {
+          if (activeHoldPointerId !== e.pointerId) return;
+          if (!groupTouchDragging) {
+            const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
+            if (dist > MOVE_TOLERANCE_PX) {
+              // 指が動いた＝スクロールやスワイプ意図と判定し、ホールド並べ替えをキャンセル
+              clearHoldTimer();
+              activeHoldPointerId = null;
+            }
+            return;
+          }
+          e.preventDefault();
+          e.stopPropagation();
+          updateTouchGhost(e.clientX, e.clientY);
+          updateGroupTouchTarget(e.clientX, e.clientY);
+        });
+
+        const handleGroupPointerEnd = e => {
+          if (activeHoldPointerId !== e.pointerId) return;
+          clearHoldTimer();
+          if (header.hasPointerCapture(e.pointerId)) {
+            try {
+              header.releasePointerCapture(e.pointerId);
+            } catch (_) {}
+          }
+          if (groupTouchDragging) {
+            e.preventDefault();
+            e.stopPropagation();
+            const target = groupTouchDropTarget;
+            cleanupGroupTouchDrag();
+            if (target && moveGroupOrder(proj, group.id, target.targetGroupId, target.isAfter)) {
+              saveState();
+              renderPool();
+            }
+            setTimeout(() => { suppressHeaderClick = false; }, 0);
+            return;
+          }
+          cleanupGroupTouchDrag();
+        };
+
+        header.addEventListener('pointerup', handleGroupPointerEnd);
+        header.addEventListener('pointercancel', handleGroupPointerEnd);
+      }
+
+            let suppressHeaderClick = false;
       header.addEventListener('dragstart', e => {
         if (e.target.closest('button, input')) {
           e.preventDefault();
