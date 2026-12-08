@@ -863,6 +863,8 @@
   .group-header {
     background: #20242b;
     padding: 7px 10px;
+    /* タッチ端末で長押し後のポインター操作をブラウザーのスクロールに奪われないようにする */
+    touch-action: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1665,9 +1667,9 @@
     }
 
     .pool-song-handle {
-      width: 26px;
-      min-width: 26px;
-      min-height: 26px;
+      width: 28px;
+      min-width: 28px;
+      min-height: 28px;
       font-size: 13px;
       touch-action: none;
     }
@@ -3369,8 +3371,8 @@
       let suppressHeaderClick = false;
 
       if (isTouchDevice) {
-        const HOLD_MS = 250;
-        const MOVE_TOLERANCE_PX = 12;
+        const HOLD_MS = 280;
+        const MOVE_TOLERANCE_PX = 8;
         let holdTimer = null;
         let startX = 0;
         let startY = 0;
@@ -3387,7 +3389,6 @@
 
         const cleanupGroupTouchDrag = () => {
           clearHoldTimer();
-          header.style.touchAction = '';
           activeHoldPointerId = null;
           groupTouchDragging = false;
           groupTouchDropTarget = null;
@@ -3431,7 +3432,6 @@
             if (activeHoldPointerId !== e.pointerId) return;
             groupTouchDragging = true;
             suppressHeaderClick = true;
-            header.style.touchAction = 'none';
             dragContext = { type: 'pool-group', groupId: group.id };
             try {
               header.setPointerCapture(e.pointerId);
@@ -3449,6 +3449,7 @@
           if (!groupTouchDragging) {
             const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
             if (dist > MOVE_TOLERANCE_PX) {
+              // 指が動いた＝スクロールやスワイプ意図と判定し、ホールド並べ替えをキャンセル
               clearHoldTimer();
               activeHoldPointerId = null;
             }
