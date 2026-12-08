@@ -3486,8 +3486,7 @@
         header.addEventListener('pointercancel', handleGroupPointerEnd);
       }
 
-            let suppressHeaderClick = false;
-      header.addEventListener('dragstart', e => {
+            header.addEventListener('dragstart', e => {
         if (e.target.closest('button, input')) {
           e.preventDefault();
           return;
