@@ -943,14 +943,6 @@
     opacity: 0.45;
   }
 
-  .pool-song.drop-above {
-    border-top: 2px solid var(--accent) !important;
-  }
-
-  .pool-song.drop-below {
-    border-bottom: 2px solid var(--accent) !important;
-  }
-
   .pool-song-top {
     display: flex;
     justify-content: space-between;
@@ -3235,7 +3227,9 @@
       box.addEventListener('dragover', e => {
         if (dragContext && dragContext.type === 'pool-song') {
           e.preventDefault();
-          if (!e.target.closest('.pool-song')) {
+          if (e.target.closest('.pool-song')) {
+            box.classList.remove('drag-over');
+          } else {
             box.classList.add('drag-over');
           }
         }
