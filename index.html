@@ -1334,6 +1334,10 @@
     padding: 4px 7px;
     font-size: 12px;
     background: rgba(22, 24, 29, 0.78);
+    cursor: text;
+    touch-action: auto;
+    user-select: text;
+    -webkit-user-select: text;
   }
 
   /* Add Setlist Card */
@@ -3884,7 +3888,20 @@
           );
 
           const note2Input = row.querySelector('.set-note2-input');
-          note2Input.addEventListener('pointerdown', e => e.stopPropagation());
+          let rowDraggableBeforeNoteEdit = row.draggable;
+          const restoreRowDragging = () => {
+            row.draggable = rowDraggableBeforeNoteEdit;
+          };
+          note2Input.addEventListener('pointerdown', e => {
+            e.stopPropagation();
+            // 入力欄上では親のセットリスト項目をドラッグ可能にしない。
+            rowDraggableBeforeNoteEdit = row.draggable;
+            row.draggable = false;
+            window.addEventListener('pointerup', restoreRowDragging, { once: true });
+            window.addEventListener('pointercancel', restoreRowDragging, { once: true });
+          });
+          note2Input.addEventListener('pointerup', restoreRowDragging);
+          note2Input.addEventListener('pointercancel', restoreRowDragging);
           note2Input.addEventListener('mousedown', e => e.stopPropagation());
           note2Input.addEventListener('input', e => {
             item.note2 = e.target.value;
@@ -3898,7 +3915,7 @@
           });
 
           row.addEventListener('dragstart', e => {
-            if (e.target.tagName === 'INPUT') {
+            if (e.target.closest && e.target.closest('.set-note2-input')) {
               e.preventDefault();
               return;
             }
