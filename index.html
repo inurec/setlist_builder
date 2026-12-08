@@ -778,7 +778,7 @@
     padding: 10px 12px;
     border-bottom: 1px solid var(--border);
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: wrap;   /* 狭いときはアイコンのかたまりを次の行へ落とす */
     align-items: center;
     justify-content: space-between;
     gap: 6px;
@@ -796,7 +796,7 @@
     align-items: center;
     gap: 6px;
     flex-shrink: 0;
-    margin-left: auto;
+    margin-left: auto;   /* 段落ちしても右寄せのまま */
   }
 
   .pool-tools {
@@ -815,7 +815,7 @@
   .pool-body {
     flex: 1;
     min-height: 0;
-    overflow: auto;
+    overflow: auto;   /* カラムを最小幅より狭めたときは、横もこの中でスクロール */
     padding: 10px 12px;
     display: flex;
     flex-direction: column;
@@ -823,6 +823,25 @@
   }
 
   /* Group Section */
+.group-header {
+    cursor: grab;
+  }
+
+  .group-header:active {
+    cursor: grabbing;
+  }
+
+  .group-box.dragging {
+    opacity: 0.45;
+  }
+
+  .group-box.drop-above {
+    box-shadow: 0 -3px 0 var(--accent) !important;
+  }
+
+  .group-box.drop-below {
+    box-shadow: 0 3px 0 var(--accent) !important;
+  }
   .group-box {
     background: rgba(0, 0, 0, 0.22);
     border: 1px solid var(--border);
@@ -831,7 +850,7 @@
     flex-direction: column;
     flex-shrink: 0;
     position: relative;
-    min-width: 160px;
+    min-width: 160px;   /* これより狭くは潰さず、曲候補リストの中で横スクロールさせる */
   }
 
   .group-box.drag-over {
@@ -868,6 +887,7 @@
     flex: 1;
   }
 
+  /* 折り畳み状態：開いているときは－、閉じているときは＋ */
   .group-toggle-icon {
     width: 12px;
     height: 12px;
@@ -924,7 +944,7 @@
     border-radius: 4px;
     padding: 8px 10px;
     cursor: grab;
-    transition: background-color 0.12s, border-color 0.12s, opacity 0.12s;
+    transition: background-color 0.12s, border-color 0.12s;
     position: relative;
     flex-shrink: 0;
     display: flex;
@@ -937,10 +957,6 @@
 
   .pool-song:active {
     cursor: grabbing;
-  }
-
-  .pool-song.dragging {
-    opacity: 0.45;
   }
 
   .pool-song-top {
@@ -983,6 +999,7 @@
     flex-shrink: 0;
   }
 
+  /* 最初のセットリストへ追加：カード右端に上から下まで接する帯（左に縦線）。簡略表示でも出す */
   .add-first-btn {
     position: absolute;
     top: 0;
@@ -996,7 +1013,7 @@
     background: transparent;
     border: none;
     border-left: 1px solid;
-    border-left-color: inherit;
+    border-left-color: inherit;   /* カードの枠線と同じ色 */
     border-radius: 0 3px 3px 0;
   }
 
@@ -1006,6 +1023,7 @@
     border-left-color: inherit;
   }
 
+  /* 編集・削除のアイコンボタン */
   .icon-btn.icon-only {
     display: inline-flex;
     align-items: center;
@@ -1215,6 +1233,7 @@
     gap: 4px;
   }
 
+  /* 通し番号行＋曲名行。タッチ端末ではこの2行にまたがるハンドルを左に置く */
   .set-head {
     display: flex;
     align-items: stretch;
@@ -1229,6 +1248,7 @@
     gap: 4px;
   }
 
+  /* 1行目：通し番号＋グループ名（右端に✕）、2行目：曲名（行頭から） */
   .set-top {
     display: flex;
     align-items: center;
@@ -1356,6 +1376,7 @@
     display: flex;
   }
 
+  /* 重複タイトルの確認は入出力画面の上に重ねて開くので、前面に出す */
   #duplicate-title-modal {
     z-index: 1100;
   }
@@ -1405,6 +1426,7 @@
     gap: 10px;
   }
 
+  /* 曲の一括登録（入力欄のセットを複数並べる） */
   #song-entries {
     display: flex;
     flex-direction: column;
@@ -1430,18 +1452,20 @@
     display: flex;
   }
 
+  /* 曲登録画面のタップテンポ：ヘッダー直下に固定し、下の入力欄だけをスクロールさせる */
   .song-modal-tap-area {
     padding: 0 16px 12px;
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
   }
 
+  /* タイトルとタップテンポの間は仕切り線なし */
   #song-modal .modal-header {
     border-bottom: none;
   }
 
   #song-modal .modal-body {
-    padding-bottom: 26px;
+    padding-bottom: 26px;   /* 区切り線上の＋ボタンに最後の欄が隠れないように */
   }
 
   #song-modal .modal-footer {
@@ -1449,6 +1473,7 @@
     padding-top: 18px;
   }
 
+  /* 区切り線の真ん中に乗せる丸囲みの＋ */
   .add-entry-btn {
     position: absolute;
     top: 0;
@@ -1547,17 +1572,18 @@
     transform: translateY(0);
   }
 
+  /* 曲候補カラムの折り畳みボタン（スマホ幅のみ表示） */
   .pool-collapse-btn {
     display: none;
     position: fixed;
     left: 0;
     bottom: 0;
-    width: 44px;
+    width: 44px;   /* タップしやすい最小限の大きさ */
     height: 44px;
     padding: 0;
     align-items: center;
     justify-content: center;
-    border-radius: 0 4px 0 0;
+    border-radius: 0 4px 0 0;   /* 画面の左下角に接しているので、内側の右上だけ角丸（ほかのボタンと同じ4px） */
     background: var(--bg-card);
     border: 1px solid #4a5160;
     border-left: none;
@@ -1573,10 +1599,12 @@
     transition: transform 0.18s;
   }
 
+  /* 折り畳み中は矢印を反転（左下向き → 右上向き） */
   body.pool-collapsed .pool-collapse-icon {
     transform: rotate(180deg);
   }
 
+  /* Tablet / Small Screen Breakpoint: Highlight splitter in white */
   @media (max-width: 1024px) {
     .column-splitter {
       width: 14px;
@@ -1591,6 +1619,7 @@
     }
   }
 
+  /* Smartphone / Narrow Viewport: Keep horizontal split, allow overflow/scroll */
   @media (max-width: 768px) {
     header {
       padding: 6px 8px;
@@ -1606,6 +1635,7 @@
       justify-content: flex-start;
     }
 
+    /* 狭い幅で2段になったとき、テンポ検出は右寄せ */
     .header-right {
       justify-content: flex-end;
     }
@@ -1673,6 +1703,7 @@
       display: inline-flex;
     }
 
+    /* 折り畳みボタンに最下部の曲が隠れないように */
     .pool-body {
       padding-bottom: 60px;
     }
@@ -1683,12 +1714,15 @@
     }
   }
 
+  /* PC幅：グループ見出しの編集・削除の右端を、曲カードの編集・削除の右端にそろえる
+     （曲カード側は右端の追加帯32pxぶん内側にあるため、色選択の左に余白を足して調整） */
   @media (min-width: 769px) {
     .group-color-picker {
       margin-left: 11px;
     }
   }
 
+  /* 右端の「最初のセットリストへ追加」帯のぶん、カードの中身を左に寄せる */
   .pool-song,
   .pool-pane.compact-pool .pool-song {
     padding-right: calc(32px + 10px);
@@ -1700,6 +1734,7 @@
       padding-right: calc(20px + 8px);
     }
 
+    /* スマホは曲名左のハンドルと同じくらいの幅に */
     .add-first-btn {
       width: 20px;
     }
@@ -1710,10 +1745,14 @@
     }
   }
 
+  /* =====================================================================
+     【ボーダー削減版】枠線をできるだけ外し、背景色の差だけでカードに見せる
+     （背景の明るさ：アプリ < パネル < グループ < カード）
+     ===================================================================== */
   :root {
-    --bg-app: #08090b;
-    --bg-panel: #171a1f;
-    --bg-group: #21252c;
+    --bg-app: #08090b;          /* 右の盤面（いちばん暗い） */
+    --bg-panel: #171a1f;        /* 左の曲候補の列・ヘッダー（右との明度差で境目を見せる） */
+    --bg-group: #21252c;        /* グループ・セットリストの列 */
     --bg-group-head: #282c34;
     --bg-card: #31363f;
     --bg-card-hover: #393f4a;
@@ -1725,27 +1764,30 @@
   .pane-header, .pool-tools { border-bottom: none; }
   .pool-tools { padding-top: 0; }
 
+  /* グループ */
   .group-box { border: none; background: var(--bg-group); }
   .group-header { border-bottom: none; background: var(--bg-group-head); }
   .group-box.drag-over { border: none; box-shadow: 0 0 0 2px var(--accent); background: rgba(76, 142, 218, 0.10); }
 
+  /* 曲カード（左）・セットリストの曲（右） */
   .pool-song, .set-item { border: none !important; }
   .pool-song:hover, .set-item:hover { filter: brightness(1.1); }
   .set-item.drop-above { box-shadow: 0 -3px 0 var(--accent); }
   .set-item.drop-below { box-shadow: 0 3px 0 var(--accent); }
-  .pool-song.drop-above { box-shadow: 0 -3px 0 var(--accent); }
-  .pool-song.drop-below { box-shadow: 0 3px 0 var(--accent); }
 
+  /* 右端の追加帯：線ではなく、わずかに明るい帯で区切る */
   .add-first-btn, .add-first-btn:hover:not(:disabled) { border-left: none; }
   .add-first-btn { background: rgba(255, 255, 255, 0.05); }
   .add-first-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
 
+  /* セットリストの列 */
   .setlist-col { border: none; background: var(--bg-group); }
   .setlist-header { border-bottom: none; background: var(--bg-group-head); }
   .setlist-items.drag-over { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
   .add-setlist-btn { border: none; background: rgba(255, 255, 255, 0.03); }
   .set-group-badge { border: none; background: rgba(0, 0, 0, 0.35); }
 
+  /* ボタン・入力欄：枠なしで面だけ（フォーカス時だけ縁を出す） */
   button, .eye-toggle-btn, .hamburger-trigger { border-color: transparent; }
   button.danger { border-color: transparent; }
   button:hover:not(:disabled), .eye-toggle-btn:hover, .hamburger-trigger:hover { border-color: transparent; }
@@ -1755,16 +1797,19 @@
   .set-note2-input { background: rgba(0, 0, 0, 0.3); }
   .setlist-name-input { border-color: transparent; }
 
+  /* モーダル・メニュー */
   .modal, .dropdown-menu { border: none; }
-  .modal-header { border-color: transparent; }
+  .modal-header { border-color: transparent; }   /* 下の区切り線（＋が乗る線・タップテンポ下の線）は構造の区切りなので残す */
   .modal-tap-panel, .bpm-range-modal-row, .dup-list-box, .dup-option-item, .color-mode-choice, .reorder-row { border-color: transparent; }
   .song-entry + .song-entry { border-top: none; }
   .add-entry-btn { border-color: transparent; background: var(--bg-card); }
   .pool-collapse-btn { border: none; }
 
+  /* 目アイコン：閉じた目の絵だけで状態がわかるので、オン時の青枠・青背景は付けない */
   .eye-toggle-btn.is-closed { border-color: transparent; background: var(--bg-card); }
   .eye-toggle-btn.is-closed:hover { background: var(--bg-card-hover); }
 
+  /* ドロップダウン（左上メニュー・曲候補／セットリストの ☰）：背後より明るい面で浮かせる */
   .dropdown-menu {
     background: #3b414c;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
@@ -1772,19 +1817,24 @@
   .dropdown-item:hover:not(:disabled) { background: #474e5a; }
   .dropdown-sep { background: #505764; }
 
+  /* 境界があいまいになる3か所だけ、うすく明るい線で縁取る */
   header { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
   .group-box, .setlist-col { border: 1px solid rgba(255, 255, 255, 0.07); }
   .group-box.drag-over { border-color: transparent; }
 
+  /* 左右の境界：上下に通る帯は消して、つまみ（白いバー）だけ残す。左右の明度差で境目を見せる */
   .column-splitter,
   .column-splitter:hover,
   .column-splitter.active { background: transparent; }
   @media (max-width: 1024px) { .column-splitter { background: transparent; } }
   @media (max-width: 768px) { .column-splitter { background: transparent; } }
 
+  /* 曲の登録フォームの入力欄だけは、常にうすい枠で欄の範囲を示す */
   #song-modal input[type="text"], #song-modal select, #song-modal textarea { border-color: rgba(255, 255, 255, 0.1); }
   #song-modal input:focus, #song-modal select:focus, #song-modal textarea:focus { border-color: var(--border-focus); }
 
+  /* モーダルの背景（曲の登録・データ入出力・カラー切替など全モーダル共通）：
+     黒より明るい灰色の半透明＋ぼかし */
   .modal-backdrop {
     background: rgba(52, 56, 64, 0.5);
     -webkit-backdrop-filter: blur(6px);
@@ -2013,6 +2063,7 @@
       <span id="song-modal-title">曲情報の登録</span>
       <button class="icon-btn" onclick="closeModal('song-modal')">✕</button>
     </div>
+    <!-- Modal Tap Tempo（スクロールしても上に流れないよう、スクロール領域の外に置く） -->
     <div class="song-modal-tap-area">
       <div class="modal-tap-panel" id="modal-tap-box">
         <div class="modal-tap-top">
@@ -2287,7 +2338,7 @@
 
   let dragContext = null;
   let activeTransferScope = 'all';
-  let activeTransferMode = 'io';
+  let activeTransferMode = 'io';   // save：書き出し専用／load：読み込み専用／io：曲情報JSONの入出力（全部入り）
   let pendingFileAction = null;
   let draftSetlistOrder = [];
   let reorderDragIndex = null;
@@ -2333,6 +2384,7 @@
     toggleBtn.innerHTML = createEyeIconSvg(isClosed);
   }
 
+  // スマホ幅で曲候補カラムを折り畳む（PC幅では常に表示。CSS側でスマホ幅のときだけ効かせる）
   function syncPoolCollapseUI() {
     const btn = document.getElementById('btn-toggle-pool-collapse');
     const collapsed = !!state.poolCollapsed;
@@ -2387,7 +2439,7 @@
   document.getElementById('btn-dup-overwrite').addEventListener('click', () => finishDuplicateModal('overwrite'));
 
   // =========================================================================
-  // Compression & Auto-Detect Codec
+  // Compression & Auto-Detect Codec (Raw JSON <-> Deflate + Base64URL)
   // =========================================================================
   function bytesToBase64Url(bytes) {
     let bin = '';
@@ -2466,7 +2518,7 @@
   }
 
   // =========================================================================
-  // Color Helpers
+  // Color Helpers (Group Tint & BPM Gradient)
   // =========================================================================
   function hexToRgb(hex) {
     const clean = String(hex || '').replace('#', '');
@@ -2556,7 +2608,7 @@
       const border = rgbaStr(c.r, c.g, c.b, Math.min(0.55, c.alpha + 0.2));
       return `background-color: ${bg}; border-color: ${border};`;
     }
-    const base = { r: 49, g: 54, b: 63 };
+    const base = { r: 49, g: 54, b: 63 };   // 【ボーダー削減版】カードを一段明るく
     const gRgb = hexToRgb(group?.color || PALETTE[0]);
     const mixRatio = 0.16;
     const r = lerp(base.r, gRgb.r, mixRatio);
@@ -2569,12 +2621,13 @@
   function getGroupBoxTintStyle(group) {
     if (state.colorMode !== 'group') return '';
     const gRgb = hexToRgb(group?.color || PALETTE[0]);
+    // 【ボーダー削減版】グループの枠線の代わりに、背景をグループ色でごく薄く染める
     const base = { r: 33, g: 37, b: 44 };
     return `background-color: ${rgbaStr(lerp(base.r, gRgb.r, 0.07), lerp(base.g, gRgb.g, 0.07), lerp(base.b, gRgb.b, 0.07), 1)};`;
   }
 
   // =========================================================================
-  // Tap Tempo Controller
+  // Tap Tempo Controller (3rd tap+, moving average of last 8 intervals)
   // =========================================================================
   const BPM30_BEAT_MS = (60 / 30) * 1000;
   const MAX_TAP_INTERVALS = 8;
@@ -2719,6 +2772,7 @@
       showToast('反映できるBPMがまだ算出されていません');
       return;
     }
+    // 一括登録中は、最後に触った曲の開始BPMへ
     const entry = activeSongEntry && activeSongEntry.isConnected ? activeSongEntry : getSongEntries()[0];
     const startInput = entry.querySelector('[data-f="bpmStart"]');
     startInput.value = val;
@@ -2829,38 +2883,6 @@
     applyPoolWidth();
     saveState();
   });
-
-  // =========================================================================
-  // Pool Song Reorder Helper
-  // =========================================================================
-  function movePoolSongInGroup(proj, songId, targetGroupId, beforeSongId = null, isAfter = false) {
-    const songIdx = proj.songs.findIndex(s => s.id === songId);
-    if (songIdx === -1) return false;
-    const [song] = proj.songs.splice(songIdx, 1);
-    const prevGroupId = song.groupId;
-    song.groupId = targetGroupId;
-
-    if (beforeSongId) {
-      const refIdx = proj.songs.findIndex(s => s.id === beforeSongId);
-      if (refIdx !== -1) {
-        const insertIdx = isAfter ? refIdx + 1 : refIdx;
-        proj.songs.splice(Math.max(0, Math.min(insertIdx, proj.songs.length)), 0, song);
-        return prevGroupId !== targetGroupId || songIdx !== insertIdx;
-      }
-    }
-
-    // グループ末尾へ挿入（そのグループに属する最後の曲の直後）
-    let lastInGroupIdx = -1;
-    for (let i = proj.songs.length - 1; i >= 0; i--) {
-      if (proj.songs[i].groupId === targetGroupId) {
-        lastInGroupIdx = i;
-        break;
-      }
-    }
-    const appendIdx = lastInGroupIdx >= 0 ? lastInGroupIdx + 1 : proj.songs.length;
-    proj.songs.splice(appendIdx, 0, song);
-    return prevGroupId !== targetGroupId || songIdx !== appendIdx;
-  }
 
   // =========================================================================
   // Instant Touch Handle Drag Controller
@@ -3130,10 +3152,10 @@
 
   function escapeHtml(str) {
     return String(str ?? '')
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"');
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
   function parseDurationToSec(val) {
@@ -3185,9 +3207,11 @@
     ).join('');
   }
 
+  // 編集（ペン）・削除（ゴミ箱）アイコン。曲カードとグループ見出しで共通
   const PEN_ICON_SVG = '<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10.8 2.7L13.3 5.2L5.6 12.9L2.6 13.4L3.1 10.4L10.8 2.7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.4 4.1L11.9 6.6" stroke="currentColor" stroke-width="1.4"/></svg>';
   const TRASH_ICON_SVG = '<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2.8 4.3H13.2M6.2 4.3V2.8H9.8V4.3M4.3 4.3L5 13.2H11L11.7 4.3M6.8 6.6V11M9.2 6.6V11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  // 時間・BPM・Key・Chord のうち、入力のある項目だけを [ラベル, 表示文字列] で返す（空欄は出さない）
   function songSpecItems(song) {
     const range = (a, b) => a ? (b && b !== a ? `${a}→${b}` : a) : '';
     const items = [];
@@ -3225,25 +3249,35 @@
       if (boxTint) box.setAttribute('style', boxTint);
 
       box.addEventListener('dragover', e => {
-        if (dragContext && dragContext.type === 'pool-song') {
+        if (!dragContext) return;
+        if (dragContext.type === 'pool-song') {
           e.preventDefault();
           if (e.target.closest('.pool-song')) {
             box.classList.remove('drag-over');
           } else {
             box.classList.add('drag-over');
           }
+          return;
+        }
+        if (dragContext.type === 'pool-group') {
+          if (dragContext.groupId === group.id) return;
+          e.preventDefault();
+          clearDropIndicators();
+          const rect = box.getBoundingClientRect();
+          const isAfter = (e.clientY - rect.top) > rect.height / 2;
+          box.classList.add(isAfter ? 'drop-below' : 'drop-above');
         }
       });
       box.addEventListener('dragleave', e => {
         if (!box.contains(e.relatedTarget)) {
-          box.classList.remove('drag-over');
+          box.classList.remove('drag-over', 'drop-above', 'drop-below');
         }
       });
       box.addEventListener('drop', e => {
-        if (e.target.closest('.pool-song')) return;
-        box.classList.remove('drag-over');
-        if (dragContext && dragContext.type === 'pool-song') {
-          e.preventDefault();
+        if (!dragContext) return;
+        if (dragContext.type === 'pool-song') {
+          if (e.target.closest('.pool-song')) return;
+          box.classList.remove('drag-over');
           const song = proj.songs.find(s => s.id === dragContext.songId);
           if (song && movePoolSongInGroup(proj, song.id, group.id, null, false)) {
             saveState();
@@ -3252,11 +3286,25 @@
               showToast(`「${song.title}」を「${group.name}」へ移動しました`);
             }
           }
+          return;
+        }
+        if (dragContext.type === 'pool-group') {
+          e.preventDefault();
+          e.stopPropagation();
+          const rect = box.getBoundingClientRect();
+          const isAfter = (e.clientY - rect.top) > rect.height / 2;
+          const movingGroupId = dragContext.groupId;
+          clearDropIndicators();
+          if (movingGroupId !== group.id && moveGroupOrder(proj, movingGroupId, group.id, isAfter)) {
+            saveState();
+            renderPool();
+          }
         }
       });
 
       const header = document.createElement('div');
       header.className = 'group-header';
+      header.draggable = !isTouchDevice;
       header.innerHTML = `
         <div class="group-title-wrap">
           <svg class="group-toggle-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -3285,7 +3333,29 @@
         }
       });
 
+      let suppressHeaderClick = false;
+      header.addEventListener('dragstart', e => {
+        if (e.target.closest('button, input')) {
+          e.preventDefault();
+          return;
+        }
+        e.stopPropagation();
+        suppressHeaderClick = true;
+        dragContext = { type: 'pool-group', groupId: group.id };
+        box.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', group.id);
+      });
+
+      header.addEventListener('dragend', () => {
+        box.classList.remove('dragging');
+        dragContext = null;
+        clearDropIndicators();
+        setTimeout(() => { suppressHeaderClick = false; }, 0);
+      });
+
       header.addEventListener('click', e => {
+        if (suppressHeaderClick) return;
         const btn = e.target.closest('button');
         if (btn) {
           e.stopPropagation();
@@ -3319,8 +3389,6 @@
         const card = document.createElement('div');
         card.className = 'pool-song';
         card.draggable = !isTouchDevice;
-        card.dataset.songId = song.id;
-        card.dataset.groupId = group.id;
         const tint = getCardTintStyle(song, group);
         if (tint) card.setAttribute('style', tint);
 
@@ -3329,7 +3397,7 @@
         card.innerHTML = `
           <div class="pool-song-top">
             <div class="pool-song-title-wrap">
-              <button type="button" class="drag-handle pool-song-handle" title="ドラッグして並べ替え・移動・追加" aria-label="ドラッグして並べ替え・移動・追加">⋮⋮</button>
+              <button type="button" class="drag-handle pool-song-handle" title="ドラッグして移動・追加" aria-label="ドラッグして移動・追加">⋮⋮</button>
               <div class="pool-song-title">${escapeHtml(song.title)}</div>
             </div>
           </div>
@@ -3353,6 +3421,9 @@
           </button>
         `;
 
+        card.dataset.songId = song.id;
+        card.dataset.groupId = group.id;
+
         const songPayload = { type: 'pool-song', songId: song.id, fromGroupId: group.id };
         attachTouchHandle(
           card.querySelector('.pool-song-handle'),
@@ -3372,7 +3443,6 @@
           dragContext = null;
           clearDropIndicators();
         });
-
         card.addEventListener('dragover', e => {
           if (!dragContext || dragContext.type !== 'pool-song') return;
           if (dragContext.songId === song.id) return;
@@ -3383,7 +3453,6 @@
           const isAfter = (e.clientY - rect.top) > rect.height / 2;
           card.classList.add(isAfter ? 'drop-below' : 'drop-above');
         });
-
         card.addEventListener('drop', e => {
           if (!dragContext || dragContext.type !== 'pool-song') return;
           if (dragContext.songId === song.id) return;
@@ -3393,7 +3462,6 @@
           const isAfter = (e.clientY - rect.top) > rect.height / 2;
           const movingSongId = dragContext.songId;
           clearDropIndicators();
-
           if (movePoolSongInGroup(proj, movingSongId, group.id, song.id, isAfter)) {
             saveState();
             renderPool();
@@ -3508,6 +3576,7 @@
           closeAllDropdowns();
           const act = menuBtn.dataset.slAct;
           if (act === 'clipboard') {
+            // 印刷・共有用：曲順番号・グループ名・曲名・備考（この案のメモ）だけのテキスト
             const lines = setlist.items.map((item, idx) => {
               const song = proj.songs.find(s => s.id === item.songId);
               if (!song) return null;
@@ -3937,7 +4006,7 @@
       const entry0 = getSongEntries()[0];
       entry0.dataset.bpmSynced = (song.bpmEnd || '') === (song.bpmStart || '') ? '1' : '0';
       entry0.dataset.keySynced = (song.keyEnd || '') === (song.keyStart || '') ? '1' : '0';
-      document.getElementById('btn-add-song-entry').hidden = true;
+      document.getElementById('btn-add-song-entry').hidden = true;   // 編集時は1曲のみ
     } else {
       document.getElementById('song-modal-title').textContent = '曲情報の登録';
       document.getElementById('song-id').value = '';
@@ -3959,6 +4028,7 @@
     document.getElementById('song-title').focus();
   }
 
+  // ---- 曲の一括登録：入力欄のセット（.song-entry）を増やして、まとめて保存する ----
   const songEntriesEl = document.getElementById('song-entries');
   const SONG_ENTRY_FIELDS = ['title', 'groupId', 'duration', 'bpmStart', 'bpmEnd', 'keyStart', 'keyEnd', 'chordStart', 'chordEnd', 'note1'];
   let activeSongEntry = null;
@@ -3973,6 +4043,7 @@
     songEntriesEl.classList.toggle('multi', entries.length > 1);
   }
 
+  // 追加した欄を消して1曲目だけに戻す
   function resetSongEntries() {
     getSongEntries().slice(1).forEach(en => en.remove());
     const entry0 = getSongEntries()[0];
@@ -3985,9 +4056,9 @@
   function addSongEntry() {
     const first = getSongEntries()[0];
     const entry = first.cloneNode(true);
-    entry.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    entry.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));   // idは1曲目だけ
     entry.querySelectorAll('input, textarea').forEach(el => { el.value = ''; });
-    entry.querySelector('[data-f="groupId"]').value = first.querySelector('[data-f="groupId"]').value;
+    entry.querySelector('[data-f="groupId"]').value = first.querySelector('[data-f="groupId"]').value;   // グループは1曲目に合わせる
     entry.dataset.bpmSynced = '1';
     entry.dataset.keySynced = '1';
     const head = entry.querySelector('.song-entry-head');
@@ -4015,6 +4086,7 @@
     if (entry) activeSongEntry = entry;
   });
 
+  // 終了BPM・終了キーは、手で変えるまで開始側に追従（曲ごと）
   songEntriesEl.addEventListener('input', e => {
     const f = e.target.dataset.f;
     const entry = e.target.closest('.song-entry');
@@ -4039,7 +4111,7 @@
     const id = document.getElementById('song-id').value;
     const entries = getSongEntries();
 
-    if (id) {
+    if (id) {   // 編集（1曲）
       const payload = readSongEntry(entries[0]);
       if (!payload.title) {
         alert('タイトルを入力してください');
@@ -4053,6 +4125,7 @@
       return;
     }
 
+    // 追加（1曲または一括）：何も入力していない欄は無視。タイトルなしで他を入力した欄はエラー
     const payloads = [];
     for (let i = 0; i < entries.length; i++) {
       const v = readSongEntry(entries[i]);
@@ -4108,7 +4181,7 @@
   });
 
   // =========================================================================
-  // Unified Transfer Modal
+  // Unified Transfer Modal (All Data / Project / Candidates)
   // =========================================================================
   function buildProjectExportData(proj) {
     return {
@@ -4150,6 +4223,7 @@
     return `setlist-songs-${safeName}.json`;
   }
 
+  // 入出力モーダルの部品を、開き方（保存／復元／曲情報の入出力）に合わせて出し分ける
   const TRANSFER_UI = {
     'io':          { fileLoad: true,  fileSave: true,  raw: true,  comp: true,  apply: true  },
     'save-all':    { fileLoad: false, fileSave: true,  raw: false, comp: true,  apply: false },
@@ -4167,6 +4241,7 @@
     show('btn-transfer-copy-comp', ui.comp);
     show('btn-transfer-apply-append', ui.apply);
     show('btn-transfer-apply-overwrite', ui.apply);
+    // 片方のグループが空になったら、そのグループごと隠す（余白を残さない）
     document.querySelectorAll('#transfer-modal .io-btn-group').forEach(g => {
       g.style.display = [...g.children].some(c => c.style.display !== 'none') ? '' : 'none';
     });
@@ -4185,6 +4260,7 @@
       'コード／JSON貼り付け・出力欄（生JSON・圧縮コードの両方を自動判別して読み込みます）';
   }
 
+  // options.mode：'save' | 'load' | 'io'（省略時は、曲情報なら io、それ以外は prefillText の有無で判断）
   async function openTransferModal(scope, options = {}) {
     activeTransferScope = scope;
     const mode = options.mode || (scope === 'songs' ? 'io' : (options.prefillText === '' ? 'load' : 'save'));
@@ -4319,6 +4395,7 @@
       return;
     }
 
+    // scope === 'songs'
     const rawSongs = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.songs) ? parsed.songs : null);
     if (!rawSongs) throw new Error('曲配列JSON（[...]）を指定してください');
 
@@ -4581,6 +4658,7 @@
 
   document.getElementById('pool-search').addEventListener('input', () => renderPool());
 
+  // Transfer modal controls
   document.getElementById('btn-transfer-file-load-overwrite').addEventListener('click', () => {
     pendingFileAction = { scope: activeTransferScope, mode: 'overwrite' };
     document.getElementById('hidden-file-input').click();
@@ -4594,7 +4672,7 @@
   document.getElementById('btn-transfer-file-save').addEventListener('click', () => {
     const proj = getCurrentProject();
     const taVal = document.getElementById('transfer-textarea').value.trim();
-    let content = activeTransferMode === 'save' ? '' : taVal;
+    let content = activeTransferMode === 'save' ? '' : taVal;   // 保存モードの欄は圧縮コードなので、ファイルは常にJSONで
     if (!content) {
       if (activeTransferScope === 'all') content = JSON.stringify(buildAllExportData(), null, 2);
       else if (activeTransferScope === 'project') content = JSON.stringify(buildProjectExportData(proj), null, 2);
@@ -4717,4 +4795,3 @@
 </script>
 </body>
 </html>
-```[cite: 1]
