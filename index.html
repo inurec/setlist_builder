@@ -659,9 +659,11 @@
 
   /* ハンドルは曲名の行の高さに合わせて縦に伸ばし、中身は縦中央 */
   .pool-song-handle {
-    width: 22px;
-    min-height: 24px;
+    width: 26px;
+    min-width: 26px;
+    min-height: 26px;
     align-self: stretch;
+    touch-action: none;
   }
 
   .set-item-handle {
@@ -1663,9 +1665,11 @@
     }
 
     .pool-song-handle {
-      width: 20px;
-      min-height: 22px;
-      font-size: 12px;
+      width: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      font-size: 13px;
+      touch-action: none;
     }
 
     .column-splitter {
@@ -2978,12 +2982,15 @@
   }
 
   function attachTouchHandle(handleEl, payload, labelText) {
-    if (!isTouchDevice) return;
+    if (!handleEl) return;
     handleEl.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.pointerType !== 'touch' && e.pointerType !== 'pen' && !isTouchDevice) return;
       e.preventDefault();
       e.stopPropagation();
-      handleEl.setPointerCapture(e.pointerId);
+      try {
+        handleEl.setPointerCapture(e.pointerId);
+      } catch (_) {}
 
       touchDragState = {
         pointerId: e.pointerId,
@@ -3432,6 +3439,10 @@
         );
 
         card.addEventListener('dragstart', e => {
+          if (touchDragState) {
+            e.preventDefault();
+            return;
+          }
           e.stopPropagation();
           dragContext = songPayload;
           card.classList.add('dragging');
@@ -3819,6 +3830,69 @@
         el.scrollTop = prevItemScrolls[el.dataset.setlistId];
       }
     });
+  }
+
+  function moveGroupOrder(proj, fromGroupId, targetGroupId, isAfter = false) {
+    if (!fromGroupId || !targetGroupId || fromGroupId === targetGroupId) return false;
+    const fromIdx = proj.groups.findIndex(g => g.id === fromGroupId);
+    const toIdx = proj.groups.findIndex(g => g.id === targetGroupId);
+    if (fromIdx === -1 || toIdx === -1) return false;
+
+    const [moved] = proj.groups.splice(fromIdx, 1);
+    let insertIdx = isAfter ? toIdx + 1 : toIdx;
+    if (fromIdx < insertIdx) {
+      insertIdx--;
+    }
+    insertIdx = Math.max(0, Math.min(insertIdx, proj.groups.length));
+    proj.groups.splice(insertIdx, 0, moved);
+    return fromIdx !== insertIdx;
+  }
+
+  function movePoolSongInGroup(proj, songId, targetGroupId, targetSongId = null, isAfter = false) {
+    if (!songId || !targetGroupId) return false;
+    const fromIdx = proj.songs.findIndex(s => s.id === songId);
+    if (fromIdx === -1) return false;
+
+    const song = proj.songs[fromIdx];
+    const oldGroupId = song.groupId;
+
+    // Group-only move without specific target card
+    if (!targetSongId) {
+      if (oldGroupId === targetGroupId) return false;
+      const [moved] = proj.songs.splice(fromIdx, 1);
+      moved.groupId = targetGroupId;
+      // Append at end of targetGroupId songs so it lands at the bottom of that group
+      let lastGroupIdx = -1;
+      for (let i = proj.songs.length - 1; i >= 0; i--) {
+        if (proj.songs[i].groupId === targetGroupId) {
+          lastGroupIdx = i;
+          break;
+        }
+      }
+      if (lastGroupIdx === -1) {
+        proj.songs.push(moved);
+      } else {
+        proj.songs.splice(lastGroupIdx + 1, 0, moved);
+      }
+      return true;
+    }
+
+    if (songId === targetSongId) return false;
+    const targetIdx = proj.songs.findIndex(s => s.id === targetSongId);
+    if (targetIdx === -1) return false;
+
+    const [moved] = proj.songs.splice(fromIdx, 1);
+    moved.groupId = targetGroupId;
+
+    const currentTargetIdx = proj.songs.findIndex(s => s.id === targetSongId);
+    if (currentTargetIdx === -1) {
+      proj.songs.push(moved);
+      return true;
+    }
+
+    const insertIdx = isAfter ? currentTargetIdx + 1 : currentTargetIdx;
+    proj.songs.splice(insertIdx, 0, moved);
+    return oldGroupId !== targetGroupId || fromIdx !== insertIdx;
   }
 
   function moveSetItem(proj, fromSetId, itemUid, toSetId, targetIndex) {
