@@ -2218,7 +2218,7 @@
 
       <div class="form-field">
         <label id="transfer-textarea-label">コード／JSON貼り付け・出力欄（生JSON・圧縮コードの両方を自動判別して読み込みます）</label>
-        <textarea id="transfer-textarea" class="code-area" placeholder="ここに生JSON、または圧縮コード（SL1:...）を貼り付けるか、出力ボタンを押してください"></textarea>
+        <textarea id="transfer-textarea" class="code-area" placeholder="ここに生JSON、または圧縮コード（SL2:...）を貼り付けるか、出力ボタンを押してください"></textarea>
       </div>
       <div class="io-hint" id="transfer-mode-desc"></div>
     </div>
@@ -2235,7 +2235,9 @@
 <script>
 (() => {
   const STORAGE_KEY = 'setlist_builder_v1';
-  const COMP_PREFIX = 'SL1:';
+  const COMP_PREFIX = 'SL1:';    // 旧形式（JSONをそのまま圧縮）。読み込みのみ対応
+  const COMP_PREFIX2 = 'SL2:';   // 短縮形式（IDを通し番号に・項目名を省く）
+  const isCompCode = str => /^SL\d:/.test(str);
   const PALETTE = ['#5b76a8', '#4d8a7a', '#9c7a44', '#8f5568', '#685b9c', '#547e96'];
   const DEFAULT_POOL_WIDTH = 450;
 
@@ -2517,20 +2519,122 @@
     return out;
   }
 
-  async function compressToCode(obj) {
-    const jsonStr = JSON.stringify(obj);
-    if (typeof CompressionStream !== 'undefined') {
-      const stream = new Blob([jsonStr]).stream().pipeThrough(new CompressionStream('deflate-raw'));
-      const buf = await new Response(stream).arrayBuffer();
-      return COMP_PREFIX + bytesToBase64Url(new Uint8Array(buf));
+  // ---- 圧縮コード SL2（短縮形式）----
+  // ・ID は運ばず通し番号に置き換え、読み込むときに振り直す（同じ曲が何度もセットに出てきても番号1つ）
+  // ・項目名は決まった順番の配列にして省く。末尾の空欄・オフのフラグは省く
+  // ・知らない項目は各要素の最後に {…} で残す（取りこぼさない）
+  // 下の項目の並びは変えない（古いコードが読めなくなる）。増やすときは末尾の {…} に入る
+  const SL2_SONG_FIELDS = ['title', 'duration', 'bpmStart', 'bpmEnd', 'keyStart', 'keyEnd', 'chordStart', 'chordEnd', 'note1'];
+  const SL2_SONGIO_FIELDS = ['title', 'group', 'duration', 'bpmStart', 'bpmEnd', 'keyStart', 'keyEnd', 'chordStart', 'chordEnd', 'note1'];
+  const sl2Trim = a => {
+    while (a.length) {
+      const v = a[a.length - 1];
+      if (v === '' || v == null || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length)) a.pop();
+      else break;
     }
-    const utf8 = new TextEncoder().encode(jsonStr);
+    return a;
+  };
+  const sl2Rest = (o, known) => { const r = {}; for (const k in o) if (!known.includes(k)) r[k] = o[k]; return r; };
+  const sl2Str = v => (v == null ? '' : v);
+  const sl2PackColor = c => (/^#[0-9a-f]{6}$/i.test(c || '') ? c.slice(1) : sl2Str(c));
+  const sl2UnpackColor = c => (/^[0-9a-f]{6}$/i.test(c || '') ? '#' + c : sl2Str(c));
+
+  function sl2PackProject(p) {
+    const gIdx = new Map((p.groups || []).map((g, i) => [g.id, i]));
+    const sIdx = new Map((p.songs || []).map((x, i) => [x.id, i]));
+    const groups = (p.groups || []).map(g => sl2Trim([sl2Str(g.name), sl2PackColor(g.color), g.collapsed ? 1 : '', sl2Rest(g, ['id', 'name', 'color', 'collapsed'])]));
+    const songs = (p.songs || []).map(x => sl2Trim([
+      gIdx.has(x.groupId) ? gIdx.get(x.groupId) : sl2Str(x.groupId),
+      ...SL2_SONG_FIELDS.map(k => sl2Str(x[k])),
+      sl2Rest(x, ['id', 'groupId', ...SL2_SONG_FIELDS])
+    ]));
+    const setlists = (p.setlists || []).map(sl => sl2Trim([
+      sl2Str(sl.name), (Number.isInteger(sl.visibility) ? sl.visibility : (sl.compact ? 1 : 0)) || '',   // 表示切替：0 全開き／1 半目／2 全閉じ
+      (sl.items || []).map(it => {
+        const si = sIdx.has(it.songId) ? sIdx.get(it.songId) : sl2Str(it.songId);
+        const r = sl2Rest(it, ['uid', 'songId', 'note2']);
+        return (!it.note2 && !Object.keys(r).length) ? si : sl2Trim([si, sl2Str(it.note2), r]);
+      }),
+      sl2Rest(sl, ['id', 'name', 'compact', 'visibility', 'items'])
+    ]));
+    return sl2Trim([sl2Str(p.name), groups, songs, setlists, sl2Rest(p, ['id', 'name', 'groups', 'songs', 'setlists'])]);
+  }
+
+  function sl2UnpackProject(a) {
+    const groups = (a[1] || []).map(g => ({ id: uid(), name: sl2Str(g[0]), color: sl2UnpackColor(g[1]), collapsed: g[2] === 1, ...(g[3] || {}) }));
+    const songs = (a[2] || []).map(x => {
+      const o = { id: uid(), groupId: typeof x[0] === 'number' ? (groups[x[0]] ? groups[x[0]].id : '') : sl2Str(x[0]) };
+      SL2_SONG_FIELDS.forEach((k, i) => { o[k] = sl2Str(x[i + 1]); });
+      return Object.assign(o, x[SL2_SONG_FIELDS.length + 1] || {});
+    });
+    const setlists = (a[3] || []).map(sl => ({
+      id: uid(), name: sl2Str(sl[0]), visibility: [1, 2].includes(sl[1]) ? sl[1] : 0, compact: sl[1] === 1,
+      items: (sl[2] || []).map(it => {
+        const arr = Array.isArray(it) ? it : [it];
+        const si = arr[0];
+        return { uid: uid(), songId: typeof si === 'number' ? (songs[si] ? songs[si].id : '') : sl2Str(si), note2: sl2Str(arr[1]), ...(arr[2] || {}) };
+      }),
+      ...(sl[3] || {})
+    }));
+    return { id: uid(), name: sl2Str(a[0]), groups, songs, setlists, ...(a[4] || {}) };
+  }
+
+  function sl2Pack(obj) {
+    if (obj && obj.project && typeof obj.project === 'object') return { k: 'p', p: sl2PackProject(obj.project) };
+    if (obj && obj.state && Array.isArray(obj.state.projects)) {
+      const st = obj.state;
+      return { k: 'a', c: Math.max(0, st.projects.findIndex(p => p.id === st.currentProjectId)), o: sl2Rest(st, ['projects', 'currentProjectId']), p: st.projects.map(sl2PackProject) };
+    }
+    if (Array.isArray(obj) && obj.every(x => x && typeof x === 'object' && !Array.isArray(x))) {
+      return { k: 's', s: obj.map(x => sl2Trim([...SL2_SONGIO_FIELDS.map(k => sl2Str(x[k])), sl2Rest(x, SL2_SONGIO_FIELDS)])) };
+    }
+    return null;   // 知らない形はSL2にしない
+  }
+
+  function sl2Unpack(o) {
+    if (o.k === 'p') return { version: 1, project: sl2UnpackProject(o.p || []) };
+    if (o.k === 'a') {
+      const projects = (o.p || []).map(sl2UnpackProject);
+      const cur = projects[o.c] || projects[0];
+      return { version: 1, state: { ...(o.o || {}), currentProjectId: cur ? cur.id : '', projects } };
+    }
+    if (o.k === 's') {
+      return (o.s || []).map(x => {
+        const r = {};
+        SL2_SONGIO_FIELDS.forEach((k, i) => { r[k] = sl2Str(x[i]); });
+        return Object.assign(r, x[SL2_SONGIO_FIELDS.length] || {});
+      });
+    }
+    throw new Error('圧縮コードの形式が正しくありません');
+  }
+
+  async function deflateToBase64Url(str) {
+    const stream = new Blob([str]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    return bytesToBase64Url(new Uint8Array(await new Response(stream).arrayBuffer()));
+  }
+  async function inflateFromBase64Url(payload) {
+    const stream = new Blob([base64UrlToBytes(payload)]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Response(stream).text();
+  }
+
+  async function compressToCode(obj) {
+    if (typeof CompressionStream !== 'undefined') {
+      const packed = sl2Pack(obj);
+      if (packed) return COMP_PREFIX2 + await deflateToBase64Url(JSON.stringify(packed));
+      return COMP_PREFIX + await deflateToBase64Url(JSON.stringify(obj));
+    }
+    const utf8 = new TextEncoder().encode(JSON.stringify(obj));   // 圧縮できないブラウザは旧形式（無圧縮）で
     return COMP_PREFIX + bytesToBase64Url(utf8);
   }
 
   async function parseCodeOrJson(inputText) {
     const trimmed = String(inputText || '').trim();
     if (!trimmed) throw new Error('データが空です');
+
+    if (trimmed.startsWith(COMP_PREFIX2)) {
+      if (typeof DecompressionStream === 'undefined') throw new Error('このブラウザでは圧縮コードを読み込めません');
+      return sl2Unpack(JSON.parse(await inflateFromBase64Url(trimmed.slice(COMP_PREFIX2.length).replace(/\s+/g, ''))));
+    }
 
     if (trimmed.startsWith(COMP_PREFIX)) {
       const payload = trimmed.slice(COMP_PREFIX.length).replace(/\s+/g, '');
@@ -4546,8 +4650,8 @@
     const ta = document.getElementById('transfer-textarea');
     ta.readOnly = mode === 'save';
     ta.placeholder = mode === 'load'
-      ? 'ここに圧縮コード（SL1:...）または生JSONを貼り付けてください'
-      : 'ここに生JSON、または圧縮コード（SL1:...）を貼り付けるか、出力ボタンを押してください';
+      ? 'ここに圧縮コード（SL2:...）または生JSONを貼り付けてください'
+      : 'ここに生JSON、または圧縮コード（SL2:...）を貼り付けるか、出力ボタンを押してください';
     document.getElementById('transfer-textarea-label').textContent =
       mode === 'save' ? '圧縮コード' :
       mode === 'load' ? 'コード貼り付け欄（圧縮コード・生JSONのどちらも読み込めます）' :
@@ -4595,7 +4699,7 @@
     } else {
       titleEl.textContent = `曲情報JSON入出力（${proj.name}）`;
       groupField.style.display = 'flex';
-      descEl.textContent = '曲配列JSONまたは圧縮コード（SL1:...）を扱えます。追加時はタイトル完全一致があれば差分のみ追加／重複して追加／上書きを選べます。';
+      descEl.textContent = '曲配列JSONまたは圧縮コード（SL2:...）を扱えます。追加時はタイトル完全一致があれば差分のみ追加／重複して追加／上書きを選べます。';
       ta.value = options.prefillText !== undefined ? options.prefillText : JSON.stringify(buildSongsExportData(proj), null, 2);
     }
 
@@ -4617,6 +4721,7 @@
           currentProjectId: nextState.currentProjectId || nextState.projects[0].id,
           colorMode: nextState.colorMode === 'bpm' ? 'bpm' : 'group',
           compactPool: !!nextState.compactPool,
+          poolCollapsed: !!nextState.poolCollapsed,
           bpmRange: nextState.bpmRange && Number(nextState.bpmRange.max) > Number(nextState.bpmRange.min)
             ? { min: Number(nextState.bpmRange.min), max: Number(nextState.bpmRange.max) }
             : { min: 50, max: 200 },
@@ -4979,7 +5084,7 @@
   document.getElementById('btn-transfer-copy-raw').addEventListener('click', async () => {
     const proj = getCurrentProject();
     let rawStr = document.getElementById('transfer-textarea').value.trim();
-    if (!rawStr || rawStr.startsWith(COMP_PREFIX)) {
+    if (!rawStr || isCompCode(rawStr)) {
       if (activeTransferScope === 'all') rawStr = JSON.stringify(buildAllExportData(), null, 2);
       else if (activeTransferScope === 'project') rawStr = JSON.stringify(buildProjectExportData(proj), null, 2);
       else rawStr = JSON.stringify(buildSongsExportData(proj), null, 2);
@@ -4997,7 +5102,7 @@
   document.getElementById('btn-transfer-copy-comp').addEventListener('click', async () => {
     const proj = getCurrentProject();
     const taVal = document.getElementById('transfer-textarea').value.trim();
-    if (activeTransferMode === 'save' && taVal.startsWith(COMP_PREFIX)) {
+    if (activeTransferMode === 'save' && isCompCode(taVal)) {
       await copyTextToClipboard(taVal, 'コードをクリップボードにコピーしました');
       return;
     }
